@@ -38,6 +38,16 @@ faq:
       horizontal, vertical, diagonal and radial gradients, and a centred PNG logo work in
       every output format. Every style keeps each module's centre where scanners read it,
       and colours are checked for scanner contrast.
+  - q: Can I make a QR code that joins Wi-Fi or saves a contact?
+    a: >-
+      Yes. QrPayload builds the text phone cameras act on, escaped and validated: Wi-Fi
+      networks, vCard contacts, links, email, SMS, phone calls and GS1 Digital Link URIs.
+      Pass the result to Barcodes.QrCode like any other string.
+  - q: Does it work with ASP.NET Core?
+    a: >-
+      Yes. The TerraFluent.Barcode.AspNetCore package adds AddBarcodes and MapBarcodes for
+      a barcode endpoint with size limits, ETags and caching headers, IResult helpers for
+      minimal APIs and controllers, and a barcode tag helper for Razor views.
   - q: Can AI assistants generate barcodes with it?
     a: >-
       Yes. TerraFluent.Barcode.Mcp is a Model Context Protocol server, installed as a .NET
@@ -301,6 +311,8 @@ byte[] png = Barcodes.QrCode(userText)
       <li><strong>Fourteen symbologies</strong>: Code 128, GS1-128, Code 39, EAN-13, EAN-8, UPC-A with EAN-2/EAN-5 add-ons, Interleaved 2 of 5, ITF-14, Codabar, QR code, Data Matrix, PDF417, Aztec and MaxiCode.</li>
       <li><strong>Every output</strong>: PNG, JPEG and SVG as bytes, strings, streams, base64, data URIs or files.</li>
       <li><strong>Styled codes</strong>: module and eye shapes, gradients, logos and rounded bars in every format.</li>
+      <li><strong>QR payloads</strong>: <code>QrPayload</code> builds Wi-Fi, vCard contact, link, email, SMS, phone and GS1 Digital Link text that phone cameras act on.</li>
+      <li><strong>ASP.NET Core</strong>: <a href="{{ site.repos.barcode }}/tree/main/src/TerraFluent.Barcode.AspNetCore" target="_blank" rel="noopener">TerraFluent.Barcode.AspNetCore</a> adds a cached barcode endpoint, <code>IResult</code> helpers and a <code>&lt;barcode&gt;</code> tag helper.</li>
       <li><strong>MCP server</strong>: <a href="{{ site.repos.barcode }}/tree/main/src/TerraFluent.Barcode.Mcp" target="_blank" rel="noopener">TerraFluent.Barcode.Mcp</a> lets AI assistants generate barcodes and QR codes as tools.</li>
       <li><strong>Zero dependencies</strong>: netstandard2.0 and net10.0, strong-named, trimming and Native AOT compatible.</li>
     </ul>
@@ -320,7 +332,9 @@ byte[] png = Barcodes.QrCode(userText)
       <a href="{{ '/docs/barcode/output-formats/' | relative_url }}">Output Formats<span>PNG, JPEG, SVG, streams, data URIs</span></a>
       <a href="{{ '/docs/barcode/options/' | relative_url }}">Options<span>Size, quiet zone, colours, text</span></a>
       <a href="{{ '/docs/barcode/styling/' | relative_url }}">Styling<span>Shapes, gradients, logos</span></a>
+      <a href="{{ '/docs/barcode/qr-payloads/' | relative_url }}">QR Payloads<span>Wi-Fi, contacts, links, SMS, GS1</span></a>
       <a href="{{ '/docs/barcode/dependency-injection/' | relative_url }}">Dependency Injection<span>IBarcodeGenerator and options</span></a>
+      <a href="{{ '/docs/barcode/aspnetcore/' | relative_url }}">ASP.NET Core<span>Endpoint, results, tag helper</span></a>
       <a href="{{ '/docs/barcode/errors-and-limits/' | relative_url }}">Errors &amp; Limits<span>Validation, size caps, threads</span></a>
       <a href="{{ '/docs/barcode/api/' | relative_url }}">API Reference<span>Every type and member</span></a>
     </div>

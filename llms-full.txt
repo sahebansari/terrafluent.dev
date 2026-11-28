@@ -11229,6 +11229,7 @@ Related: pie, radar, treemap
 
 
 
+
 # ---------- TerraFluent.Barcode ----------
 
 
@@ -11293,7 +11294,7 @@ dotnet add package TerraFluent.Barcode
 Or add the package reference to your project file:
 
 ```xml
-<PackageReference Include="TerraFluent.Barcode" Version="1.2.0" />
+<PackageReference Include="TerraFluent.Barcode" Version="1.3.0" />
 ```
 
 ## Your first barcode
@@ -11344,12 +11345,17 @@ app.MapGet("/qr", async (HttpResponse response, string text) =>
 });
 ```
 
+For a ready-made barcode endpoint with caching and limits, result helpers and a Razor tag helper,
+add the `TerraFluent.Barcode.AspNetCore` package: see [ASP.NET Core](/docs/barcode/aspnetcore/).
+
 ## Next steps
 
 - [Barcode types](/docs/barcode/barcode-types/) for the rules of each symbology.
 - [Options](/docs/barcode/options/) for size, quiet zone, colours and text.
 - [Styling](/docs/barcode/styling/) for rounded modules, gradients and logos.
+- [QR payloads](/docs/barcode/qr-payloads/) for Wi-Fi, contact, email, SMS and GS1 Digital Link codes.
 - [Dependency injection](/docs/barcode/dependency-injection/) to inject `IBarcodeGenerator` into your services.
+- [ASP.NET Core](/docs/barcode/aspnetcore/) for the endpoint, result helpers and tag helper.
 
 
 ====================================================================
@@ -11969,6 +11975,139 @@ Barcodes.Ean13("590123412345").ModuleSize(3).RoundedBars()
 
 
 ====================================================================
+TerraFluent.Barcode — QR payloads
+URL: https://terrafluent.dev/docs/barcode/qr-payloads/
+====================================================================
+
+# QR payloads
+
+A phone camera does more with a QR code than show its text when the text follows a known format: it
+offers to join a Wi-Fi network, save a contact, open a link, start an email, text or call a number.
+Those formats have escaping rules that are easy to get wrong (a `;` in a Wi-Fi password, a comma in
+a company name, a space in an email subject). `QrPayload` builds the text for you, validates it, and
+returns a plain `string` that you pass to `Barcodes.QrCode` like any other value:
+
+```csharp
+using TerraFluent.Barcode;
+
+byte[] png = Barcodes.QrCode(QrPayload.Wifi("Guest", "welcome123")).ToPng();
+```
+
+Because a payload is just a string, the rest of the fluent chain works as usual (error correction,
+styling, any output format), and the same payload works in `Barcodes.DataMatrix` or `Barcodes.Aztec`
+too. Every helper throws `ArgumentException` for input the format cannot express, so a bad label is
+caught before it is printed.
+
+## Wi-Fi
+
+```csharp
+string wifi = QrPayload.Wifi("Guest", "welcome123");
+// WIFI:T:WPA;S:Guest;P:welcome123;;
+
+QrPayload.Wifi("Office;5G", "p@ss;word", WifiSecurity.Wpa, hidden: true);
+// WIFI:T:WPA;S:Office\;5G;P:p@ss\;word;H:true;;
+
+QrPayload.Wifi("Lobby", null, WifiSecurity.None);
+// WIFI:T:nopass;S:Lobby;;
+```
+
+![A QR code that joins the Guest Wi-Fi network](/assets/img/barcode/payload-wifi.svg)
+
+`WifiSecurity.Wpa` covers WPA, WPA2 and WPA3 Personal. Backslash, semicolon, comma, colon and
+double quote are escaped in the network name and password. The name is at most 32 bytes as UTF-8; a
+WPA password is 8 to 63 characters or 64 hex digits, and a WEP key is 5 or 13 characters or 10 or
+26 hex digits.
+
+## Contact (vCard)
+
+```csharp
+string vcard = QrPayload.Contact(new ContactCard
+{
+    FirstName = "Ada",
+    LastName = "Lovelace",
+    Organization = "Analytical Engines Ltd",
+    MobilePhone = "+44 7700 900123",
+    Email = "ada@example.com",
+    Website = "https://example.com",
+});
+```
+
+![A QR code holding a vCard contact](/assets/img/barcode/payload-contact.svg)
+
+The result is a vCard 3.0 (RFC 2426), which iOS and Android both save as a contact. A card needs a
+first name, last name or organization; every other property (`JobTitle`, `Phone`, `MobilePhone`,
+`WorkPhone`, `Email`, `Website`, `Street`, `City`, `Region`, `PostalCode`, `Country`, `Birthday`,
+`Note`) is optional and left out when empty. Backslash, comma, semicolon and line breaks are escaped,
+phone numbers are normalized as for `QrPayload.Phone`, and the email and website are validated.
+
+A contact holds a lot of text, so its QR code is dense. Set only the fields you need, and give it a
+larger printed size or a smaller error-correction level if it is hard to scan.
+
+## Link
+
+```csharp
+QrPayload.Url("https://terrafluent.dev/barcode/");   // unchanged
+QrPayload.Url("terrafluent.dev/barcode");            // https://terrafluent.dev/barcode
+```
+
+A value without a scheme gets `https://` in front. Only `http` and `https` addresses are accepted, so a
+`javascript:` or other unexpected link cannot slip into a printed code.
+
+## Email
+
+```csharp
+QrPayload.Email("hello@example.com", subject: "Order 1042", body: "Hi,\nI have a question.");
+// mailto:hello@example.com?subject=Order%201042&body=Hi%2C%0D%0AI%20have%20a%20question.
+```
+
+The result is a `mailto:` link (RFC 6068). The subject and body are percent-encoded as UTF-8, and line
+breaks in the body become CRLF. The address must be a single address.
+
+## Phone call and text message
+
+```csharp
+QrPayload.Phone("+1 (555) 123-4567");                // tel:+15551234567
+QrPayload.Sms("+1 555 123 4567", "Running late");    // SMSTO:+15551234567:Running late
+```
+
+Spaces, dashes, dots and parentheses are removed, and a leading `+` is kept. Letters (such as
+`1-800-FLOWERS`) are rejected, because phones do not translate them.
+
+## GS1 Digital Link
+
+A [GS1 Digital Link](https://www.gs1.org/standards/gs1-digital-link) is a web address that carries
+GS1 identifiers, such as a product's GTIN, batch and expiry date. Point-of-sale scanners read the
+identifiers and phones open the web page, so one QR code on a pack does both jobs.
+
+```csharp
+QrPayload.Gs1DigitalLink("(01)09501101530003(10)ABC123(17)271231");
+// https://id.gs1.org/01/09501101530003/10/ABC123?17=271231
+
+QrPayload.Gs1DigitalLink(new Uri("https://brand.example.com"),
+    ("01", "09501101530003"), ("21", "SN-42"), ("10", "ABC123"));
+// https://brand.example.com/01/09501101530003/10/ABC123/21/SN-42
+```
+
+![A QR code holding a GS1 Digital Link](/assets/img/barcode/payload-gs1-digital-link.svg)
+
+Give the elements as an element string with AIs in parentheses (as for `Barcodes.Gs1Code128`) or as
+AI and data pairs. Without a domain, GS1's own resolver `https://id.gs1.org` is used; pass your own
+domain to send scans to your site.
+
+- Exactly one element must be a primary key: GTIN (01), SSCC (00), GLN (414), GRAI (8003), GIAI
+  (8004), GSRN (8017, 8018), GDTI (253), GCN (255), GINC (401), GSIN (402), ITIP (8006), CPID (8010)
+  or GMN (8013).
+- The key's qualifiers go in the path, in the order the standard sets, whatever order you give them:
+  CPV (22), batch (10) and serial (21) for a GTIN; GLN extension (254) for a GLN; and so on. Every
+  other AI becomes a query parameter, in the order given.
+- A GTIN of 8, 12 or 13 digits is padded with zeros to 14, as the standard requires.
+- Each AI's data is checked as for GS1-128 (length, character set, check digit, dates), and
+  characters outside the URI unreserved set are percent-encoded.
+
+This builds the uncompressed form of a Digital Link. The compressed form is not supported.
+
+
+====================================================================
 TerraFluent.Barcode — Dependency injection
 URL: https://terrafluent.dev/docs/barcode/dependency-injection/
 ====================================================================
@@ -12068,6 +12207,220 @@ var barcodes = new Mock<IBarcodeGenerator>();
 barcodes.Setup(b => b.Generate(BarcodeType.Code128, "SKU-1", BarcodeImageFormat.Png, null))
         .Returns([0x89, 0x50, 0x4E, 0x47]);
 ```
+
+
+====================================================================
+TerraFluent.Barcode — ASP.NET Core
+URL: https://terrafluent.dev/docs/barcode/aspnetcore/
+====================================================================
+
+# ASP.NET Core
+
+`TerraFluent.Barcode.AspNetCore` is a separate package for web apps on .NET 10. It adds three things
+on top of the library:
+
+- an endpoint that serves any barcode from a URL, with size limits, ETags and caching headers;
+- `IResult` helpers for minimal APIs and MVC controllers;
+- a Razor tag helper that renders a barcode as an `img` or as inline SVG.
+
+The core library stays dependency-free; only this package references ASP.NET Core.
+
+```shell
+dotnet add package TerraFluent.Barcode.AspNetCore
+```
+
+## Register
+
+```csharp
+using TerraFluent.Barcode;
+using TerraFluent.Barcode.AspNetCore;
+
+builder.Services.AddBarcodes(options =>
+{
+    options.Defaults = new BarcodeOptions { ModuleSize = 3, HumanReadableText = true };
+});
+```
+
+`AddBarcodes` registers a singleton `IBarcodeGenerator` that uses `options.Defaults`, unless you
+registered one already. The endpoint, the results and the tag helper all use that generator, and
+your own services can inject it as usual (see [Dependency injection](/docs/barcode/dependency-injection/)).
+
+## Serve barcodes from a URL
+
+```csharp
+app.MapBarcodes();               // GET and HEAD on /barcodes/{type}.{format?}
+app.MapBarcodes("/api/codes");   // or under any prefix
+```
+
+Then point an `img` at it:
+
+```html
+<img src="/barcodes/qr.svg?data=https%3A%2F%2Fexample.com" alt="example.com">
+<img src="/barcodes/code128.png?data=ABC-123&text=true&height=60" alt="ABC-123">
+<img src="/barcodes/ean13.png?data=590123412345" alt="5901234123457">
+```
+
+The path names the type and, optionally, the format:
+
+| Part | Values |
+| --- | --- |
+| `type` | Any `BarcodeType`, ignoring case, dashes and underscores (`code128`, `gs1-128`, `ean13`, `upca`, `itf14`, `qrcode`, `datamatrix`, `pdf417`, `aztec`, `maxicode`), and the aliases `qr`, `upc`, `dm`, `ean128`, `i2of5` and `nw7`. |
+| `format` | `png`, `jpg` / `jpeg` or `svg`. Without an extension the `format` query parameter applies, then `DefaultFormat` (PNG). |
+
+Query parameters, all optional except `data`:
+
+| Parameter | Meaning |
+| --- | --- |
+| `data` | The value to encode. Escape it with `Uri.EscapeDataString`. |
+| `moduleSize` | Module size in pixels, 1 to `MaxModuleSize` (64). |
+| `height` | Bar height in pixels for linear barcodes, 1 to `MaxBarHeight` (2048). |
+| `quietZone` | Quiet zone in modules, 0 to `MaxQuietZone` (64). |
+| `foreground`, `background` | Colours as `RRGGBB` or `RGB`, optionally after `%23` (an escaped `#`). |
+| `transparent` | `true` for a transparent background (PNG and SVG). |
+| `text` | `true` prints the human-readable text under a linear barcode; `false` turns off a default. |
+| `errorCorrection` | QR codes: `L`, `M`, `Q` or `H`. |
+| `checksum` | Code 39 and ITF: `true` adds the optional check character. |
+
+Names are case-insensitive, and `module-size` or `module_size` work too. A boolean given without a
+value (`&text`) means `true`.
+
+### Responses
+
+- **200** with the image, `Content-Length`, an `ETag`, `Cache-Control` and
+  `X-Content-Type-Options: nosniff`. SVG also gets
+  `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'`, so an SVG opened on its
+  own can never run script.
+- **304 Not Modified** when `If-None-Match` matches. The ETag comes from the request and the
+  configured defaults, so the endpoint answers without rendering anything.
+- **400 Bad Request** with a problem details body for invalid input: a missing `data`, a number out
+  of range, a value the symbology cannot encode (`"EAN-13 takes 12 or 13 digits"`), an option that
+  does not apply to the type (`height` on a QR code), or an image larger than `MaxImagePixels`.
+- **404 Not Found** for a type that is unknown or not in `AllowedTypes`.
+
+Errors are sent with `Cache-Control: no-store`.
+
+### Options
+
+| `BarcodeEndpointOptions` | Default | |
+| --- | --- | --- |
+| `Defaults` | empty | `BarcodeOptions` for the registered generator; query parameters override them. |
+| `AllowedTypes` | every type | Remove the types you do not need. |
+| `DefaultFormat` | `Png` | Used when neither the path nor the query names a format. |
+| `MaxDataLength` | 2048 | Longest `data`, in characters. |
+| `MaxImagePixels` | 4 MP | Largest image area. Checked before rendering. |
+| `MaxModuleSize`, `MaxBarHeight`, `MaxQuietZone` | 64, 2048, 64 | Limits for the query parameters. |
+| `CacheMaxAge` | 1 day | `TimeSpan.Zero` sends `no-cache`, so clients revalidate with the ETag every time. |
+| `PublicCache` | `true` | `false` sends `private`, for endpoints behind authorization. |
+
+```csharp
+builder.Services.AddBarcodes(options =>
+{
+    options.AllowedTypes.Clear();
+    options.AllowedTypes.Add(BarcodeType.QrCode);
+    options.AllowedTypes.Add(BarcodeType.Code128);
+    options.MaxDataLength = 512;
+    options.MaxImagePixels = 1024 * 1024;
+});
+```
+
+### Securing the endpoint
+
+The endpoint renders whatever a caller asks for, and rendering is CPU-bound. Keep the limits as low
+as your pages need, and on a public site add rate limiting. `MapBarcodes` returns an
+`IEndpointConventionBuilder`, so the usual conventions apply:
+
+```csharp
+builder.Services.AddRateLimiter(o => o.AddFixedWindowLimiter("barcodes", w =>
+{
+    w.PermitLimit = 60;
+    w.Window = TimeSpan.FromMinutes(1);
+}));
+
+app.UseRateLimiter();
+app.MapBarcodes().RequireRateLimiting("barcodes");
+
+// Or only for signed-in users, with private caching:
+app.MapBarcodes("/secure/barcodes").RequireAuthorization();
+```
+
+## Return a barcode from your own endpoint
+
+`Results.Extensions.Barcode` renders with the registered generator:
+
+```csharp
+app.MapGet("/labels/{sku}.png", (string sku) =>
+    Results.Extensions.Barcode(BarcodeType.Code128, sku));
+
+app.MapGet("/labels/{sku}.svg", (string sku) =>
+    Results.Extensions.Barcode(BarcodeType.Code128, sku, BarcodeImageFormat.Svg,
+        new BarcodeOptions { HumanReadableText = true }));
+```
+
+Options passed to a call replace the generator's defaults, as they do for `IBarcodeGenerator`.
+
+For styles that `BarcodeOptions` does not cover, build the barcode yourself and call
+`ToHttpResult`:
+
+```csharp
+app.MapGet("/tickets/{id}/qr", (string id) =>
+    Barcodes.QrCode($"https://example.com/t/{id}")
+        .ModuleSize(8)
+        .ModuleStyle(QrModuleStyle.Rounded)
+        .ToHttpResult(BarcodeImageFormat.Png, fileDownloadName: $"ticket-{id}.png"));
+```
+
+`fileDownloadName` makes the browser save the file instead of showing it. The result type,
+`BarcodeHttpResult`, describes itself for OpenAPI (200 with `image/png`, `image/jpeg` or
+`image/svg+xml`, 400 with problem details) when an endpoint declares it as its return type.
+
+MVC controllers can return the same results:
+
+```csharp
+[HttpGet("labels/{sku}")]
+public IResult Get(string sku) => Results.Extensions.Barcode(BarcodeType.Code128, sku);
+```
+
+These results do not add caching headers: the right policy depends on your data. A value that
+cannot be encoded becomes a 400 problem details response when the result runs.
+
+## Tag helper
+
+Register the tag helper in `_ViewImports.cshtml`:
+
+```cshtml
+@addTagHelper *, TerraFluent.Barcode.AspNetCore
+```
+
+Then use `<barcode>` in any view or page:
+
+```cshtml
+<barcode type="QrCode" value="@Model.Url" module-size="6" class="qr" />
+<barcode type="Code128" value="@Model.Sku" human-readable="true" inline-svg="true" width="240" />
+<barcode type="Ean13" value="@Model.Gtin" format="Png" alt="GTIN @Model.Gtin" />
+```
+
+By default the tag helper writes an `img` whose `src` is a `data:` URI, SVG unless `format` says
+otherwise, so the page needs no extra request. `inline-svg="true"` writes the `<svg>` markup into
+the page instead, so CSS can style it.
+
+| Attribute | |
+| --- | --- |
+| `type` | The `BarcodeType`. Default `Code128`. |
+| `value` | The data to encode. A null or empty value renders nothing. |
+| `format` | `Svg` (default), `Png` or `Jpeg`, for the `data:` URI. |
+| `inline-svg` | Writes inline SVG instead of an `img`. |
+| `module-size`, `height`, `quiet-zone` | Size, as in [Options](/docs/barcode/options/). |
+| `human-readable` | Text under a linear barcode. |
+| `foreground`, `background` | Colours as `#RRGGBB`. |
+| `transparent` | Transparent background. |
+| `error-correction` | QR level: `L`, `M`, `Q` or `H`. |
+
+Other attributes (`class`, `style`, `id`, `width`, ...) are copied to the `img` or `svg` element.
+`alt` defaults to the value; on inline SVG it becomes `aria-label` with `role="img"`. A `width` or
+`height` on inline SVG replaces the image's own size, and the `viewBox` keeps the proportions.
+
+The tag helper renders while the page renders, so a value the symbology cannot encode throws, as
+everywhere else in the library. Validate user input first, or use the endpoint, which answers 400.
 
 
 ====================================================================
@@ -14610,6 +14963,237 @@ MaxiCode (ISO/IEC 16023): fixed-size 2D code of hexagons around a bullseye, used
 
 
 ====================================================================
+TerraFluent.Barcode — API: ContactCard class
+URL: https://terrafluent.dev/docs/barcode/api/contactcard/
+====================================================================
+
+# Class ContactCard
+
+Namespace: [TerraFluent.Barcode](/docs/barcode/api/)  
+Assembly: TerraFluent.Barcode.dll  
+
+The details of a person or business, written as a vCard by
+<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Contact_TerraFluent_Barcode_ContactCard_">QrPayload.Contact</a> so that a phone's camera offers to save the
+contact. Set at least <a href="/docs/barcode/api/contactcard/#TerraFluent_Barcode_ContactCard_FirstName">ContactCard.FirstName</a>, <a href="/docs/barcode/api/contactcard/#TerraFluent_Barcode_ContactCard_LastName">ContactCard.LastName</a> or
+<a href="/docs/barcode/api/contactcard/#TerraFluent_Barcode_ContactCard_Organization">ContactCard.Organization</a>; every other property is optional.
+
+```csharp
+public sealed class ContactCard
+```
+
+#### Inheritance
+
+[object](https://learn.microsoft.com/dotnet/api/system.object) ← 
+[ContactCard](/docs/barcode/api/contactcard/)
+
+## Examples
+
+<pre><code class="lang-csharp">var card = new ContactCard
+{
+    FirstName = "Ada",
+    LastName = "Lovelace",
+    Organization = "Analytical Engines Ltd",
+    MobilePhone = "+44 20 7946 0958",
+    Email = "ada@example.com",
+};
+byte[] png = Barcodes.QrCode(QrPayload.Contact(card)).ToPng();</code></pre>
+
+## Properties
+
+### <a id="TerraFluent_Barcode_ContactCard_Birthday"></a> Birthday
+
+Date of birth. Only the date part is written.
+
+```csharp
+public DateTime? Birthday { get; set; }
+```
+
+#### Property Value
+
+ [DateTime](https://learn.microsoft.com/dotnet/api/system.datetime)?
+
+### <a id="TerraFluent_Barcode_ContactCard_City"></a> City
+
+City or locality.
+
+```csharp
+public string? City { get; set; }
+```
+
+#### Property Value
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)?
+
+### <a id="TerraFluent_Barcode_ContactCard_Country"></a> Country
+
+Country name.
+
+```csharp
+public string? Country { get; set; }
+```
+
+#### Property Value
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)?
+
+### <a id="TerraFluent_Barcode_ContactCard_Email"></a> Email
+
+Email address.
+
+```csharp
+public string? Email { get; set; }
+```
+
+#### Property Value
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)?
+
+### <a id="TerraFluent_Barcode_ContactCard_FirstName"></a> FirstName
+
+Given name.
+
+```csharp
+public string? FirstName { get; set; }
+```
+
+#### Property Value
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)?
+
+### <a id="TerraFluent_Barcode_ContactCard_JobTitle"></a> JobTitle
+
+Job title, for example <code>Head of Engineering</code>.
+
+```csharp
+public string? JobTitle { get; set; }
+```
+
+#### Property Value
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)?
+
+### <a id="TerraFluent_Barcode_ContactCard_LastName"></a> LastName
+
+Family name.
+
+```csharp
+public string? LastName { get; set; }
+```
+
+#### Property Value
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)?
+
+### <a id="TerraFluent_Barcode_ContactCard_MobilePhone"></a> MobilePhone
+
+Mobile phone number.
+
+```csharp
+public string? MobilePhone { get; set; }
+```
+
+#### Property Value
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)?
+
+### <a id="TerraFluent_Barcode_ContactCard_Note"></a> Note
+
+Free-text note. May span several lines.
+
+```csharp
+public string? Note { get; set; }
+```
+
+#### Property Value
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)?
+
+### <a id="TerraFluent_Barcode_ContactCard_Organization"></a> Organization
+
+Company or organization.
+
+```csharp
+public string? Organization { get; set; }
+```
+
+#### Property Value
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)?
+
+### <a id="TerraFluent_Barcode_ContactCard_Phone"></a> Phone
+
+Main (voice) phone number.
+
+```csharp
+public string? Phone { get; set; }
+```
+
+#### Property Value
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)?
+
+### <a id="TerraFluent_Barcode_ContactCard_PostalCode"></a> PostalCode
+
+Postal or ZIP code.
+
+```csharp
+public string? PostalCode { get; set; }
+```
+
+#### Property Value
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)?
+
+### <a id="TerraFluent_Barcode_ContactCard_Region"></a> Region
+
+State, province or region.
+
+```csharp
+public string? Region { get; set; }
+```
+
+#### Property Value
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)?
+
+### <a id="TerraFluent_Barcode_ContactCard_Street"></a> Street
+
+Street address. May span several lines.
+
+```csharp
+public string? Street { get; set; }
+```
+
+#### Property Value
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)?
+
+### <a id="TerraFluent_Barcode_ContactCard_Website"></a> Website
+
+Website, for example <code>https://terrafluent.dev</code>.
+
+```csharp
+public string? Website { get; set; }
+```
+
+#### Property Value
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)?
+
+### <a id="TerraFluent_Barcode_ContactCard_WorkPhone"></a> WorkPhone
+
+Work phone number.
+
+```csharp
+public string? WorkPhone { get; set; }
+```
+
+#### Property Value
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)?
+
+
+====================================================================
 TerraFluent.Barcode — API: DataMatrixShape enum
 URL: https://terrafluent.dev/docs/barcode/api/datamatrixshape/
 ====================================================================
@@ -14875,6 +15459,25 @@ output you need:
 string svg = Barcodes.QrCode("https://terrafluent.dev").ErrorCorrection(QrErrorCorrectionLevel.H).ToSvg();
 string uri = Barcodes.Ean13("590123412345").ToDataUri(BarcodeImageFormat.Png);</code></pre>
 
+ [ContactCard](/docs/barcode/api/contactcard/)
+
+The details of a person or business, written as a vCard by
+<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Contact_TerraFluent_Barcode_ContactCard_">QrPayload.Contact</a> so that a phone's camera offers to save the
+contact. Set at least <a href="/docs/barcode/api/contactcard/#TerraFluent_Barcode_ContactCard_FirstName">ContactCard.FirstName</a>, <a href="/docs/barcode/api/contactcard/#TerraFluent_Barcode_ContactCard_LastName">ContactCard.LastName</a> or
+<a href="/docs/barcode/api/contactcard/#TerraFluent_Barcode_ContactCard_Organization">ContactCard.Organization</a>; every other property is optional.
+
+ [QrPayload](/docs/barcode/api/qrpayload/)
+
+Builds the text that phone cameras and scanner apps act on: a contact to
+save, a Wi-Fi network to join, a link, an email, a text message, a call or
+a GS1 Digital Link. Each helper validates its input and escapes it the way
+the format requires, then returns a string to pass to
+<a href="/docs/barcode/api/barcodes/#TerraFluent_Barcode_Barcodes_QrCode_System_String_">Barcodes.QrCode</a> (or any other 2D symbology):
+
+<pre><code class="lang-csharp">byte[] png = Barcodes.QrCode(QrPayload.Wifi("Home", "correct horse battery")).ToPng();
+string svg = Barcodes.QrCode(QrPayload.Email("hello@example.com", subject: "Hi")).ToSvg();
+string url = QrPayload.Gs1DigitalLink(("01", "09501101530003"), ("10", "ABC123"));</code></pre>
+
 ### Structs
 
  [BarcodeColor](/docs/barcode/api/barcodecolor/)
@@ -14921,6 +15524,10 @@ How the three large corner squares (finder patterns, or "eyes") of a QR code are
  [QrModuleStyle](/docs/barcode/api/qrmodulestyle/)
 
 How the data modules (the small squares) of a QR code are drawn.
+
+ [WifiSecurity](/docs/barcode/api/wifisecurity/)
+
+How a Wi-Fi network is secured, for <a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Wifi_System_String_System_String_TerraFluent_Barcode_WifiSecurity_System_Boolean_">QrPayload.Wifi</a>.
 
 
 ====================================================================
@@ -15023,3 +15630,344 @@ Circles.
 
 Squares that join up with their neighbours and round only their outer
 corners, giving smooth, flowing shapes.
+
+
+====================================================================
+TerraFluent.Barcode — API: QrPayload class
+URL: https://terrafluent.dev/docs/barcode/api/qrpayload/
+====================================================================
+
+# Class QrPayload
+
+Namespace: [TerraFluent.Barcode](/docs/barcode/api/)  
+Assembly: TerraFluent.Barcode.dll  
+
+Builds the text that phone cameras and scanner apps act on: a contact to
+save, a Wi-Fi network to join, a link, an email, a text message, a call or
+a GS1 Digital Link. Each helper validates its input and escapes it the way
+the format requires, then returns a string to pass to
+<a href="/docs/barcode/api/barcodes/#TerraFluent_Barcode_Barcodes_QrCode_System_String_">Barcodes.QrCode</a> (or any other 2D symbology):
+
+<pre><code class="lang-csharp">byte[] png = Barcodes.QrCode(QrPayload.Wifi("Home", "correct horse battery")).ToPng();
+string svg = Barcodes.QrCode(QrPayload.Email("hello@example.com", subject: "Hi")).ToSvg();
+string url = QrPayload.Gs1DigitalLink(("01", "09501101530003"), ("10", "ABC123"));</code></pre>
+
+```csharp
+public static class QrPayload
+```
+
+#### Inheritance
+
+[object](https://learn.microsoft.com/dotnet/api/system.object) ← 
+[QrPayload](/docs/barcode/api/qrpayload/)
+
+## Fields
+
+### <a id="TerraFluent_Barcode_QrPayload_Gs1ResolverDomain"></a> Gs1ResolverDomain
+
+The resolver GS1 runs, used by <a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_ValueTuple_7bSystem_String_System_String_7d_5b_5d_">QrPayload.Gs1DigitalLink</a> when no domain is given.
+
+```csharp
+public const string Gs1ResolverDomain = "https://id.gs1.org"
+```
+
+#### Field Value
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+## Methods
+
+### <a id="TerraFluent_Barcode_QrPayload_Contact_TerraFluent_Barcode_ContactCard_"></a> Contact\(ContactCard\)
+
+A vCard 3.0 contact (RFC 2426) that phones offer to save. Text is
+escaped as vCard requires (backslash, comma, semicolon and line breaks),
+lines end in CRLF, and properties left <code>null</code> or empty are omitted.
+
+```csharp
+public static string Contact(ContactCard contact)
+```
+
+#### Parameters
+
+`contact` [ContactCard](/docs/barcode/api/contactcard/)
+
+#### Returns
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Exceptions
+
+ [ArgumentNullException](https://learn.microsoft.com/dotnet/api/system.argumentnullexception)
+
+<code class="paramref">contact</code> is <code>null</code>.
+
+ [ArgumentException](https://learn.microsoft.com/dotnet/api/system.argumentexception)
+
+The contact has no name or organization, or an email, website or phone number is not valid.
+
+### <a id="TerraFluent_Barcode_QrPayload_Email_System_String_System_String_System_String_"></a> Email\(string, string?, string?\)
+
+A <code>mailto:</code> link (RFC 6068) that opens a new email to
+<code class="paramref">address</code>, with an optional subject and body. Both are
+percent-encoded as UTF-8, and line breaks in the body become CRLF.
+
+```csharp
+public static string Email(string address, string? subject = null, string? body = null)
+```
+
+#### Parameters
+
+`address` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+`subject` [string](https://learn.microsoft.com/dotnet/api/system.string)?
+
+`body` [string](https://learn.microsoft.com/dotnet/api/system.string)?
+
+#### Returns
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Exceptions
+
+ [ArgumentException](https://learn.microsoft.com/dotnet/api/system.argumentexception)
+
+The address is not a single email address.
+
+### <a id="TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_String_"></a> Gs1DigitalLink\(string\)
+
+A GS1 Digital Link URI on GS1's resolver (<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1ResolverDomain">QrPayload.Gs1ResolverDomain</a>)
+from an element string with AIs in parentheses, for example
+<code>(01)09501101530003(10)ABC123(17)251231</code>. See
+<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_Uri_System_ValueTuple_7bSystem_String_System_String_7d_5b_5d_">QrPayload.Gs1DigitalLink</a> for the rules.
+
+```csharp
+public static string Gs1DigitalLink(string elementString)
+```
+
+#### Parameters
+
+`elementString` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+### <a id="TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_ValueTuple_System_String_System_String____"></a> Gs1DigitalLink\(params \(string Ai, string Data\)\[\]\)
+
+A GS1 Digital Link URI on GS1's resolver (<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1ResolverDomain">QrPayload.Gs1ResolverDomain</a>)
+from application identifier and data pairs. See
+<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_Uri_System_ValueTuple_7bSystem_String_System_String_7d_5b_5d_">QrPayload.Gs1DigitalLink</a> for the rules.
+
+```csharp
+public static string Gs1DigitalLink(params (string Ai, string Data)[] elements)
+```
+
+#### Parameters
+
+`elements` \([string](https://learn.microsoft.com/dotnet/api/system.string) [Ai](https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.string-.ai), [string](https://learn.microsoft.com/dotnet/api/system.string) [Data](https://learn.microsoft.com/dotnet/api/system.valuetuple\-system.string,system.string\-.data)\)\[\]
+
+#### Returns
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+### <a id="TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_Uri_System_String_"></a> Gs1DigitalLink\(Uri, string\)
+
+A GS1 Digital Link URI on your own <code class="paramref">domain</code>, from an
+element string with AIs in parentheses. See
+<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_Uri_System_ValueTuple_7bSystem_String_System_String_7d_5b_5d_">QrPayload.Gs1DigitalLink</a> for the rules.
+
+```csharp
+public static string Gs1DigitalLink(Uri domain, string elementString)
+```
+
+#### Parameters
+
+`domain` [Uri](https://learn.microsoft.com/dotnet/api/system.uri)
+
+`elementString` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+### <a id="TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_Uri_System_ValueTuple_System_String_System_String____"></a> Gs1DigitalLink\(Uri, params \(string Ai, string Data\)\[\]\)
+
+A GS1 Digital Link URI (GS1 Digital Link standard, uncompressed form) on
+<code class="paramref">domain</code>, for example
+<code>https://example.com/01/09501101530003/10/ABC123?17=251231</code>.
+
+```csharp
+public static string Gs1DigitalLink(Uri domain, params (string Ai, string Data)[] elements)
+```
+
+#### Parameters
+
+`domain` [Uri](https://learn.microsoft.com/dotnet/api/system.uri)
+
+`elements` \([string](https://learn.microsoft.com/dotnet/api/system.string) [Ai](https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.string-.ai), [string](https://learn.microsoft.com/dotnet/api/system.string) [Data](https://learn.microsoft.com/dotnet/api/system.valuetuple\-system.string,system.string\-.data)\)\[\]
+
+#### Returns
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Remarks
+
+Exactly one element must be a primary key: GTIN (01), SSCC (00), GLN (414)
+and the other GS1 keys. Its key qualifiers, such as CPV (22), batch (10)
+and serial (21) for a GTIN, go in the path in the order the standard
+sets, whatever order they are given in; every other AI becomes a query
+parameter. A GTIN of 8, 12 or 13 digits is padded to 14. Each AI's data is
+checked as for GS1-128, and characters outside the URI unreserved set
+are percent-encoded.
+
+#### Exceptions
+
+ [ArgumentException](https://learn.microsoft.com/dotnet/api/system.argumentexception)
+
+An AI is unknown or its data is invalid, there is not exactly one primary key, an AI repeats, or the domain is not an http or https address.
+
+### <a id="TerraFluent_Barcode_QrPayload_Phone_System_String_"></a> Phone\(string\)
+
+A <code>tel:</code> link that offers to call <code class="paramref">number</code>. Spaces,
+dashes, dots and parentheses are removed; a leading <code>+</code> for the
+international form is kept.
+
+```csharp
+public static string Phone(string number)
+```
+
+#### Parameters
+
+`number` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Exceptions
+
+ [ArgumentException](https://learn.microsoft.com/dotnet/api/system.argumentexception)
+
+The number has characters other than digits and those separators.
+
+### <a id="TerraFluent_Barcode_QrPayload_Sms_System_String_System_String_"></a> Sms\(string, string?\)
+
+An <code>SMSTO:</code> payload that opens a text message to
+<code class="paramref">number</code>, with <code class="paramref">message</code> filled in if
+given. The number is normalized as in <a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Phone_System_String_">QrPayload.Phone</a>.
+
+```csharp
+public static string Sms(string number, string? message = null)
+```
+
+#### Parameters
+
+`number` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+`message` [string](https://learn.microsoft.com/dotnet/api/system.string)?
+
+#### Returns
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Exceptions
+
+ [ArgumentException](https://learn.microsoft.com/dotnet/api/system.argumentexception)
+
+The number has characters other than digits and separators.
+
+### <a id="TerraFluent_Barcode_QrPayload_Url_System_String_"></a> Url\(string\)
+
+A link to a web page. A value without a scheme, such as
+<code>terrafluent.dev/barcode</code>, gets <code>https://</code> in front; otherwise
+the scheme must be <code>http</code> or <code>https</code>.
+
+```csharp
+public static string Url(string url)
+```
+
+#### Parameters
+
+`url` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Exceptions
+
+ [ArgumentException](https://learn.microsoft.com/dotnet/api/system.argumentexception)
+
+The value is not an absolute web address or contains spaces.
+
+### <a id="TerraFluent_Barcode_QrPayload_Wifi_System_String_System_String_TerraFluent_Barcode_WifiSecurity_System_Boolean_"></a> Wifi\(string, string?, WifiSecurity, bool\)
+
+A Wi-Fi network that phones offer to join, in the <code>WIFI:</code> format
+that Android and iOS cameras read. Backslash, semicolon, comma, colon and
+double quote in the network name and password are escaped.
+
+```csharp
+public static string Wifi(string ssid, string? password, WifiSecurity security = WifiSecurity.Wpa, bool hidden = false)
+```
+
+#### Parameters
+
+`ssid` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+The network name, up to 32 bytes as UTF-8.
+
+`password` [string](https://learn.microsoft.com/dotnet/api/system.string)?
+
+The passphrase: 8 to 63 characters (or 64 hex digits) for
+<a href="/docs/barcode/api/wifisecurity/#TerraFluent_Barcode_WifiSecurity_Wpa">WifiSecurity.Wpa</a>; 5 or 13 characters (or 10 or 26 hex
+digits) for <a href="/docs/barcode/api/wifisecurity/#TerraFluent_Barcode_WifiSecurity_Wep">WifiSecurity.Wep</a>; <code>null</code> or empty for
+<a href="/docs/barcode/api/wifisecurity/#TerraFluent_Barcode_WifiSecurity_None">WifiSecurity.None</a>.
+
+`security` [WifiSecurity](/docs/barcode/api/wifisecurity/)
+
+How the network is secured.
+
+`hidden` [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+<code>true</code> if the network does not broadcast its name.
+
+#### Returns
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Exceptions
+
+ [ArgumentException](https://learn.microsoft.com/dotnet/api/system.argumentexception)
+
+The name or password does not suit the security type.
+
+
+====================================================================
+TerraFluent.Barcode — API: WifiSecurity enum
+URL: https://terrafluent.dev/docs/barcode/api/wifisecurity/
+====================================================================
+
+# Enum WifiSecurity
+
+Namespace: [TerraFluent.Barcode](/docs/barcode/api/)  
+Assembly: TerraFluent.Barcode.dll  
+
+How a Wi-Fi network is secured, for <a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Wifi_System_String_System_String_TerraFluent_Barcode_WifiSecurity_System_Boolean_">QrPayload.Wifi</a>.
+
+```csharp
+public enum WifiSecurity
+```
+
+## Fields
+
+<a id="TerraFluent_Barcode_WifiSecurity_Wpa"></a>`Wpa = 0` 
+
+WPA, WPA2 or WPA3 Personal (a shared passphrase). The default.
+
+<a id="TerraFluent_Barcode_WifiSecurity_Wep"></a>`Wep = 1` 
+
+WEP, the obsolete scheme some old access points still use.
+
+<a id="TerraFluent_Barcode_WifiSecurity_None"></a>`None = 2` 
+
+An open network with no password.

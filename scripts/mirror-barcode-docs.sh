@@ -29,7 +29,7 @@ LLMS_FULL="$SITE/llms-full.txt"
 LLMS_MARK="# ---------- TerraFluent.Barcode ----------"
 
 # Sidebar order. Add new guides from the Barcode repo's docs/README.md here.
-BARCODE_ORDER=(introduction getting-started barcode-types output-formats options styling dependency-injection custom-rendering errors-and-limits performance roadmap)
+BARCODE_ORDER=(introduction getting-started barcode-types output-formats options styling qr-payloads dependency-injection aspnetcore custom-rendering errors-and-limits performance roadmap)
 
 [ -f "$SRC/getting-started.md" ] || { echo "ERROR: $SRC/getting-started.md not found; download the docs first (see the top of this script)." >&2; exit 1; }
 

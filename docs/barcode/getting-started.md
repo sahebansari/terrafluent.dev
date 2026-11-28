@@ -20,7 +20,7 @@ dotnet add package TerraFluent.Barcode
 Or add the package reference to your project file:
 
 ```xml
-<PackageReference Include="TerraFluent.Barcode" Version="1.2.0" />
+<PackageReference Include="TerraFluent.Barcode" Version="1.3.0" />
 ```
 
 ## Your first barcode
@@ -71,9 +71,14 @@ app.MapGet("/qr", async (HttpResponse response, string text) =>
 });
 ```
 
+For a ready-made barcode endpoint with caching and limits, result helpers and a Razor tag helper,
+add the `TerraFluent.Barcode.AspNetCore` package: see [ASP.NET Core](/docs/barcode/aspnetcore/).
+
 ## Next steps
 
 - [Barcode types](/docs/barcode/barcode-types/) for the rules of each symbology.
 - [Options](/docs/barcode/options/) for size, quiet zone, colours and text.
 - [Styling](/docs/barcode/styling/) for rounded modules, gradients and logos.
+- [QR payloads](/docs/barcode/qr-payloads/) for Wi-Fi, contact, email, SMS and GS1 Digital Link codes.
 - [Dependency injection](/docs/barcode/dependency-injection/) to inject `IBarcodeGenerator` into your services.
+- [ASP.NET Core](/docs/barcode/aspnetcore/) for the endpoint, result helpers and tag helper.

@@ -88,9 +88,17 @@
   Style QR codes and barcodes in C#: rounded, dotted and connected modules,
   shaped eyes, gradients, a centred logo and rounded bars, with examples.
 
+/docs/barcode/qr-payloads/: >-
+  QR codes that phones act on, in C#: Wi-Fi networks, vCard contacts, links,
+  email, SMS, phone calls and GS1 Digital Link, escaped and validated.
+
 /docs/barcode/dependency-injection/: >-
   Inject barcode generation into ASP.NET Core with IBarcodeGenerator: register
   BarcodeGenerator with shared BarcodeOptions defaults, and mock it in tests.
+
+/docs/barcode/aspnetcore/: >-
+  Serve barcodes from ASP.NET Core: a MapBarcodes endpoint with ETags, caching
+  and size limits, IResult helpers and a Razor barcode tag helper.
 
 /docs/barcode/custom-rendering/: >-
   Draw barcodes yourself: Encode() returns a BarcodeMatrix of dark and light

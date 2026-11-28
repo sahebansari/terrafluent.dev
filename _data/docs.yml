@@ -102,8 +102,12 @@ barcode:
     url: /docs/barcode/options/
   - title: "Styling"
     url: /docs/barcode/styling/
+  - title: "QR payloads"
+    url: /docs/barcode/qr-payloads/
   - title: "Dependency injection"
     url: /docs/barcode/dependency-injection/
+  - title: "ASP.NET Core"
+    url: /docs/barcode/aspnetcore/
   - title: "Custom rendering"
     url: /docs/barcode/custom-rendering/
   - title: "Errors, limits and thread safety"
