@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: "Roadmap — C# Barcode Docs"
-description: "These are planned. Aztec, ITF-14, Codabar, MaxiCode and the MCP server have shipped; see Barcode types."
+description: "These are planned. Micro QR, rMQR, GS1 DataBar, USPS Intelligent Mail, Aztec, ITF-14, Codabar, MaxiCode and the MCP server have shipped; see Barcode types."
 permalink: /docs/barcode/roadmap/
 doc_section: Barcode docs
 doc_section_url: /docs/
@@ -11,7 +11,7 @@ source_url: https://github.com/sahebansari/TerraFluent.Barcode/blob/main/docs/ro
 
 # Roadmap
 
-These are planned. Aztec, ITF-14, Codabar, MaxiCode and the [MCP server](https://github.com/sahebansari/TerraFluent.Barcode/tree/main/src/TerraFluent.Barcode.Mcp) have shipped; see [Barcode types](/docs/barcode/barcode-types/).
+These are planned. Micro QR, rMQR, GS1 DataBar, USPS Intelligent Mail, Aztec, ITF-14, Codabar, MaxiCode and the [MCP server](https://github.com/sahebansari/TerraFluent.Barcode/tree/main/src/TerraFluent.Barcode.Mcp) have shipped; see [Barcode types](/docs/barcode/barcode-types/).
 
 ## Smaller items
 
@@ -19,6 +19,7 @@ These are planned. Aztec, ITF-14, Codabar, MaxiCode and the [MCP server](https:/
 - Data Matrix C40, Text and EDIFACT compaction.
 - ITF-14 bearer bars.
 - Aztec runes and structured append; MaxiCode ECI and structured append.
+- GS1 DataBar Stacked, Stacked Omnidirectional and Expanded Stacked.
 
 Changes in each release are listed in the
 [changelog](https://github.com/sahebansari/TerraFluent.Barcode/blob/main/CHANGELOG.md). Ideas and

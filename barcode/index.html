@@ -21,7 +21,9 @@ faq:
       Code 128, GS1-128, Code 39 (including Full ASCII), EAN-13, EAN-8 and UPC-A with
       EAN-2 and EAN-5 add-ons, QR codes (versions 1-40, levels L/M/Q/H), Data Matrix
       (ECC 200, square and rectangular), PDF417, Interleaved 2 of 5, ITF-14, Codabar,
-      Aztec (compact and full-range) and MaxiCode (modes 2 to 6, drawn as hexagons).
+      Aztec (compact and full-range), MaxiCode (modes 2 to 6, drawn as hexagons), Micro QR
+      (M1 to M4), rMQR (all 32 sizes), GS1 DataBar Omnidirectional, Limited and Expanded,
+      and the USPS Intelligent Mail four-state barcode.
   - q: Which output formats can I get?
     a: >-
       PNG, JPEG and SVG, returned as a byte array, a string, a Stream, base64, a data:
@@ -52,7 +54,7 @@ faq:
     a: >-
       Yes. TerraFluent.Barcode.Mcp is a Model Context Protocol server, installed as a .NET
       tool (terrafluent-barcode-mcp), that gives assistants such as Claude Desktop, VS Code
-      and Cursor tools to generate any supported barcode or a styled QR code as PNG, JPEG,
+      and Cursor tools to generate any of the twenty supported barcodes or a styled QR code as PNG, JPEG,
       SVG, base64 or a data URI.
   - q: Is TerraFluent.Barcode free for commercial use?
     a: >-
@@ -66,7 +68,7 @@ faq:
     <span class="hero-badge"><span class="dot"></span> TerraFluent.Barcode · v{{ site.data.versions.barcode }}</span>
     <h1>Barcodes and QR codes in C#, <span class="grad">in every format you need</span></h1>
     <p class="hero-lede">
-      A fluent, dependency-free .NET library for fourteen linear and 2D symbologies —
+      A fluent, dependency-free .NET library for twenty linear, 2D and postal symbologies —
       returned as PNG, JPEG or SVG, as bytes, streams, base64 or data URIs. No
       System.Drawing, no SkiaSharp, no web service.
     </p>
@@ -92,7 +94,7 @@ faq:
   <section aria-labelledby="barcode-gallery-title" style="padding-bottom: 0">
     <div class="section-head">
       <span class="eyebrow" style="color: var(--accent-barcode)">Symbologies</span>
-      <h2 id="barcode-gallery-title">Fourteen symbologies, rendered by the library itself</h2>
+      <h2 id="barcode-gallery-title">Twenty symbologies, rendered by the library itself</h2>
       <p>Every image on this page is the library's own SVG output, generated from the code in the docs.</p>
     </div>
     <div class="barcode-gallery">
@@ -110,6 +112,12 @@ faq:
       <a href="{{ '/docs/barcode/barcode-types/#codabar' | relative_url }}"><img src="{{ '/assets/img/barcode/codabar.svg' | relative_url }}" alt="Codabar barcode" loading="lazy"><span>Codabar</span></a>
       <a href="{{ '/docs/barcode/barcode-types/#aztec' | relative_url }}"><img src="{{ '/assets/img/barcode/aztec.svg' | relative_url }}" alt="Aztec code" loading="lazy"><span>Aztec</span></a>
       <a href="{{ '/docs/barcode/barcode-types/#maxicode' | relative_url }}"><img src="{{ '/assets/img/barcode/maxicode.svg' | relative_url }}" alt="MaxiCode" loading="lazy"><span>MaxiCode</span></a>
+      <a href="{{ '/docs/barcode/barcode-types/#micro-qr' | relative_url }}"><img src="{{ '/assets/img/barcode/micro-qr.svg' | relative_url }}" alt="Micro QR code" loading="lazy"><span>Micro QR</span></a>
+      <a href="{{ '/docs/barcode/barcode-types/#rmqr' | relative_url }}"><img src="{{ '/assets/img/barcode/rmqr.svg' | relative_url }}" alt="Rectangular Micro QR (rMQR) code" loading="lazy"><span>rMQR</span></a>
+      <a href="{{ '/docs/barcode/barcode-types/#gs1-databar' | relative_url }}"><img src="{{ '/assets/img/barcode/databar.svg' | relative_url }}" alt="GS1 DataBar Omnidirectional barcode" loading="lazy"><span>GS1 DataBar</span></a>
+      <a href="{{ '/docs/barcode/barcode-types/#gs1-databar-limited' | relative_url }}"><img src="{{ '/assets/img/barcode/databar-limited.svg' | relative_url }}" alt="GS1 DataBar Limited barcode" loading="lazy"><span>DataBar Limited</span></a>
+      <a href="{{ '/docs/barcode/barcode-types/#gs1-databar-expanded' | relative_url }}"><img src="{{ '/assets/img/barcode/databar-expanded.svg' | relative_url }}" alt="GS1 DataBar Expanded barcode" loading="lazy"><span>DataBar Expanded</span></a>
+      <a href="{{ '/docs/barcode/barcode-types/#usps-intelligent-mail' | relative_url }}"><img src="{{ '/assets/img/barcode/intelligent-mail.svg' | relative_url }}" alt="USPS Intelligent Mail barcode" loading="lazy"><span>USPS IMb</span></a>
     </div>
   </section>
 
@@ -308,7 +316,7 @@ byte[] png = Barcodes.QrCode(userText)
     <span class="version-chip">v{{ site.data.versions.barcode }}</span>
     <h2>What's inside</h2>
     <ul>
-      <li><strong>Fourteen symbologies</strong>: Code 128, GS1-128, Code 39, EAN-13, EAN-8, UPC-A with EAN-2/EAN-5 add-ons, Interleaved 2 of 5, ITF-14, Codabar, QR code, Data Matrix, PDF417, Aztec and MaxiCode.</li>
+      <li><strong>Twenty symbologies</strong>: Code 128, GS1-128, Code 39, EAN-13, EAN-8, UPC-A with EAN-2/EAN-5 add-ons, Interleaved 2 of 5, ITF-14, Codabar, GS1 DataBar (Omnidirectional, Limited, Expanded), USPS Intelligent Mail, QR code, Micro QR, rMQR, Data Matrix, PDF417, Aztec and MaxiCode.</li>
       <li><strong>Every output</strong>: PNG, JPEG and SVG as bytes, strings, streams, base64, data URIs or files.</li>
       <li><strong>Styled codes</strong>: module and eye shapes, gradients, logos and rounded bars in every format.</li>
       <li><strong>QR payloads</strong>: <code>QrPayload</code> builds Wi-Fi, vCard contact, link, email, SMS, phone and GS1 Digital Link text that phone cameras act on.</li>
@@ -328,7 +336,7 @@ byte[] png = Barcodes.QrCode(userText)
     </div>
     <div class="docs-grid">
       <a href="{{ '/docs/barcode/getting-started/' | relative_url }}">Getting Started<span>Your first barcode and QR code</span></a>
-      <a href="{{ '/docs/barcode/barcode-types/' | relative_url }}">Barcode Types<span>All fourteen symbologies, rules + examples</span></a>
+      <a href="{{ '/docs/barcode/barcode-types/' | relative_url }}">Barcode Types<span>All twenty symbologies, rules + examples</span></a>
       <a href="{{ '/docs/barcode/output-formats/' | relative_url }}">Output Formats<span>PNG, JPEG, SVG, streams, data URIs</span></a>
       <a href="{{ '/docs/barcode/options/' | relative_url }}">Options<span>Size, quiet zone, colours, text</span></a>
       <a href="{{ '/docs/barcode/styling/' | relative_url }}">Styling<span>Shapes, gradients, logos</span></a>
