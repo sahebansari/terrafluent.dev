@@ -20,6 +20,10 @@
       url: /chart/
       tagline: Server-side SVG charts
       accent: chart
+    - title: Barcode
+      url: /barcode/
+      tagline: Barcodes and QR codes, PNG/SVG/JPEG
+      accent: barcode
 - title: Docs
   url: /docs/
 - title: Samples

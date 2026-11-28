@@ -1,0 +1,338 @@
+---
+layout: default
+title: C# Barcode & QR Code Generator — PNG, SVG, Zero Dependencies
+nav_title: Barcode
+description: >-
+  Generate Code 128, EAN-13, UPC-A, QR codes, Data Matrix and PDF417 in C# as
+  PNG, JPEG or SVG — bytes, streams, base64 or data URIs. Zero dependencies, MIT.
+software:
+  name: TerraFluent.Barcode
+  key: barcode
+  nuget: https://www.nuget.org/packages/TerraFluent.Barcode
+  repo: https://github.com/sahebansari/TerraFluent.Barcode
+faq:
+  - q: Does TerraFluent.Barcode need System.Drawing, SkiaSharp or ImageSharp?
+    a: >-
+      No. Every encoder and image writer — PNG, JPEG and SVG — is implemented in the
+      library itself, with no package dependencies and no native code, so it runs the
+      same on Windows, Linux, macOS, containers and serverless.
+  - q: Which barcode types does it support?
+    a: >-
+      Code 128, GS1-128, Code 39 (including Full ASCII), EAN-13, EAN-8 and UPC-A with
+      EAN-2 and EAN-5 add-ons, QR codes (versions 1-40, levels L/M/Q/H), Data Matrix
+      (ECC 200, square and rectangular) and PDF417. Aztec, ITF-14, Codabar and MaxiCode
+      are on the roadmap.
+  - q: Which output formats can I get?
+    a: >-
+      PNG, JPEG and SVG, returned as a byte array, a string, a Stream, base64, a data:
+      URI for an img element, or written to a file or stream, synchronously or
+      asynchronously.
+  - q: Which .NET versions does TerraFluent.Barcode support?
+    a: >-
+      It targets netstandard2.0 and net10.0, so it runs on .NET Framework 4.6.1+, .NET
+      Core 2.0+, Mono, Unity and every modern .NET release. The net10.0 build is
+      trimming and Native AOT compatible, and the assembly is strong-named.
+  - q: Can I style QR codes with rounded dots, colours and a logo?
+    a: >-
+      Yes. Rounded, dotted and connected modules, rounded or circular eyes, eye colours,
+      horizontal, vertical, diagonal and radial gradients, and a centred PNG logo work in
+      every output format. Every style keeps each module's centre where scanners read it,
+      and colours are checked for scanner contrast.
+  - q: Is TerraFluent.Barcode free for commercial use?
+    a: >-
+      Yes. It is MIT licensed, free for personal, commercial and open-source projects with
+      no watermarks or paid tiers. The embedded human-readable font outlines come from
+      JetBrains Mono under the SIL Open Font License.
+---
+
+<section class="hero page-hero accent-scope-barcode">
+  <div class="container">
+    <span class="hero-badge"><span class="dot"></span> TerraFluent.Barcode · v{{ site.data.versions.barcode }}</span>
+    <h1>Barcodes and QR codes in C#, <span class="grad">in every format you need</span></h1>
+    <p class="hero-lede">
+      A fluent, dependency-free .NET library for nine linear and 2D symbologies —
+      returned as PNG, JPEG or SVG, as bytes, streams, base64 or data URIs. No
+      System.Drawing, no SkiaSharp, no web service.
+    </p>
+    <div class="hero-ctas" style="margin-top: 28px">
+      <a class="btn btn-primary" href="{{ '/docs/barcode/getting-started/' | relative_url }}">Get started</a>
+      <a class="btn btn-ghost" href="{{ site.repos.barcode }}" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="{{ site.nuget.barcode }}" target="_blank" rel="noopener">NuGet</a>
+    </div>
+    <div class="badge-row">
+      <a href="{{ site.nuget.barcode }}" target="_blank" rel="noopener"><img src="https://img.shields.io/nuget/v/TerraFluent.Barcode?label=nuget&color=c2410c" alt="NuGet version" width="106" height="20"></a>
+      <a href="{{ site.nuget.barcode }}" target="_blank" rel="noopener"><img src="https://img.shields.io/nuget/dt/TerraFluent.Barcode?label=downloads&color=2f4858" alt="NuGet downloads" width="120" height="20"></a>
+      <a href="{{ site.repos.barcode }}/blob/main/LICENSE" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/license-MIT-2f4858" alt="MIT license" width="82" height="20"></a>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="prose" style="padding-bottom: 0">
+    {% include install-row.html package="TerraFluent.Barcode" %}
+  </div>
+
+  <!-- Gallery -->
+  <section aria-labelledby="barcode-gallery-title" style="padding-bottom: 0">
+    <div class="section-head">
+      <span class="eyebrow" style="color: var(--accent-barcode)">Symbologies</span>
+      <h2 id="barcode-gallery-title">Nine symbologies, rendered by the library itself</h2>
+      <p>Every image on this page is the library's own SVG output, generated from the code in the docs.</p>
+    </div>
+    <div class="barcode-gallery">
+      <a href="{{ '/docs/barcode/barcode-types/#code-128' | relative_url }}"><img src="{{ '/assets/img/barcode/code128.svg' | relative_url }}" alt="Code 128 barcode" loading="lazy"><span>Code 128</span></a>
+      <a href="{{ '/docs/barcode/barcode-types/#gs1-128' | relative_url }}"><img src="{{ '/assets/img/barcode/gs1-128.svg' | relative_url }}" alt="GS1-128 barcode" loading="lazy"><span>GS1-128</span></a>
+      <a href="{{ '/docs/barcode/barcode-types/#code-39' | relative_url }}"><img src="{{ '/assets/img/barcode/code39.svg' | relative_url }}" alt="Code 39 barcode" loading="lazy"><span>Code 39</span></a>
+      <a href="{{ '/docs/barcode/barcode-types/#ean-13' | relative_url }}"><img src="{{ '/assets/img/barcode/ean13-addon.svg' | relative_url }}" alt="EAN-13 barcode with EAN-5 add-on" loading="lazy"><span>EAN-13 + add-on</span></a>
+      <a href="{{ '/docs/barcode/barcode-types/#ean-8' | relative_url }}"><img src="{{ '/assets/img/barcode/ean8.svg' | relative_url }}" alt="EAN-8 barcode" loading="lazy"><span>EAN-8</span></a>
+      <a href="{{ '/docs/barcode/barcode-types/#upc-a' | relative_url }}"><img src="{{ '/assets/img/barcode/upca.svg' | relative_url }}" alt="UPC-A barcode" loading="lazy"><span>UPC-A</span></a>
+      <a href="{{ '/docs/barcode/barcode-types/#qr-code' | relative_url }}"><img src="{{ '/assets/img/barcode/qr.svg' | relative_url }}" alt="QR code" loading="lazy"><span>QR code</span></a>
+      <a href="{{ '/docs/barcode/barcode-types/#data-matrix' | relative_url }}"><img src="{{ '/assets/img/barcode/datamatrix.svg' | relative_url }}" alt="Data Matrix code" loading="lazy"><span>Data Matrix</span></a>
+      <a href="{{ '/docs/barcode/barcode-types/#pdf417' | relative_url }}"><img src="{{ '/assets/img/barcode/pdf417.svg' | relative_url }}" alt="PDF417 code" loading="lazy"><span>PDF417</span></a>
+    </div>
+  </section>
+
+  <div class="section-head features-head">
+    <span class="eyebrow" style="color: var(--accent-barcode)">Capabilities</span>
+    <h2 id="barcode-features-title">Barcode generator features</h2>
+    <p>One fluent chain from value to image, with standard-correct defaults, validation you can show to users, and output for every surface.</p>
+  </div>
+
+  <div class="features accent-scope-barcode">
+
+    <!-- Quick start -->
+    <div class="feature">
+      <div class="feature-text">
+        <span class="eyebrow">Quick start</span>
+        <h3>A barcode in one fluent chain</h3>
+        <p>
+          Pick a symbology on <code>Barcodes</code>, set any options, and ask for the
+          output. The value is checked straight away, so a bad check digit fails where
+          you pass it, with a message you can show.
+        </p>
+        <ul>
+          <li>Standard quiet zones, module sizes and check digits by default</li>
+          <li>Human-readable text from embedded font outlines, no installed fonts</li>
+          <li>Encoded once per builder, reused for every output format</li>
+        </ul>
+      </div>
+      <div class="feature-code">
+        <div class="code-panel">
+{% highlight csharp %}
+using TerraFluent.Barcode;
+
+byte[] png = Barcodes.Code128("ABC-12345")
+    .HumanReadableText()
+    .ToPng();
+
+string svg = Barcodes.QrCode("https://terrafluent.dev")
+    .ErrorCorrection(QrErrorCorrectionLevel.H)
+    .ModuleSize(6)
+    .ToSvg();
+
+Barcodes.Ean13("590123412345").Save("ean13.svg");
+{% endhighlight %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Outputs -->
+    <div class="feature flip">
+      <div class="feature-text">
+        <span class="eyebrow">Output formats</span>
+        <h3>PNG, JPEG, SVG — as bytes, strings, streams or files</h3>
+        <p>
+          Plain codes are written as 1-bit PNGs, the smallest lossless form; SVG gets real
+          vector shapes and gradients. Base64 and data URIs drop straight into JSON, HTML
+          and e-mail.
+        </p>
+        <ul>
+          <li><code>ToPng</code>, <code>ToJpeg</code>, <code>ToSvg</code>, <code>ToBytes</code>, <code>ToStream</code></li>
+          <li><code>ToBase64</code> and <code>ToDataUri</code> for web pages and APIs</li>
+          <li><code>WriteToAsync</code> and <code>SaveAsync</code> with cancellation</li>
+        </ul>
+      </div>
+      <div class="feature-code">
+        <div class="code-panel">
+{% highlight csharp %}
+var qr = Barcodes.QrCode("https://terrafluent.dev");
+
+byte[] png     = qr.ToPng();
+byte[] jpeg    = qr.JpegQuality(95).ToJpeg();
+string base64  = qr.ToBase64();
+string dataUri = qr.ToDataUri(BarcodeImageFormat.Svg);
+
+// Stream straight into an ASP.NET Core response:
+await qr.WriteToAsync(response.Body, BarcodeImageFormat.Png);
+{% endhighlight %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Styling -->
+    <div class="feature">
+      <div class="feature-text">
+        <span class="eyebrow">Styling</span>
+        <h3>Branded QR codes that still scan</h3>
+        <p>
+          Rounded, dotted and connected modules, shaped and coloured eyes, gradients and a
+          centred logo — in PNG, JPEG and SVG. Every style keeps each module's centre where
+          scanners sample it, and colours are checked for contrast.
+        </p>
+        <ul>
+          <li><code>ModuleStyle</code>, <code>EyeStyle</code>, <code>EyeColor</code></li>
+          <li>Horizontal, vertical, diagonal and radial <code>Gradient</code></li>
+          <li><code>Logo</code> switches to error correction level H automatically</li>
+        </ul>
+        <p class="barcode-style-row">
+          <img src="{{ '/assets/img/barcode/style-module-dots.svg' | relative_url }}" alt="QR code with dot modules" width="110" height="110" loading="lazy">
+          <img src="{{ '/assets/img/barcode/style-gradient-radial.svg' | relative_url }}" alt="QR code with a radial gradient" width="110" height="110" loading="lazy">
+          <img src="{{ '/assets/img/barcode/style-logo.svg' | relative_url }}" alt="QR code with a logo" width="110" height="110" loading="lazy">
+        </p>
+      </div>
+      <div class="feature-code">
+        <div class="code-panel">
+{% highlight csharp %}
+string svg = Barcodes.QrCode("https://terrafluent.dev")
+    .ModuleSize(8)
+    .ModuleStyle(QrModuleStyle.Dots)
+    .EyeStyle(QrEyeStyle.Circle)
+    .Gradient("#1A3C8F", "#7B1FA2", GradientDirection.Diagonal)
+    .Logo(File.ReadAllBytes("logo.png"), scale: 0.25)
+    .ToSvg();
+
+// Pill-shaped bars for linear codes:
+Barcodes.Code128("ABC-12345").RoundedBars()
+    .Gradient("#0D47A1", "#7B1FA2", GradientDirection.Horizontal);
+{% endhighlight %}
+        </div>
+      </div>
+    </div>
+
+    <!-- DI -->
+    <div class="feature flip">
+      <div class="feature-text">
+        <span class="eyebrow">Testability</span>
+        <h3>Dependency injection via <code>IBarcodeGenerator</code></h3>
+        <p>
+          Register one thread-safe <code>BarcodeGenerator</code> with shared defaults and
+          inject the interface into controllers and services — or mock it in tests.
+        </p>
+        <ul>
+          <li>One <code>BarcodeOptions</code> serves every symbology</li>
+          <li>Per-call options override the defaults</li>
+          <li><code>Create</code> returns a builder for gradients and logos</li>
+        </ul>
+      </div>
+      <div class="feature-code">
+        <div class="code-panel">
+{% highlight csharp %}
+services.AddSingleton<IBarcodeGenerator>(new BarcodeGenerator(new BarcodeOptions
+{
+    ModuleSize = 3,
+    HumanReadableText = true,
+}));
+
+public class LabelController(IBarcodeGenerator barcodes) : ControllerBase
+{
+    [HttpGet("labels/{sku}.png")]
+    public IActionResult Get(string sku) =>
+        File(barcodes.Generate(BarcodeType.Code128, sku), "image/png");
+}
+{% endhighlight %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Safety and performance -->
+    <div class="feature">
+      <div class="feature-text">
+        <span class="eyebrow">Production-ready</span>
+        <h3>Fast, bounded and safe for untrusted input</h3>
+        <p>
+          A Code 128 PNG takes about 25 µs and a QR code about 0.1 ms. Images are rendered
+          a band of rows at a time and capped in size, and <code>ImageSizeLimit</code>
+          lowers the cap when sizes come from user input.
+        </p>
+        <ul>
+          <li>Clear <code>ArgumentException</code> messages for invalid values</li>
+          <li>WCAG contrast check on every colour, light-on-dark allowed</li>
+          <li>Thread-safe static API; trimming and Native AOT compatible</li>
+        </ul>
+      </div>
+      <div class="feature-code">
+        <div class="code-panel">
+{% highlight csharp %}
+try
+{
+    Barcodes.Ean13("5901234123458");
+}
+catch (ArgumentException ex)
+{
+    // "Invalid EAN-13 check digit: '8' should be '7'."
+}
+
+byte[] png = Barcodes.QrCode(userText)
+    .ModuleSize(userModuleSize)
+    .ImageSizeLimit(4_000_000)
+    .ToPng();
+{% endhighlight %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- What's inside -->
+  <div class="whatsnew">
+    <span class="version-chip">v{{ site.data.versions.barcode }}</span>
+    <h2>What's inside</h2>
+    <ul>
+      <li><strong>Nine symbologies</strong>: Code 128, GS1-128, Code 39, EAN-13, EAN-8, UPC-A with EAN-2/EAN-5 add-ons, QR code, Data Matrix and PDF417.</li>
+      <li><strong>Every output</strong>: PNG, JPEG and SVG as bytes, strings, streams, base64, data URIs or files.</li>
+      <li><strong>Styled codes</strong>: module and eye shapes, gradients, logos and rounded bars in every format.</li>
+      <li><strong>Zero dependencies</strong>: netstandard2.0 and net10.0, strong-named, trimming and Native AOT compatible.</li>
+    </ul>
+    <p style="margin: 12px 0 0; font-size: 0.9rem"><a href="{{ site.repos.barcode }}/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog on GitHub →</a></p>
+  </div>
+
+  <!-- Docs -->
+  <section aria-labelledby="docs-title" style="padding-top: 0">
+    <div class="section-head">
+      <span class="eyebrow" style="color: var(--accent-barcode)">Documentation</span>
+      <h2 id="docs-title">Documented like a product</h2>
+      <p>Guides from your first label to custom rendering, with a rendered example for every option, plus the full API reference.</p>
+    </div>
+    <div class="docs-grid">
+      <a href="{{ '/docs/barcode/getting-started/' | relative_url }}">Getting Started<span>Your first barcode and QR code</span></a>
+      <a href="{{ '/docs/barcode/barcode-types/' | relative_url }}">Barcode Types<span>All nine symbologies, rules + examples</span></a>
+      <a href="{{ '/docs/barcode/output-formats/' | relative_url }}">Output Formats<span>PNG, JPEG, SVG, streams, data URIs</span></a>
+      <a href="{{ '/docs/barcode/options/' | relative_url }}">Options<span>Size, quiet zone, colours, text</span></a>
+      <a href="{{ '/docs/barcode/styling/' | relative_url }}">Styling<span>Shapes, gradients, logos</span></a>
+      <a href="{{ '/docs/barcode/dependency-injection/' | relative_url }}">Dependency Injection<span>IBarcodeGenerator and options</span></a>
+      <a href="{{ '/docs/barcode/errors-and-limits/' | relative_url }}">Errors &amp; Limits<span>Validation, size caps, threads</span></a>
+      <a href="{{ '/docs/barcode/api/' | relative_url }}">API Reference<span>Every type and member</span></a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  {% include faq.html %}
+
+  <!-- CTA -->
+  <section class="cta-band cta-band-soft" aria-labelledby="barcode-cta">
+    <h2 id="barcode-cta">Barcodes that drop straight into your documents</h2>
+    <p>
+      Use an SVG or PNG from TerraFluent.Barcode in a PDF, an HTML report or a Word
+      document, or return it straight from an API.
+    </p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="{{ '/docs/barcode/getting-started/' | relative_url }}">Getting started</a>
+      <a class="btn btn-ghost" href="{{ '/' | relative_url }}">See all solutions</a>
+    </div>
+    <p style="margin-top: 18px; font-size: 0.9rem">
+      Building documents too? See
+      <a href="{{ '/pdf/' | relative_url }}">PDF Reporting</a>,
+      <a href="{{ '/html/' | relative_url }}">HTML Reporting</a>, or
+      <a href="{{ '/docx/' | relative_url }}">DOCX Reporting</a>.
+    </p>
+  </section>
+</div>

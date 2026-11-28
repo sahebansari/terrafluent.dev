@@ -2,8 +2,17 @@
 
 `mirror-docs.sh` — regenerates `docs/html/*.md`, `docs/docx/*.md`, `docs/pdf/*.md`,
 `docs/chart/*.md`, `_data/docs.yml` and `llms-full.txt` from the library repos'
-docs folders, stages the Chart repo's showcase page in `_showcase-source/`, and
-then runs `split_showcase.py`.
+docs folders, stages the Chart repo's showcase page in `_showcase-source/`, runs
+`split_showcase.py`, and finally `mirror-barcode-docs.sh`.
+
+`mirror-barcode-docs.sh` — regenerates `docs/barcode/*.md` (guides),
+`docs/barcode/api/*.md` (API reference) and `assets/img/barcode/` (example images)
+from the whole `docs/` folder of TerraFluent.Barcode, and replaces the `barcode:`
+block of `_data/docs.yml` and the Barcode part of `llms-full.txt`. It can run on
+its own after a Barcode docs change. The Barcode repo keeps its images and API
+pages generated from the code (its `docs/build.sh`), so nothing here renders
+them. Guide order is `BARCODE_ORDER` at the top of the script; meta descriptions
+for the guides are in `_data/seo_descriptions.yml`.
 
 `split_showcase.py` — splits that one 2.9 MB showcase page into the hub-and-spoke
 set under `/chart/`: the gallery index at `/chart/showcase/`, 27 chart-type
@@ -47,6 +56,10 @@ done
 # in _showcase-source/ by the script below (BOM stripped), then split into the
 # /chart/ hub-and-spoke pages by split_showcase.py
 curl -sf "https://raw.githubusercontent.com/sahebansari/TerraFluent.Chart.Reporting/master/docs/showcase.html" -o "$SCRATCH/docs-chart/showcase.html"
+# the whole Barcode docs folder (guides, images/, api/); default branch main
+rm -rf "$SCRATCH/docs-barcode" && mkdir -p "$SCRATCH/docs-barcode"
+curl -sfL https://codeload.github.com/sahebansari/TerraFluent.Barcode/tar.gz/main \
+  | tar -xz --strip-components=2 -C "$SCRATCH/docs-barcode" --wildcards '*/docs/*'
 # 2. convert
 bash scripts/mirror-docs.sh
 ```

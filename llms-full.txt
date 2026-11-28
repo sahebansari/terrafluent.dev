@@ -11223,3 +11223,3470 @@ Use something else when:
 Related: pie, radar, treemap
 
 <!-- END chart-type-guidance -->
+
+
+
+
+# ---------- TerraFluent.Barcode ----------
+
+
+====================================================================
+TerraFluent.Barcode — Introduction
+URL: https://terrafluent.dev/docs/barcode/introduction/
+====================================================================
+
+# Introduction
+
+TerraFluent.Barcode turns a value into a barcode image with one fluent chain:
+
+```csharp
+byte[] png = Barcodes.Ean13("590123412345").HumanReadableText().ToPng();
+```
+
+![EAN-13 barcode for 5901234123457](/assets/img/barcode/ean13.svg)
+
+Each call has three parts:
+
+1. **Pick a symbology.** A static method on [Barcodes](/docs/barcode/api/barcodes/) such as `Code128`,
+   `QrCode` or `Pdf417` validates the value and returns a [BarcodeBuilder](/docs/barcode/api/barcodebuilder/).
+2. **Set options.** Size, colours, human-readable text, error correction and styles. Every option
+   has a sensible default, so this part is optional.
+3. **Choose an output.** `ToPng()`, `ToSvg()`, `ToBase64()`, `Save(path)` and the others in
+   [Output formats](/docs/barcode/output-formats/).
+
+The value is encoded once, the first time you ask for an output, and reused for every later output
+from the same builder, so producing a PNG and an SVG of the same code costs one encode.
+
+## Supported platforms
+
+| Target | Runs on |
+| --- | --- |
+| `netstandard2.0` | .NET Framework 4.6.1 and later, .NET Core 2.0 and later, Mono, Xamarin, Unity |
+| `net10.0` | .NET 10 and later, with trimming and Native AOT |
+
+The library has no package dependencies and no native code. The assembly is strong-named, and its
+`AssemblyVersion` stays at `major.0.0.0`, so upgrading within a major version needs no binding
+redirects.
+
+## Where to next
+
+- [Getting started](/docs/barcode/getting-started/) installs the package and renders your first codes.
+- [Barcode types](/docs/barcode/barcode-types/) shows every symbology with its rules and an example.
+- [API reference](/docs/barcode/api/) lists every public type and member.
+
+
+====================================================================
+TerraFluent.Barcode — Getting started
+URL: https://terrafluent.dev/docs/barcode/getting-started/
+====================================================================
+
+# Getting started
+
+## Install
+
+```shell
+dotnet add package TerraFluent.Barcode
+```
+
+Or add the package reference to your project file:
+
+```xml
+<PackageReference Include="TerraFluent.Barcode" Version="1.2.0" />
+```
+
+## Your first barcode
+
+```csharp
+using TerraFluent.Barcode;
+
+Barcodes.Code128("ABC-12345").HumanReadableText().Save("label.png");
+```
+
+![Code 128 barcode for ABC-12345](/assets/img/barcode/quick-code128.svg)
+
+`Save` picks the format from the file extension (`.png`, `.jpg`/`.jpeg` or `.svg`).
+
+## Your first QR code
+
+```csharp
+string svg = Barcodes.QrCode("https://terrafluent.dev/barcode/")
+    .ModuleSize(6)
+    .ToSvg();
+```
+
+![QR code for https://terrafluent.dev/barcode/](/assets/img/barcode/quick-qr.svg)
+
+## Show a barcode in a web page
+
+A data URI drops straight into an `img` element, with no file or endpoint:
+
+```csharp
+string src = Barcodes.Ean13("590123412345").ToDataUri(BarcodeImageFormat.Svg);
+// <img src="@src" alt="EAN-13 5901234123457">
+```
+
+## Return a barcode from ASP.NET Core
+
+```csharp
+app.MapGet("/barcode/{sku}", (string sku) =>
+    Results.File(Barcodes.Code128(sku).ToPng(), "image/png"));
+```
+
+`WriteToAsync` streams straight into the response body when you would rather not buffer:
+
+```csharp
+app.MapGet("/qr", async (HttpResponse response, string text) =>
+{
+    response.ContentType = "image/svg+xml";
+    await Barcodes.QrCode(text).WriteToAsync(response.Body, BarcodeImageFormat.Svg);
+});
+```
+
+## Next steps
+
+- [Barcode types](/docs/barcode/barcode-types/) for the rules of each symbology.
+- [Options](/docs/barcode/options/) for size, quiet zone, colours and text.
+- [Styling](/docs/barcode/styling/) for rounded modules, gradients and logos.
+- [Dependency injection](/docs/barcode/dependency-injection/) to inject `IBarcodeGenerator` into your services.
+
+
+====================================================================
+TerraFluent.Barcode — Barcode types
+URL: https://terrafluent.dev/docs/barcode/barcode-types/
+====================================================================
+
+# Barcode types
+
+Each symbology has its own method on [Barcodes](/docs/barcode/api/barcodes/). The method checks the value
+straight away and throws `ArgumentException` with a clear message when it cannot be encoded, so a bad
+value fails where you pass it, not when you render. `Barcodes.Create(BarcodeType, value)` does the
+same for a type chosen at run time.
+
+| Method | Kind | Standard | Typical use |
+| --- | --- | --- | --- |
+| [`Code128`](#code-128) | Linear | ISO/IEC 15417 | Shipping, logistics, internal labels |
+| [`Gs1Code128`](#gs1-128) | Linear | GS1 General Specifications | GS1 logistics labels (SSCC, GTIN, lot, dates) |
+| [`Code39`](#code-39) | Linear | ISO/IEC 16388 | Automotive, defence, older industrial systems |
+| [`Ean13`](#ean-13) | Linear | ISO/IEC 15420 | Retail products worldwide, books (ISBN) |
+| [`Ean8`](#ean-8) | Linear | ISO/IEC 15420 | Small retail packages |
+| [`UpcA`](#upc-a) | Linear | ISO/IEC 15420 | Retail products in North America |
+| [`QrCode`](#qr-code) | 2D | ISO/IEC 18004 | URLs, Wi-Fi, payments, tickets |
+| [`DataMatrix`](#data-matrix) | 2D | ISO/IEC 16022 | Small parts marking, healthcare, electronics |
+| [`Pdf417`](#pdf417) | Stacked 2D | ISO/IEC 15438 | ID cards, boarding passes, shipping documents |
+
+Aztec, ITF-14, Codabar and MaxiCode are on the way; see the [Roadmap](/docs/barcode/roadmap/).
+
+## Code 128
+
+```csharp
+Barcodes.Code128("TerraFluent-2026").HumanReadableText().ToSvg();
+```
+
+![Code 128 barcode for TerraFluent-2026](/assets/img/barcode/code128.svg)
+
+- **Input:** ASCII 0-127, up to 256 characters (`Barcodes.MaxCode128Length`).
+- Code sets A, B and C are chosen automatically for the shortest symbol. Runs of digits are packed
+  two per symbol in code set C:
+
+```csharp
+Barcodes.Code128("00123456789012").HumanReadableText();
+```
+
+![Code 128 barcode for 00123456789012](/assets/img/barcode/code128-digits.svg)
+
+## GS1-128
+
+```csharp
+Barcodes.Gs1Code128("(01)09501101530003(17)250101(10)ABC123").HumanReadableText();
+```
+
+![GS1-128 barcode](/assets/img/barcode/gs1-128.svg)
+
+- **Input:** a GS1 element string, each application identifier (AI) in parentheses.
+- FNC1 is inserted at the start and after every variable-length field that is not last.
+- Every AI must be one GS1 defines, and its data is checked for length, digits, check digit and
+  dates. Up to 48 data characters.
+- When the data itself contains parentheses, pass the elements as tuples instead:
+
+```csharp
+Barcodes.Gs1Code128(("01", "09501101530003"), ("10", "LOT(A)"));
+```
+
+## Code 39
+
+```csharp
+Barcodes.Code39("TERRAFLUENT").WithChecksum().HumanReadableText();
+```
+
+![Code 39 barcode for TERRAFLUENT](/assets/img/barcode/code39.svg)
+
+- **Input:** `0-9`, `A-Z`, space and `- . $ / + %`, up to 128 characters (`Barcodes.MaxCode39Length`).
+- `WithChecksum()` appends the optional modulo 43 check character.
+- `FullAscii()` encodes all 128 ASCII characters, including lower case, as two-character sequences.
+  The scanner must have Full ASCII mode turned on to read it back:
+
+```csharp
+Barcodes.Code39("Mixed Case").FullAscii().HumanReadableText();
+```
+
+![Code 39 Full ASCII barcode for Mixed Case](/assets/img/barcode/code39-full-ascii.svg)
+
+## EAN-13
+
+```csharp
+Barcodes.Ean13("590123412345").HumanReadableText();
+```
+
+![EAN-13 barcode](/assets/img/barcode/ean13.svg)
+
+- **Input:** 12 digits (the check digit is added) or 13 digits (the check digit is validated).
+- `AddOn("52")` or `AddOn("52495")` adds an EAN-2 or EAN-5 supplement, used for periodicals and book
+  prices:
+
+```csharp
+Barcodes.Ean13("978123456789").AddOn("52495").HumanReadableText();
+```
+
+![EAN-13 barcode with an EAN-5 add-on](/assets/img/barcode/ean13-addon.svg)
+
+## EAN-8
+
+```csharp
+Barcodes.Ean8("9638507").HumanReadableText();
+```
+
+![EAN-8 barcode](/assets/img/barcode/ean8.svg)
+
+- **Input:** 7 digits (the check digit is added) or 8 digits (the check digit is validated).
+
+## UPC-A
+
+```csharp
+Barcodes.UpcA("03600029145").HumanReadableText();
+```
+
+![UPC-A barcode](/assets/img/barcode/upca.svg)
+
+- **Input:** 11 digits (the check digit is added) or 12 digits (the check digit is validated).
+- Takes an EAN-2 or EAN-5 add-on with `AddOn(...)`, like EAN-13.
+
+## QR code
+
+```csharp
+Barcodes.QrCode("https://terrafluent.dev/barcode/");
+```
+
+![QR code](/assets/img/barcode/qr.svg)
+
+- **Input:** any text. It is split into numeric, alphanumeric and byte segments to give the smallest
+  code. Versions 1 to 40 are chosen automatically.
+- Non-ASCII text is encoded as UTF-8 with an ECI header, so scanners decode it correctly:
+
+```csharp
+Barcodes.QrCode("Grüße — こんにちは");
+```
+
+![QR code with Unicode text](/assets/img/barcode/qr-unicode.svg)
+
+- `ErrorCorrection(level)` picks how much of the code can be damaged and still read: `L` (about 7%),
+  `M` (15%, the default), `Q` (25%) or `H` (30%). Higher levels make larger codes:
+
+```csharp
+Barcodes.QrCode("WIFI:T:WPA;S:Guest;P:welcome123;;").ErrorCorrection(QrErrorCorrectionLevel.H);
+```
+
+![QR code with error correction level H](/assets/img/barcode/qr-ecc-h.svg)
+
+QR codes can also be styled with rounded modules, shaped eyes, gradients and a logo; see
+[Styling](/docs/barcode/styling/).
+
+## Data Matrix
+
+```csharp
+Barcodes.DataMatrix("TerraFluent.Barcode Data Matrix");
+```
+
+![Data Matrix code](/assets/img/barcode/datamatrix.svg)
+
+- **Input:** any text, UTF-8 via ECI when needed. ECC 200, in all 30 square and rectangular sizes.
+- `DataMatrixShape(...)` chooses `Square` (the default), `Rectangle` or `Any` (the smallest of either):
+
+```csharp
+Barcodes.DataMatrix("TF-2026").DataMatrixShape(DataMatrixShape.Rectangle);
+```
+
+![Rectangular Data Matrix code](/assets/img/barcode/datamatrix-rect.svg)
+
+## PDF417
+
+```csharp
+Barcodes.Pdf417("TerraFluent.Barcode PDF417 sample");
+```
+
+![PDF417 code](/assets/img/barcode/pdf417.svg)
+
+- **Input:** any text, UTF-8 via ECI when needed. Text, numeric and byte compaction are chosen
+  automatically.
+- `Pdf417Columns(1-30)` sets the number of data columns, and `Pdf417ErrorCorrection(0-8)` the error
+  correction level. Both are chosen automatically when not set:
+
+```csharp
+Barcodes.Pdf417("TerraFluent.Barcode PDF417 sample").Pdf417Columns(3).Pdf417ErrorCorrection(4);
+```
+
+![PDF417 code with 3 columns](/assets/img/barcode/pdf417-columns.svg)
+
+## Not yet supported
+
+QR Kanji mode, structured append, and Data Matrix C40, Text and EDIFACT compaction (Data Matrix
+uses ASCII encodation, which still packs digit pairs). New symbologies are listed in the
+[Roadmap](/docs/barcode/roadmap/).
+
+
+====================================================================
+TerraFluent.Barcode — Output formats
+URL: https://terrafluent.dev/docs/barcode/output-formats/
+====================================================================
+
+# Output formats
+
+Every builder can produce every format. Pick the one that fits where the barcode is going.
+
+| PNG | JPEG | SVG |
+| --- | --- | --- |
+| ![PNG output](/assets/img/barcode/format-sample.png) | ![JPEG output](/assets/img/barcode/format-sample.jpg) | ![SVG output](/assets/img/barcode/format-sample.svg) |
+| Lossless, small, everywhere | Lossy; softens edges | Vector; scales to any size |
+
+```csharp
+var qr = Barcodes.QrCode("https://terrafluent.dev/barcode/").ModuleSize(5);
+
+byte[] png  = qr.ToPng();
+byte[] jpeg = qr.ToJpeg();
+string svg  = qr.ToSvg();
+```
+
+The code is encoded once and reused, so asking the same builder for several formats is cheap.
+
+## Choosing a format
+
+- **PNG** is the best default. Plain barcodes are written as 1-bit indexed PNGs, the smallest
+  lossless form; styled codes (gradients, rounded modules, logos) are anti-aliased 8-bit colour.
+- **SVG** is ideal for web pages, print and PDFs: it is resolution-independent, and gradients and
+  curves are real vector shapes.
+- **JPEG** is there for systems that only accept it. Barcodes are two-colour images, and JPEG
+  compression blurs bar edges, so prefer PNG or SVG. Set the quality with `JpegQuality(1-100)`
+  (default 90). JPEG cannot be transparent.
+
+`BarcodeImageFormat` names the three formats, and has helpers for MIME types and file extensions:
+
+```csharp
+BarcodeImageFormat.Svg.ToMimeType();        // "image/svg+xml"
+BarcodeImageFormat.Jpeg.ToFileExtension();  // ".jpg"
+BarcodeImageFormatExtensions.FromFilePath("label.png"); // BarcodeImageFormat.Png
+```
+
+## Output methods
+
+| Method | Returns |
+| --- | --- |
+| `ToPng()` | `byte[]` PNG |
+| `ToJpeg()` | `byte[]` baseline JPEG |
+| `ToSvg()` | `string` SVG document |
+| `ToBytes(format)` | `byte[]` in any format |
+| `ToStream(format)` | read-only `MemoryStream` at position 0 |
+| `WriteTo(stream, format)` | writes into your stream |
+| `WriteToAsync(stream, format, ct)` | writes into your stream asynchronously |
+| `ToBase64(format)` | base64 `string` |
+| `ToDataUri(format)` | `data:image/...;base64,...` string |
+| `Save(path)` / `Save(path, format)` | writes a file |
+| `SaveAsync(path, ct)` / `SaveAsync(path, format, ct)` | writes a file asynchronously |
+| `GetImageSize()` | `(Width, Height)` of the output in pixels |
+| `Encode()` | the raw [BarcodeMatrix](/docs/barcode/api/barcodematrix/); see [Custom rendering](/docs/barcode/custom-rendering/) |
+
+Methods that take a `format` default to PNG.
+
+### Byte arrays
+
+```csharp
+byte[] png = Barcodes.Code128("ABC-12345").ToPng();
+byte[] svgBytes = Barcodes.Code128("ABC-12345").ToBytes(BarcodeImageFormat.Svg); // UTF-8
+```
+
+### Strings: SVG, base64 and data URIs
+
+```csharp
+string svg = Barcodes.DataMatrix("TF-2026").ToSvg();
+string base64 = Barcodes.Ean13("590123412345").ToBase64();
+string dataUri = Barcodes.UpcA("03600029145").ToDataUri(BarcodeImageFormat.Png);
+```
+
+Base64 is handy for JSON APIs; data URIs go straight into `<img src="...">`, CSS or e-mail HTML.
+
+### Streams
+
+```csharp
+// A new stream holding the image
+using Stream stream = Barcodes.QrCode("hello").ToStream(BarcodeImageFormat.Png);
+
+// Or write into a stream you own: a file, an HTTP response, a ZIP entry
+using var file = File.Create("hello.svg");
+Barcodes.QrCode("hello").WriteTo(file, BarcodeImageFormat.Svg);
+
+await Barcodes.Code128("X1").WriteToAsync(response.Body, BarcodeImageFormat.Png, cancellationToken);
+```
+
+`WriteTo` encodes straight into your stream without a full intermediate buffer.
+
+### Files
+
+```csharp
+Barcodes.Ean8("9638507").Save("ean8.svg");                        // format from the extension
+Barcodes.Ean8("9638507").Save("ean8.img", BarcodeImageFormat.Png); // explicit format
+await Barcodes.Ean8("9638507").SaveAsync("ean8.png", cancellationToken);
+```
+
+`Save(path)` recognises `.png`, `.jpg`, `.jpeg` and `.svg`, and throws `ArgumentException` for any
+other extension.
+
+### Asynchronous output
+
+`WriteToAsync` and `SaveAsync` encode on the calling thread, because encoding is CPU-bound and takes
+well under a millisecond for most codes, and then write asynchronously. The cancellation token is
+also checked while encoding.
+
+### Image size
+
+`GetImageSize()` returns the size the output will have, without rendering it, which helps with
+layout:
+
+```csharp
+var (width, height) = Barcodes.Code128("ABC-12345").HumanReadableText().GetImageSize();
+```
+
+
+====================================================================
+TerraFluent.Barcode — Options
+URL: https://terrafluent.dev/docs/barcode/options/
+====================================================================
+
+# Options
+
+Options are set with fluent methods on [BarcodeBuilder](/docs/barcode/api/barcodebuilder/). Every one has a
+default that follows the symbology's standard, so set only what you need.
+
+| Option | Default | Applies to | Notes |
+| --- | --- | --- | --- |
+| `ModuleSize(px)` | 2 (linear, PDF417), 4 (QR, Data Matrix) | all | Width of the narrowest bar, or one 2D square. |
+| `Height(px)` | 80 | linear | Bar height, not counting the text line. |
+| `QuietZone(modules)` | per standard | all | Blank margin, in modules. |
+| `Foreground(color)` | black | all | `BarcodeColor`, `"#RRGGBB"` or `"#RGB"`. |
+| `Background(color)` | white | all | As above. |
+| `TransparentBackground()` | off | all | PNG and SVG only. |
+| `HumanReadableText()` | off | linear | The value printed under the bars. |
+| `TextSize(px)` | 10 modules (EAN/UPC), 9 modules (others) | linear | Long text shrinks to fit. |
+| `ErrorCorrection(level)` | `M` | QR | `L`, `M`, `Q` or `H`. |
+| `WithChecksum()` | off | Code 39 | Modulo 43 check character. |
+| `FullAscii()` | off | Code 39 | All 128 ASCII characters. |
+| `AddOn(digits)` | none | EAN-13, UPC-A | 2 or 5 digits. |
+| `DataMatrixShape(shape)` | `Square` | Data Matrix | `Square`, `Rectangle` or `Any`. |
+| `Pdf417Columns(n)` | automatic | PDF417 | 1 to 30. |
+| `Pdf417ErrorCorrection(n)` | automatic | PDF417 | 0 to 8. |
+| `JpegQuality(1-100)` | 90 | JPEG output | |
+| `AllowLowContrast()` | off | all | Skips the contrast check. |
+| `ImageSizeLimit(pixels)` | 64 megapixels | all | Lowers the maximum image area. |
+
+Setting an option that does not apply to the symbology, such as `Height` on a QR code, throws
+`InvalidOperationException`, so mistakes show up early. (`BarcodeOptions`, used with
+[dependency injection](/docs/barcode/dependency-injection/), ignores such options instead, so one set of
+defaults serves every type.)
+
+Styling options (module and eye shapes, gradients, logos and rounded bars) are covered in
+[Styling](/docs/barcode/styling/).
+
+## Module size and height
+
+The module size is the scale of the whole code. Scanners read best when it is a whole number of
+device pixels, which is why it is an integer.
+
+```csharp
+Barcodes.Code128("ABC-12345").ModuleSize(2).Height(50);
+Barcodes.Code128("ABC-12345").ModuleSize(4).Height(50);
+```
+
+![Code 128 with module size 2](/assets/img/barcode/option-module-size-2.svg)
+
+![Code 128 with module size 4](/assets/img/barcode/option-module-size-4.svg)
+
+## Quiet zone
+
+The quiet zone is the blank margin a scanner needs to find the code. The defaults follow each
+standard: 10 modules for Code 128 and Code 39, 11 for EAN-13, 9 for UPC-A, 7 for EAN-8, 4 for QR
+codes and 2 for Data Matrix and PDF417.
+
+```csharp
+Barcodes.QrCode("TF").ModuleSize(6).QuietZone(0); // no margin
+Barcodes.QrCode("TF").ModuleSize(6);              // 4 modules, the standard
+```
+
+| `QuietZone(0)` | Default |
+| --- | --- |
+| ![QR code without quiet zone](/assets/img/barcode/option-quiet-zone-0.svg) | ![QR code with the standard quiet zone](/assets/img/barcode/option-quiet-zone-4.svg) |
+
+Only remove the quiet zone when the surrounding layout provides the margin.
+
+## Colours
+
+```csharp
+Barcodes.QrCode("https://terrafluent.dev/barcode/").Foreground("#1A3C8F").Background("#FFF8E0");
+Barcodes.Code128("ABC").Foreground(new BarcodeColor(0x1A, 0x3C, 0x8F)).Background(BarcodeColor.White);
+```
+
+Foreground, gradient and eye colours need a WCAG contrast ratio of at least 3:1 against the
+background (`BarcodeBuilder.MinContrastRatio`), or rendering throws `InvalidOperationException`.
+Light-on-dark codes are allowed. `BarcodeColor.ContrastRatio(a, b)` lets you check a pair yourself,
+and `AllowLowContrast()` turns the check off for colour pairs you have tested with your scanners.
+
+See [Styling](/docs/barcode/styling/#colours-and-transparency) for examples.
+
+## Human-readable text
+
+```csharp
+Barcodes.Ean13("590123412345").HumanReadableText();
+Barcodes.Code128("TerraFluent-2026").HumanReadableText().TextSize(14);
+```
+
+![EAN-13 with human-readable text](/assets/img/barcode/ean13.svg)
+
+EAN and UPC codes print their digits in the standard positions, with the extended guard bars.
+Code 128, Code 39 and GS1-128 centre the value under the bars (GS1-128 shows the AIs in
+parentheses). The text is drawn from embedded JetBrains Mono glyph outlines, so it looks the same
+on every platform and needs no installed fonts.
+
+
+====================================================================
+TerraFluent.Barcode — Styling
+URL: https://terrafluent.dev/docs/barcode/styling/
+====================================================================
+
+# Styling
+
+Rounded and dotted modules, shaped eyes, gradients, logos and rounded bars work in every output
+format. SVG output gets real gradients and curves; PNG and JPEG output is anti-aliased. A barcode
+without any style produces exactly the same output as before styles existed.
+
+Every style keeps each module's centre where a scanner samples it, and a logo is kept clear of the
+eyes, timing and format modules. Still, test-scan styled codes on the devices you target.
+
+## Colours and transparency
+
+```csharp
+Barcodes.QrCode("https://terrafluent.dev/barcode/").Foreground("#1A3C8F").Background("#FFF8E0");
+Barcodes.QrCode("https://terrafluent.dev/barcode/").TransparentBackground();
+```
+
+| Custom colours | Transparent background |
+| --- | --- |
+| ![QR code in navy on cream](/assets/img/barcode/style-colours.svg) | ![QR code on a transparent background](/assets/img/barcode/style-transparent.svg) |
+
+A transparent background works in PNG and SVG; JPEG output then throws
+`InvalidOperationException`. The contrast check still uses `Background`, so set it to the colour of
+the surface the code will sit on.
+
+## QR module styles
+
+`ModuleStyle(QrModuleStyle)` shapes the data modules.
+
+```csharp
+Barcodes.QrCode(url).ModuleStyle(QrModuleStyle.Rounded);
+```
+
+| `Square` (default) | `Rounded` | `Dots` | `Connected` |
+| --- | --- | --- | --- |
+| ![Square modules](/assets/img/barcode/style-module-square.svg) | ![Rounded modules](/assets/img/barcode/style-module-rounded.svg) | ![Dot modules](/assets/img/barcode/style-module-dots.svg) | ![Connected modules](/assets/img/barcode/style-module-connected.svg) |
+
+## QR eye styles and colour
+
+`EyeStyle(QrEyeStyle)` shapes the three corner finder patterns, and `EyeColor(color)` colours them.
+
+```csharp
+Barcodes.QrCode(url).EyeStyle(QrEyeStyle.Circle).EyeColor("#E65100");
+```
+
+| `Square` (default) | `Rounded` | `Circle` |
+| --- | --- | --- |
+| ![Square eyes](/assets/img/barcode/style-eye-square.svg) | ![Rounded eyes](/assets/img/barcode/style-eye-rounded.svg) | ![Circular eyes](/assets/img/barcode/style-eye-circle.svg) |
+
+## Gradients
+
+`Gradient(start, end, direction)` fills the dark modules or bars with a gradient. It works on every
+symbology.
+
+```csharp
+Barcodes.QrCode(url).Gradient("#0D47A1", "#7B1FA2", GradientDirection.Horizontal);
+```
+
+| `Horizontal` | `Vertical` | `Diagonal` (default) | `Radial` |
+| --- | --- | --- | --- |
+| ![Horizontal gradient](/assets/img/barcode/style-gradient-horizontal.svg) | ![Vertical gradient](/assets/img/barcode/style-gradient-vertical.svg) | ![Diagonal gradient](/assets/img/barcode/style-gradient-diagonal.svg) | ![Radial gradient](/assets/img/barcode/style-gradient-radial.svg) |
+
+Both gradient colours must pass the contrast check against the background, so keep them dark on a
+light background.
+
+## Logos
+
+`Logo(png, scale)` places a PNG (transparency is kept) in the centre of a QR code and clears the
+modules behind it.
+
+```csharp
+string svg = Barcodes.QrCode("https://terrafluent.dev/barcode/")
+    .ModuleSize(8)
+    .ModuleStyle(QrModuleStyle.Connected)
+    .EyeStyle(QrEyeStyle.Rounded)
+    .EyeColor("#E65100")
+    .Logo(File.ReadAllBytes("logo.png"), scale: 0.25)
+    .ToSvg();
+```
+
+![QR code with a logo in the centre](/assets/img/barcode/style-logo.svg)
+
+- `scale` is the logo's width as a fraction of the code's width, from 0.05 to 0.3 (default 0.2). It
+  is shrunk if needed so the eyes and format modules stay visible.
+- Unless you set `ErrorCorrection` yourself, the code switches to level H so it still scans with the
+  covered modules missing. Level Q is accepted up to a scale of 0.25; levels L and M throw
+  `InvalidOperationException`, because such codes often fail to scan.
+
+## Rounded bars
+
+`RoundedBars()` gives linear barcodes pill-shaped bars, and combines well with a gradient.
+
+```csharp
+Barcodes.Code128("ABC-12345").ModuleSize(3).RoundedBars()
+    .Gradient("#0D47A1", "#7B1FA2", GradientDirection.Horizontal);
+
+Barcodes.Ean13("590123412345").ModuleSize(3).RoundedBars()
+    .Gradient("#B71C1C", "#E65100", GradientDirection.Vertical)
+    .HumanReadableText();
+```
+
+![Code 128 with rounded bars and a gradient](/assets/img/barcode/style-rounded-bars.svg)
+
+![EAN-13 with rounded bars, a gradient and text](/assets/img/barcode/style-ean13-fancy.svg)
+
+## Style reference
+
+| Option | Applies to | Values |
+| --- | --- | --- |
+| `ModuleStyle(style)` | QR | `Square` (default), `Rounded`, `Dots`, `Connected` |
+| `EyeStyle(style)` | QR | `Square` (default), `Rounded`, `Circle` |
+| `EyeColor(color)` | QR | colour of the three corner eyes |
+| `Logo(png, scale)` | QR | PNG bytes; `scale` 0.05 to 0.3 (default 0.2) |
+| `Gradient(start, end, direction)` | all | `Horizontal`, `Vertical`, `Diagonal` (default), `Radial` |
+| `RoundedBars()` | linear | rounded bar ends |
+
+
+====================================================================
+TerraFluent.Barcode — Dependency injection
+URL: https://terrafluent.dev/docs/barcode/dependency-injection/
+====================================================================
+
+# Dependency injection
+
+[IBarcodeGenerator](/docs/barcode/api/ibarcodegenerator/) wraps the fluent API in a service you can inject into
+controllers and services, and replace with a mock in tests. The default implementation,
+[BarcodeGenerator](/docs/barcode/api/barcodegenerator/), is thread-safe, so register one instance with your
+defaults.
+
+## Register the generator
+
+```csharp
+using TerraFluent.Barcode;
+
+builder.Services.AddSingleton<IBarcodeGenerator>(new BarcodeGenerator(new BarcodeOptions
+{
+    ModuleSize = 3,
+    HumanReadableText = true,
+}));
+```
+
+No extra package is needed: the library depends on nothing, including
+`Microsoft.Extensions.DependencyInjection`.
+
+## Use it
+
+```csharp
+public class LabelController(IBarcodeGenerator barcodes) : ControllerBase
+{
+    [HttpGet("labels/{sku}.png")]
+    public IActionResult Get(string sku) =>
+        File(barcodes.Generate(BarcodeType.Code128, sku), "image/png");
+
+    [HttpGet("labels/{sku}.svg")]
+    public IActionResult GetSvg(string sku) =>
+        Content(barcodes.GenerateSvg(BarcodeType.Code128, sku), "image/svg+xml");
+}
+```
+
+| Method | Returns |
+| --- | --- |
+| `Generate(type, value, format, options)` | `byte[]` image, PNG by default |
+| `GenerateSvg(type, value, options)` | SVG `string` |
+| `GenerateDataUri(type, value, format, options)` | `data:` URI `string` |
+| `WriteToAsync(type, value, stream, format, options, ct)` | writes into a stream |
+| `Create(type, value, options)` | a [BarcodeBuilder](/docs/barcode/api/barcodebuilder/) with the options applied |
+
+## Defaults and per-call options
+
+[BarcodeOptions](/docs/barcode/api/barcodeoptions/) holds the defaults. Options that do not apply to a
+symbology, such as `Height` for a QR code, are ignored, so one `BarcodeOptions` serves every type.
+
+Options passed to a call replace the generator's defaults for that call. They are not merged, so
+include every setting you want:
+
+```csharp
+byte[] big = barcodes.Generate(BarcodeType.QrCode, url, BarcodeImageFormat.Png,
+    new BarcodeOptions { ModuleSize = 8, QrErrorCorrection = QrErrorCorrectionLevel.H });
+// HumanReadableText from the defaults does not carry over (and does not apply to QR codes anyway).
+```
+
+| `BarcodeOptions` property | Builder method |
+| --- | --- |
+| `ModuleSize` | `ModuleSize(px)` |
+| `Height` | `Height(px)` |
+| `QuietZone` | `QuietZone(modules)` |
+| `Foreground` / `Background` | `Foreground(color)` / `Background(color)` |
+| `TransparentBackground` | `TransparentBackground()` |
+| `HumanReadableText` / `TextSize` | `HumanReadableText()` / `TextSize(px)` |
+| `QrErrorCorrection` | `ErrorCorrection(level)` |
+| `Code39Checksum` / `Code39FullAscii` | `WithChecksum()` / `FullAscii()` |
+| `DataMatrixShape` | `DataMatrixShape(shape)` |
+| `Pdf417Columns` / `Pdf417ErrorCorrection` | `Pdf417Columns(n)` / `Pdf417ErrorCorrection(n)` |
+| `JpegQuality` | `JpegQuality(quality)` |
+| `MaxImagePixels` | `ImageSizeLimit(pixels)` |
+
+## Styles through the generator
+
+Gradients, logos and the other [styles](/docs/barcode/styling/) are not part of `BarcodeOptions`. Start a builder
+with `Create`, which applies your defaults, and continue fluently:
+
+```csharp
+string svg = barcodes.Create(BarcodeType.QrCode, url)
+    .ModuleStyle(QrModuleStyle.Dots)
+    .Gradient("#1A3C8F", "#7B1FA2")
+    .ToSvg();
+```
+
+## Testing with a mock
+
+Because callers depend on the interface, tests can substitute it, for example with Moq:
+
+```csharp
+var barcodes = new Mock<IBarcodeGenerator>();
+barcodes.Setup(b => b.Generate(BarcodeType.Code128, "SKU-1", BarcodeImageFormat.Png, null))
+        .Returns([0x89, 0x50, 0x4E, 0x47]);
+```
+
+
+====================================================================
+TerraFluent.Barcode — Custom rendering
+URL: https://terrafluent.dev/docs/barcode/custom-rendering/
+====================================================================
+
+# Custom rendering
+
+When you need to draw a code yourself, for example onto a PDF canvas, a label printer's command
+language or a game texture, `Encode()` returns the raw modules as a
+[BarcodeMatrix](/docs/barcode/api/barcodematrix/), before any scaling, colouring or quiet zone.
+
+```csharp
+BarcodeMatrix matrix = Barcodes.QrCode("TF").Encode();
+
+for (var y = 0; y < matrix.Height; y++)
+{
+    for (var x = 0; x < matrix.Width; x++)
+    {
+        if (matrix[x, y])
+        {
+            canvas.FillRectangle(x * moduleSize, y * moduleSize, moduleSize, moduleSize);
+        }
+    }
+}
+```
+
+| Member | Meaning |
+| --- | --- |
+| `Width` | Width in modules. |
+| `Height` | Height in modules; 1 for linear barcodes. |
+| `IsLinear` | `true` for 1D barcodes, whose single row is stretched to the bar height. |
+| `RecommendedQuietZone` | The standard's quiet zone, in modules, to leave around the code. |
+| `this[x, y]` | `true` for a dark module. |
+| `ToString()` | The matrix as text, `#` for dark and `.` for light, one line per row. |
+
+For a linear barcode, draw each dark module of the single row as a bar of the height you want.
+Leave `RecommendedQuietZone` modules of space around the code (on the left and right for linear
+barcodes) so scanners can find it.
+
+`ToString()` is handy in tests and for quick looks in a console:
+
+```csharp
+Console.WriteLine(Barcodes.QrCode("TF").Encode());
+```
+
+
+====================================================================
+TerraFluent.Barcode — Errors, limits and thread safety
+URL: https://terrafluent.dev/docs/barcode/errors-and-limits/
+====================================================================
+
+# Errors, limits and thread safety
+
+## Errors
+
+- **An invalid value or setting** throws `ArgumentException`, or one of its subclasses
+  `ArgumentNullException` and `ArgumentOutOfRangeException`, with a message that says what was
+  wrong, for example `Invalid EAN-13 check digit: '8' should be '7'.` Invalid hex colours throw
+  `FormatException`.
+- **Options that cannot be combined** throw `InvalidOperationException`: an option for another
+  symbology (such as `Height` on a QR code) when it is set, and, when rendering, a logo with too
+  little error correction, colours with too little contrast, or JPEG output with a transparent
+  background.
+
+Values are checked when you call the `Barcodes` method, so you can validate user input by building
+the code before you store it:
+
+```csharp
+try
+{
+    Barcodes.Ean13(input);
+}
+catch (ArgumentException ex)
+{
+    ModelState.AddModelError(nameof(input), ex.Message);
+}
+```
+
+## Image size limits
+
+Images are limited to 32,768 pixels per side (`BarcodeBuilder.MaxImageDimension`) and 64 megapixels
+in total (`BarcodeBuilder.MaxImagePixels`).
+
+When the module size, height or value come from untrusted input, lower the area limit with
+`ImageSizeLimit(pixels)`, or `BarcodeOptions.MaxImagePixels` for the generator:
+
+```csharp
+Barcodes.QrCode(userText).ModuleSize(userModuleSize).ImageSizeLimit(4_000_000).ToPng();
+```
+
+Images are rendered a band of rows at a time, so memory grows with the image width, not its area.
+CPU time and output size still grow with the area.
+
+## Contrast check
+
+Foreground, gradient and eye colours need a WCAG contrast ratio of at least 3:1 against the
+background. Light-on-dark codes are allowed. Call `AllowLowContrast()` to turn the check off for
+codes you have tested.
+
+## Thread safety
+
+- The static `Barcodes` methods and `BarcodeGenerator` are thread-safe.
+- Configure a `BarcodeBuilder` on one thread. After that, its output methods can be called
+  concurrently.
+- `WriteToAsync` and `SaveAsync` encode on the calling thread and then write asynchronously; their
+  cancellation token is also checked while encoding.
+
+
+====================================================================
+TerraFluent.Barcode — Performance
+URL: https://terrafluent.dev/docs/barcode/performance/
+====================================================================
+
+# Performance
+
+Typical timings on one core (.NET 10, 2.3 GHz Xeon), per call, from a new builder:
+
+| Output | Time | Allocated |
+| --- | --- | --- |
+| Code 128 / EAN-13 PNG | about 25 µs | about 70 KB |
+| QR code (URL) PNG | about 0.1 ms | about 80 KB |
+| QR code (URL) JPEG | about 0.3 ms | about 55 KB |
+| Code 128 with human-readable text, PNG | about 1 ms | about 250 KB |
+| Styled QR code (rounded, gradient) PNG | about 1.5 ms | about 150 KB |
+
+Tips:
+
+- **Reuse a builder for several formats.** The value is encoded once per builder.
+- **Prefer `WriteTo` and `WriteToAsync`** for responses and files: they write straight into the
+  destination stream.
+- **Plain codes are cheapest.** Styles and text add anti-aliased drawing; a plain code is written as
+  a 1-bit PNG.
+
+The repository's `benchmarks/` project measures these numbers with BenchmarkDotNet:
+
+```shell
+dotnet run -c Release --project benchmarks/TerraFluent.Barcode.Benchmarks -- --filter '*'
+```
+
+
+====================================================================
+TerraFluent.Barcode — Roadmap
+URL: https://terrafluent.dev/docs/barcode/roadmap/
+====================================================================
+
+# Roadmap
+
+These are planned or in progress. The pages for each will appear here once they ship.
+
+## New symbologies
+
+| Symbology | Kind | Typical use | Status |
+| --- | --- | --- | --- |
+| Aztec | 2D | Transport tickets, boarding passes | In progress |
+| ITF-14 | Linear | Outer cartons and cases (GTIN-14) | In progress |
+| Codabar | Linear | Libraries, blood banks, courier forms | In progress |
+| MaxiCode | 2D | Parcel sorting (UPS) | In progress |
+
+## MCP server
+
+`TerraFluent.Barcode.Mcp`, a separate package, will expose barcode generation as a
+[Model Context Protocol](https://modelcontextprotocol.io) server, so AI assistants and agents can
+create barcodes and QR codes as tools. Planned.
+
+## Smaller items
+
+- QR code Kanji mode and structured append.
+- Data Matrix C40, Text and EDIFACT compaction.
+
+Changes in each release are listed in the
+[changelog](https://github.com/sahebansari/TerraFluent.Barcode/blob/main/CHANGELOG.md). Ideas and
+requests are welcome as [GitHub issues](https://github.com/sahebansari/TerraFluent.Barcode/issues).
+
+
+====================================================================
+TerraFluent.Barcode — API: BarcodeBuilder class
+URL: https://terrafluent.dev/docs/barcode/api/barcodebuilder/
+====================================================================
+
+# Class BarcodeBuilder
+
+Namespace: [TerraFluent.Barcode](/docs/barcode/api/)  
+Assembly: TerraFluent.Barcode.dll  
+
+Fluent configuration and output for one barcode. Configuration methods
+return the same builder; output methods (<code>To...</code>, <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_WriteTo_System_IO_Stream_TerraFluent_Barcode_BarcodeImageFormat_">BarcodeBuilder.WriteTo</a>,
+<a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_Save_System_String_">BarcodeBuilder.Save</a>) can be called any number of times.
+
+```csharp
+public sealed class BarcodeBuilder
+```
+
+#### Inheritance
+
+[object](https://learn.microsoft.com/dotnet/api/system.object) ← 
+[BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+## Remarks
+
+<p>
+<b>Thread safety:</b> configure a builder on one thread. Once configured, its
+output methods may be called from several threads at the same time. The
+static <a href="/docs/barcode/api/barcodes/">Barcodes</a> methods are thread-safe, so the simplest pattern
+is one builder per barcode.
+</p>
+<p>
+<b>Errors:</b> an invalid value or argument throws <a href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a>
+(or <a href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a>, <a href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a>
+and <a href="https://learn.microsoft.com/dotnet/api/system.formatexception">FormatException</a> for hex colours). Options that cannot be
+combined throw <a href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a>, either when set (an
+option for another symbology) or when rendering (a logo with too little error
+correction, or colours with too little contrast).
+</p>
+
+## Fields
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_DefaultBarHeight"></a> DefaultBarHeight
+
+Default bar height for linear barcodes, in pixels.
+
+```csharp
+public const int DefaultBarHeight = 80
+```
+
+#### Field Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_DefaultJpegQuality"></a> DefaultJpegQuality
+
+Default JPEG quality (1-100).
+
+```csharp
+public const int DefaultJpegQuality = 90
+```
+
+#### Field Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_DefaultLinearModuleSize"></a> DefaultLinearModuleSize
+
+Default width of one module (the narrowest bar) for linear barcodes, in pixels.
+
+```csharp
+public const int DefaultLinearModuleSize = 2
+```
+
+#### Field Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_DefaultLogoScale"></a> DefaultLogoScale
+
+Default logo size as a fraction of the QR code's width.
+
+```csharp
+public const double DefaultLogoScale = 0.2
+```
+
+#### Field Value
+
+ [double](https://learn.microsoft.com/dotnet/api/system.double)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_DefaultPdf417ModuleSize"></a> DefaultPdf417ModuleSize
+
+Default width of one PDF417 module, in pixels (rows are three modules high).
+
+```csharp
+public const int DefaultPdf417ModuleSize = 2
+```
+
+#### Field Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_DefaultQrModuleSize"></a> DefaultQrModuleSize
+
+Default size of one QR or Data Matrix module, in pixels.
+
+```csharp
+public const int DefaultQrModuleSize = 4
+```
+
+#### Field Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_MaxImageDimension"></a> MaxImageDimension
+
+Largest allowed output width or height, in pixels. Rendering a bigger
+image throws <a href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a>, so untrusted size settings
+cannot exhaust memory.
+
+```csharp
+public const int MaxImageDimension = 32768
+```
+
+#### Field Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_MaxImagePixels"></a> MaxImagePixels
+
+Largest allowed output area (width times height), in pixels: 64 megapixels.
+Use <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_ImageSizeLimit_System_Int64_">BarcodeBuilder.ImageSizeLimit</a> to set a lower limit, for example when
+sizes come from untrusted input on a server.
+
+```csharp
+public const long MaxImagePixels = 67108864
+```
+
+#### Field Value
+
+ [long](https://learn.microsoft.com/dotnet/api/system.int64)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_MaxLogoScale"></a> MaxLogoScale
+
+Largest allowed logo size as a fraction of the QR code's width.
+
+```csharp
+public const double MaxLogoScale = 0.3
+```
+
+#### Field Value
+
+ [double](https://learn.microsoft.com/dotnet/api/system.double)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_MaxLogoScaleAtQ"></a> MaxLogoScaleAtQ
+
+Largest logo scale allowed at error-correction level Q; level H allows up to <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_MaxLogoScale">BarcodeBuilder.MaxLogoScale</a>.
+
+```csharp
+public const double MaxLogoScaleAtQ = 0.25
+```
+
+#### Field Value
+
+ [double](https://learn.microsoft.com/dotnet/api/system.double)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_MinContrastRatio"></a> MinContrastRatio
+
+Smallest WCAG contrast ratio accepted between the background and the
+bars, gradient stops or eye colour, unless <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_AllowLowContrast_System_Boolean_">BarcodeBuilder.AllowLowContrast</a> is set.
+
+```csharp
+public const double MinContrastRatio = 3
+```
+
+#### Field Value
+
+ [double](https://learn.microsoft.com/dotnet/api/system.double)
+
+## Properties
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_Type"></a> Type
+
+The symbology.
+
+```csharp
+public BarcodeType Type { get; }
+```
+
+#### Property Value
+
+ [BarcodeType](/docs/barcode/api/barcodetype/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_Value"></a> Value
+
+The value being encoded, as passed in.
+
+```csharp
+public string Value { get; }
+```
+
+#### Property Value
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+## Methods
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_AddOn_System_String_"></a> AddOn\(string\)
+
+Appends a 2-digit (EAN-2) or 5-digit (EAN-5) add-on, as used for periodical
+issue numbers and book prices. EAN-13 and UPC-A only.
+
+```csharp
+public BarcodeBuilder AddOn(string digits)
+```
+
+#### Parameters
+
+`digits` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+#### Exceptions
+
+ [ArgumentException](https://learn.microsoft.com/dotnet/api/system.argumentexception)
+
+<code class="paramref">digits</code> is not 2 or 5 digits.
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_AllowLowContrast_System_Boolean_"></a> AllowLowContrast\(bool\)
+
+Turns off the contrast check, which otherwise throws
+<a href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a> when rendering if the background and
+the bars, gradient stops or eye colour have a contrast ratio below
+<a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_MinContrastRatio">BarcodeBuilder.MinContrastRatio</a>. Only use this for decorative output that
+you have tested with your scanners.
+
+```csharp
+public BarcodeBuilder AllowLowContrast(bool allow = true)
+```
+
+#### Parameters
+
+`allow` [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_Background_TerraFluent_Barcode_BarcodeColor_"></a> Background\(BarcodeColor\)
+
+Background and quiet-zone colour (default white).
+
+```csharp
+public BarcodeBuilder Background(BarcodeColor color)
+```
+
+#### Parameters
+
+`color` [BarcodeColor](/docs/barcode/api/barcodecolor/)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_Background_System_String_"></a> Background\(string\)
+
+Background and quiet-zone colour as <code>#RRGGBB</code> or <code>#RGB</code>.
+
+```csharp
+public BarcodeBuilder Background(string hex)
+```
+
+#### Parameters
+
+`hex` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_DataMatrixShape_TerraFluent_Barcode_DataMatrixShape_"></a> DataMatrixShape\(DataMatrixShape\)
+
+Which symbol shapes may be used (default <a href="/docs/barcode/api/datamatrixshape/#TerraFluent_Barcode_DataMatrixShape_Square">DataMatrixShape.Square</a>). Data Matrix only.
+
+```csharp
+public BarcodeBuilder DataMatrixShape(DataMatrixShape shape)
+```
+
+#### Parameters
+
+`shape` [DataMatrixShape](/docs/barcode/api/datamatrixshape/)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_Encode"></a> Encode\(\)
+
+Encodes the value into its module matrix without rendering it. The
+result is cached until an encoding option changes.
+
+```csharp
+public BarcodeMatrix Encode()
+```
+
+#### Returns
+
+ [BarcodeMatrix](/docs/barcode/api/barcodematrix/)
+
+#### Exceptions
+
+ [ArgumentException](https://learn.microsoft.com/dotnet/api/system.argumentexception)
+
+The value cannot be encoded in this symbology.
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_ErrorCorrection_TerraFluent_Barcode_QrErrorCorrectionLevel_"></a> ErrorCorrection\(QrErrorCorrectionLevel\)
+
+QR error-correction level (default <a href="/docs/barcode/api/qrerrorcorrectionlevel/#TerraFluent_Barcode_QrErrorCorrectionLevel_M">QrErrorCorrectionLevel.M</a>). QR codes only.
+
+```csharp
+public BarcodeBuilder ErrorCorrection(QrErrorCorrectionLevel level)
+```
+
+#### Parameters
+
+`level` [QrErrorCorrectionLevel](/docs/barcode/api/qrerrorcorrectionlevel/)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_EyeColor_TerraFluent_Barcode_BarcodeColor_"></a> EyeColor\(BarcodeColor\)
+
+Colour of the three corner "eyes", if different from the foreground or gradient. QR codes only.
+
+```csharp
+public BarcodeBuilder EyeColor(BarcodeColor color)
+```
+
+#### Parameters
+
+`color` [BarcodeColor](/docs/barcode/api/barcodecolor/)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_EyeColor_System_String_"></a> EyeColor\(string\)
+
+Colour of the three corner "eyes" as <code>#RRGGBB</code> or <code>#RGB</code>. QR codes only.
+
+```csharp
+public BarcodeBuilder EyeColor(string hex)
+```
+
+#### Parameters
+
+`hex` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_EyeStyle_TerraFluent_Barcode_QrEyeStyle_"></a> EyeStyle\(QrEyeStyle\)
+
+Shape of the three corner "eyes" (default <a href="/docs/barcode/api/qreyestyle/#TerraFluent_Barcode_QrEyeStyle_Square">QrEyeStyle.Square</a>). QR codes only.
+
+```csharp
+public BarcodeBuilder EyeStyle(QrEyeStyle style)
+```
+
+#### Parameters
+
+`style` [QrEyeStyle](/docs/barcode/api/qreyestyle/)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_Foreground_TerraFluent_Barcode_BarcodeColor_"></a> Foreground\(BarcodeColor\)
+
+Colour of bars/dark modules (default black).
+
+```csharp
+public BarcodeBuilder Foreground(BarcodeColor color)
+```
+
+#### Parameters
+
+`color` [BarcodeColor](/docs/barcode/api/barcodecolor/)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_Foreground_System_String_"></a> Foreground\(string\)
+
+Colour of bars/dark modules as <code>#RRGGBB</code> or <code>#RGB</code>.
+
+```csharp
+public BarcodeBuilder Foreground(string hex)
+```
+
+#### Parameters
+
+`hex` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_FullAscii_System_Boolean_"></a> FullAscii\(bool\)
+
+Encodes all 128 ASCII characters, including lower case, using the Code 39
+full ASCII extension (each extra character takes two symbol characters).
+The scanner must have full ASCII mode turned on. Code 39 only.
+
+```csharp
+public BarcodeBuilder FullAscii(bool enable = true)
+```
+
+#### Parameters
+
+`enable` [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_GetImageSize"></a> GetImageSize\(\)
+
+The output image size in pixels with the current settings.
+
+```csharp
+public (int Width, int Height) GetImageSize()
+```
+
+#### Returns
+
+ \([int](https://learn.microsoft.com/dotnet/api/system.int32) [Width](https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32-.width), [int](https://learn.microsoft.com/dotnet/api/system.int32) [Height](https://learn.microsoft.com/dotnet/api/system.valuetuple\-system.int32,system.int32\-.height)\)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_Gradient_TerraFluent_Barcode_BarcodeColor_TerraFluent_Barcode_BarcodeColor_TerraFluent_Barcode_GradientDirection_"></a> Gradient\(BarcodeColor, BarcodeColor, GradientDirection\)
+
+Fills bars/dark modules with a gradient from <code class="paramref">start</code> to
+<code class="paramref">end</code> instead of the flat foreground colour. Keep both
+colours dark against the background so scanners see enough contrast.
+
+```csharp
+public BarcodeBuilder Gradient(BarcodeColor start, BarcodeColor end, GradientDirection direction = GradientDirection.Diagonal)
+```
+
+#### Parameters
+
+`start` [BarcodeColor](/docs/barcode/api/barcodecolor/)
+
+`end` [BarcodeColor](/docs/barcode/api/barcodecolor/)
+
+`direction` [GradientDirection](/docs/barcode/api/gradientdirection/)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_Gradient_System_String_System_String_TerraFluent_Barcode_GradientDirection_"></a> Gradient\(string, string, GradientDirection\)
+
+Gradient fill with colours given as <code>#RRGGBB</code> or <code>#RGB</code>.
+
+```csharp
+public BarcodeBuilder Gradient(string startHex, string endHex, GradientDirection direction = GradientDirection.Diagonal)
+```
+
+#### Parameters
+
+`startHex` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+`endHex` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+`direction` [GradientDirection](/docs/barcode/api/gradientdirection/)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_Height_System_Int32_"></a> Height\(int\)
+
+Bar height of a linear barcode in pixels (default 80), not counting
+human-readable text. Not allowed for 2D codes, whose size follows from ModuleSize.
+
+```csharp
+public BarcodeBuilder Height(int pixels)
+```
+
+#### Parameters
+
+`pixels` [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_HumanReadableText_System_Boolean_"></a> HumanReadableText\(bool\)
+
+Prints the human-readable text under a linear barcode: EAN/UPC digits in
+their standard positions with extended guard bars, or the value centred
+under Code 128, Code 39 and GS1-128 (with AIs in parentheses). The image
+grows by about one text line. Linear barcodes only.
+
+```csharp
+public BarcodeBuilder HumanReadableText(bool show = true)
+```
+
+#### Parameters
+
+`show` [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_ImageSizeLimit_System_Int64_"></a> ImageSizeLimit\(long\)
+
+Lowers the largest output area this builder renders, in pixels (default and
+maximum <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_MaxImagePixels">BarcodeBuilder.MaxImagePixels</a>). Rendering a bigger image throws
+<a href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a> before any work is done. Styled output
+renders in bands, so memory use grows with the image width, but CPU time
+and the size of the result grow with the area: set a limit when module size,
+height or the value come from untrusted input.
+
+```csharp
+public BarcodeBuilder ImageSizeLimit(long maxPixels)
+```
+
+#### Parameters
+
+`maxPixels` [long](https://learn.microsoft.com/dotnet/api/system.int64)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_JpegQuality_System_Int32_"></a> JpegQuality\(int\)
+
+JPEG quality from 1 to 100 (default 90). Only affects <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_ToJpeg">BarcodeBuilder.ToJpeg</a> and JPEG outputs.
+
+```csharp
+public BarcodeBuilder JpegQuality(int quality)
+```
+
+#### Parameters
+
+`quality` [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_Logo_System_Byte___System_Double_"></a> Logo\(byte\[\], double\)
+
+Places a logo (a PNG file's bytes; transparency is kept) in the centre of
+a QR code and clears the modules behind it. <code class="paramref">scale</code> is the
+logo's size as a fraction of the code's width, from 0.05 to 0.3 (default 0.2);
+it is shrunk if needed so the corner eyes and format modules stay visible.
+Unless <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_ErrorCorrection_TerraFluent_Barcode_QrErrorCorrectionLevel_">BarcodeBuilder.ErrorCorrection</a> is set explicitly, the code switches to
+level H so it still scans with the covered modules missing. Rendering throws
+<a href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a> if the error correction is set
+explicitly to L or M, or to Q with a scale above <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_MaxLogoScaleAtQ">BarcodeBuilder.MaxLogoScaleAtQ</a>,
+because such codes often fail to scan. QR codes only.
+
+```csharp
+public BarcodeBuilder Logo(byte[] png, double scale = 0.2)
+```
+
+#### Parameters
+
+`png` [byte](https://learn.microsoft.com/dotnet/api/system.byte)\[\]
+
+`scale` [double](https://learn.microsoft.com/dotnet/api/system.double)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+#### Exceptions
+
+ [ArgumentException](https://learn.microsoft.com/dotnet/api/system.argumentexception)
+
+<code class="paramref">png</code> is not a readable PNG file.
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_ModuleSize_System_Int32_"></a> ModuleSize\(int\)
+
+Size of one module in pixels: the narrowest bar of a linear barcode, or
+one square of a 2D code. Defaults to 2 for linear barcodes and PDF417,
+and 4 for QR codes and Data Matrix.
+
+```csharp
+public BarcodeBuilder ModuleSize(int pixels)
+```
+
+#### Parameters
+
+`pixels` [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_ModuleStyle_TerraFluent_Barcode_QrModuleStyle_"></a> ModuleStyle\(QrModuleStyle\)
+
+Shape of the QR code's data modules (default <a href="/docs/barcode/api/qrmodulestyle/#TerraFluent_Barcode_QrModuleStyle_Square">QrModuleStyle.Square</a>).
+QR codes only. Every style keeps each module's centre where a scanner expects it.
+
+```csharp
+public BarcodeBuilder ModuleStyle(QrModuleStyle style)
+```
+
+#### Parameters
+
+`style` [QrModuleStyle](/docs/barcode/api/qrmodulestyle/)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_Pdf417Columns_System_Int32_"></a> Pdf417Columns\(int\)
+
+Number of data columns, 1 to 30 (default: chosen for a roughly 3:1 symbol). PDF417 only.
+
+```csharp
+public BarcodeBuilder Pdf417Columns(int columns)
+```
+
+#### Parameters
+
+`columns` [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_Pdf417ErrorCorrection_System_Int32_"></a> Pdf417ErrorCorrection\(int\)
+
+Error-correction level 0 to 8; level n adds 2^(n+1) error-correction
+codewords (default: the level ISO/IEC 15438 recommends for the data size,
+2 to 6). PDF417 only.
+
+```csharp
+public BarcodeBuilder Pdf417ErrorCorrection(int level)
+```
+
+#### Parameters
+
+`level` [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_QuietZone_System_Int32_"></a> QuietZone\(int\)
+
+Blank margin in modules on each side (linear barcodes: left and right only).
+Defaults to what the symbology's specification asks for: 10 for Code 128/39,
+11 for EAN-13, 9 for UPC-A, 7 for EAN-8, 4 for QR codes and 2 for Data
+Matrix and PDF417. Scanners may fail with a smaller value.
+
+```csharp
+public BarcodeBuilder QuietZone(int modules)
+```
+
+#### Parameters
+
+`modules` [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_RoundedBars_System_Boolean_"></a> RoundedBars\(bool\)
+
+Gives the bars of a linear barcode rounded, pill-shaped ends. Linear barcodes only.
+
+```csharp
+public BarcodeBuilder RoundedBars(bool rounded = true)
+```
+
+#### Parameters
+
+`rounded` [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_Save_System_String_"></a> Save\(string\)
+
+Saves the image to <code class="paramref">path</code>, choosing the format from its extension (.png, .jpg, .jpeg, .svg).
+
+```csharp
+public void Save(string path)
+```
+
+#### Parameters
+
+`path` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_Save_System_String_TerraFluent_Barcode_BarcodeImageFormat_"></a> Save\(string, BarcodeImageFormat\)
+
+Saves the image to <code class="paramref">path</code> in <code class="paramref">format</code>.
+
+```csharp
+public void Save(string path, BarcodeImageFormat format)
+```
+
+#### Parameters
+
+`path` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+`format` [BarcodeImageFormat](/docs/barcode/api/barcodeimageformat/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_SaveAsync_System_String_System_Threading_CancellationToken_"></a> SaveAsync\(string, CancellationToken\)
+
+Saves the image to <code class="paramref">path</code> asynchronously, choosing the
+format from its extension (.png, .jpg, .jpeg, .svg).
+
+```csharp
+public Task SaveAsync(string path, CancellationToken cancellationToken = default)
+```
+
+#### Parameters
+
+`path` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+`cancellationToken` [CancellationToken](https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken)
+
+#### Returns
+
+ [Task](https://learn.microsoft.com/dotnet/api/system.threading.tasks.task)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_SaveAsync_System_String_TerraFluent_Barcode_BarcodeImageFormat_System_Threading_CancellationToken_"></a> SaveAsync\(string, BarcodeImageFormat, CancellationToken\)
+
+Saves the image to <code class="paramref">path</code> in <code class="paramref">format</code> asynchronously.
+Encoding is CPU-bound and runs on the calling thread before the file is
+written; <code class="paramref">cancellationToken</code> is checked while encoding too.
+
+```csharp
+public Task SaveAsync(string path, BarcodeImageFormat format, CancellationToken cancellationToken = default)
+```
+
+#### Parameters
+
+`path` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+`format` [BarcodeImageFormat](/docs/barcode/api/barcodeimageformat/)
+
+`cancellationToken` [CancellationToken](https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken)
+
+#### Returns
+
+ [Task](https://learn.microsoft.com/dotnet/api/system.threading.tasks.task)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_TextSize_System_Int32_"></a> TextSize\(int\)
+
+Font size of the human-readable text, in pixels per em. Defaults to 10
+modules for EAN/UPC and 9 modules for other linear barcodes. Text that is
+wider than the bars is shrunk to fit. Linear barcodes only.
+
+```csharp
+public BarcodeBuilder TextSize(int pixels)
+```
+
+#### Parameters
+
+`pixels` [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_ToBase64_TerraFluent_Barcode_BarcodeImageFormat_"></a> ToBase64\(BarcodeImageFormat\)
+
+Renders the image as a base64 string.
+
+```csharp
+public string ToBase64(BarcodeImageFormat format = BarcodeImageFormat.Png)
+```
+
+#### Parameters
+
+`format` [BarcodeImageFormat](/docs/barcode/api/barcodeimageformat/)
+
+#### Returns
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_ToBytes_TerraFluent_Barcode_BarcodeImageFormat_"></a> ToBytes\(BarcodeImageFormat\)
+
+Renders the image in <code class="paramref">format</code> as bytes (SVG as UTF-8 without BOM).
+
+```csharp
+public byte[] ToBytes(BarcodeImageFormat format = BarcodeImageFormat.Png)
+```
+
+#### Parameters
+
+`format` [BarcodeImageFormat](/docs/barcode/api/barcodeimageformat/)
+
+#### Returns
+
+ [byte](https://learn.microsoft.com/dotnet/api/system.byte)\[\]
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_ToDataUri_TerraFluent_Barcode_BarcodeImageFormat_"></a> ToDataUri\(BarcodeImageFormat\)
+
+Renders the image as a <code>data:</code> URI, ready for an HTML <code>img src</code> or CSS <code>url()</code>.
+
+```csharp
+public string ToDataUri(BarcodeImageFormat format = BarcodeImageFormat.Png)
+```
+
+#### Parameters
+
+`format` [BarcodeImageFormat](/docs/barcode/api/barcodeimageformat/)
+
+#### Returns
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_ToJpeg"></a> ToJpeg\(\)
+
+Renders a baseline JPEG at the configured <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_JpegQuality_System_Int32_">BarcodeBuilder.JpegQuality</a>.
+
+```csharp
+public byte[] ToJpeg()
+```
+
+#### Returns
+
+ [byte](https://learn.microsoft.com/dotnet/api/system.byte)\[\]
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_ToPng"></a> ToPng\(\)
+
+Renders a PNG: 1-bit indexed for plain barcodes, 8-bit RGB with
+anti-aliasing when a style (gradient, rounded shapes, logo) is set.
+
+```csharp
+public byte[] ToPng()
+```
+
+#### Returns
+
+ [byte](https://learn.microsoft.com/dotnet/api/system.byte)\[\]
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_ToStream_TerraFluent_Barcode_BarcodeImageFormat_"></a> ToStream\(BarcodeImageFormat\)
+
+Renders the image into a new <a href="https://learn.microsoft.com/dotnet/api/system.io.memorystream">MemoryStream</a> positioned at the start. The caller disposes it.
+
+```csharp
+public Stream ToStream(BarcodeImageFormat format = BarcodeImageFormat.Png)
+```
+
+#### Parameters
+
+`format` [BarcodeImageFormat](/docs/barcode/api/barcodeimageformat/)
+
+#### Returns
+
+ [Stream](https://learn.microsoft.com/dotnet/api/system.io.stream)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_ToSvg"></a> ToSvg\(\)
+
+Renders an SVG document.
+
+```csharp
+public string ToSvg()
+```
+
+#### Returns
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_TransparentBackground_System_Boolean_"></a> TransparentBackground\(bool\)
+
+Leaves the background transparent in PNG and SVG output. The contrast
+check still uses <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_Background_TerraFluent_Barcode_BarcodeColor_">BarcodeBuilder.Background</a>, so set it to the
+colour of the surface the code will be placed on. JPEG has no
+transparency, so JPEG output then throws <a href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a>.
+
+```csharp
+public BarcodeBuilder TransparentBackground(bool transparent = true)
+```
+
+#### Parameters
+
+`transparent` [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_WithChecksum_System_Boolean_"></a> WithChecksum\(bool\)
+
+Adds the optional modulo 43 check character. Code 39 only.
+
+```csharp
+public BarcodeBuilder WithChecksum(bool include = true)
+```
+
+#### Parameters
+
+`include` [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_WriteTo_System_IO_Stream_TerraFluent_Barcode_BarcodeImageFormat_"></a> WriteTo\(Stream, BarcodeImageFormat\)
+
+Writes the image to <code class="paramref">destination</code>, encoding straight into
+the stream without an intermediate copy. The stream is left open.
+
+```csharp
+public void WriteTo(Stream destination, BarcodeImageFormat format = BarcodeImageFormat.Png)
+```
+
+#### Parameters
+
+`destination` [Stream](https://learn.microsoft.com/dotnet/api/system.io.stream)
+
+`format` [BarcodeImageFormat](/docs/barcode/api/barcodeimageformat/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_WriteToAsync_System_IO_Stream_TerraFluent_Barcode_BarcodeImageFormat_System_Threading_CancellationToken_"></a> WriteToAsync\(Stream, BarcodeImageFormat, CancellationToken\)
+
+Writes the image to <code class="paramref">destination</code> asynchronously. The stream is left open.
+Encoding is CPU-bound and runs on the calling thread before the write is
+awaited; <code class="paramref">cancellationToken</code> is checked while encoding too.
+
+```csharp
+public Task WriteToAsync(Stream destination, BarcodeImageFormat format = BarcodeImageFormat.Png, CancellationToken cancellationToken = default)
+```
+
+#### Parameters
+
+`destination` [Stream](https://learn.microsoft.com/dotnet/api/system.io.stream)
+
+`format` [BarcodeImageFormat](/docs/barcode/api/barcodeimageformat/)
+
+`cancellationToken` [CancellationToken](https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken)
+
+#### Returns
+
+ [Task](https://learn.microsoft.com/dotnet/api/system.threading.tasks.task)
+
+
+====================================================================
+TerraFluent.Barcode — API: BarcodeColor struct
+URL: https://terrafluent.dev/docs/barcode/api/barcodecolor/
+====================================================================
+
+# Struct BarcodeColor
+
+Namespace: [TerraFluent.Barcode](/docs/barcode/api/)  
+Assembly: TerraFluent.Barcode.dll  
+
+An opaque RGB colour used for bars/modules and the background.
+
+```csharp
+public readonly struct BarcodeColor : IEquatable<BarcodeColor>
+```
+
+#### Implements
+
+[IEquatable<BarcodeColor\>](https://learn.microsoft.com/dotnet/api/system.iequatable-1)
+
+## Constructors
+
+### <a id="TerraFluent_Barcode_BarcodeColor__ctor_System_Byte_System_Byte_System_Byte_"></a> BarcodeColor\(byte, byte, byte\)
+
+Creates a colour from red, green and blue components (0-255).
+
+```csharp
+public BarcodeColor(byte r, byte g, byte b)
+```
+
+#### Parameters
+
+`r` [byte](https://learn.microsoft.com/dotnet/api/system.byte)
+
+`g` [byte](https://learn.microsoft.com/dotnet/api/system.byte)
+
+`b` [byte](https://learn.microsoft.com/dotnet/api/system.byte)
+
+## Properties
+
+### <a id="TerraFluent_Barcode_BarcodeColor_B"></a> B
+
+Blue component (0-255).
+
+```csharp
+public byte B { get; }
+```
+
+#### Property Value
+
+ [byte](https://learn.microsoft.com/dotnet/api/system.byte)
+
+### <a id="TerraFluent_Barcode_BarcodeColor_Black"></a> Black
+
+Black (<code>#000000</code>).
+
+```csharp
+public static BarcodeColor Black { get; }
+```
+
+#### Property Value
+
+ [BarcodeColor](/docs/barcode/api/barcodecolor/)
+
+### <a id="TerraFluent_Barcode_BarcodeColor_G"></a> G
+
+Green component (0-255).
+
+```csharp
+public byte G { get; }
+```
+
+#### Property Value
+
+ [byte](https://learn.microsoft.com/dotnet/api/system.byte)
+
+### <a id="TerraFluent_Barcode_BarcodeColor_R"></a> R
+
+Red component (0-255).
+
+```csharp
+public byte R { get; }
+```
+
+#### Property Value
+
+ [byte](https://learn.microsoft.com/dotnet/api/system.byte)
+
+### <a id="TerraFluent_Barcode_BarcodeColor_RelativeLuminance"></a> RelativeLuminance
+
+Relative luminance from 0 (black) to 1 (white), as defined by WCAG 2.x
+for sRGB colours.
+
+```csharp
+public double RelativeLuminance { get; }
+```
+
+#### Property Value
+
+ [double](https://learn.microsoft.com/dotnet/api/system.double)
+
+### <a id="TerraFluent_Barcode_BarcodeColor_White"></a> White
+
+White (<code>#FFFFFF</code>).
+
+```csharp
+public static BarcodeColor White { get; }
+```
+
+#### Property Value
+
+ [BarcodeColor](/docs/barcode/api/barcodecolor/)
+
+## Methods
+
+### <a id="TerraFluent_Barcode_BarcodeColor_ContrastRatio_TerraFluent_Barcode_BarcodeColor_TerraFluent_Barcode_BarcodeColor_"></a> ContrastRatio\(BarcodeColor, BarcodeColor\)
+
+WCAG contrast ratio between two colours, from 1 (identical) to 21 (black on white).
+Scanners need strong contrast between bars and background.
+
+```csharp
+public static double ContrastRatio(BarcodeColor a, BarcodeColor b)
+```
+
+#### Parameters
+
+`a` [BarcodeColor](/docs/barcode/api/barcodecolor/)
+
+`b` [BarcodeColor](/docs/barcode/api/barcodecolor/)
+
+#### Returns
+
+ [double](https://learn.microsoft.com/dotnet/api/system.double)
+
+### <a id="TerraFluent_Barcode_BarcodeColor_Equals_TerraFluent_Barcode_BarcodeColor_"></a> Equals\(BarcodeColor\)
+
+Indicates whether the current object is equal to another object of the same type.
+
+```csharp
+public bool Equals(BarcodeColor other)
+```
+
+#### Parameters
+
+`other` [BarcodeColor](/docs/barcode/api/barcodecolor/)
+
+An object to compare with this object.
+
+#### Returns
+
+ [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if the current object is equal to the <code class="paramref">other</code> parameter; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.
+
+### <a id="TerraFluent_Barcode_BarcodeColor_Equals_System_Object_"></a> Equals\(object?\)
+
+Indicates whether this instance and a specified object are equal.
+
+```csharp
+public override bool Equals(object? obj)
+```
+
+#### Parameters
+
+`obj` [object](https://learn.microsoft.com/dotnet/api/system.object)?
+
+The object to compare with the current instance.
+
+#### Returns
+
+ [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if <code class="paramref">obj</code> and this instance are the same type and represent the same value; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.
+
+### <a id="TerraFluent_Barcode_BarcodeColor_FromHex_System_String_"></a> FromHex\(string\)
+
+Parses <code>#RGB</code> or <code>#RRGGBB</code> (the leading <code>#</code> is optional).
+
+```csharp
+public static BarcodeColor FromHex(string hex)
+```
+
+#### Parameters
+
+`hex` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeColor](/docs/barcode/api/barcodecolor/)
+
+#### Exceptions
+
+ [FormatException](https://learn.microsoft.com/dotnet/api/system.formatexception)
+
+The text is not a hex colour.
+
+### <a id="TerraFluent_Barcode_BarcodeColor_GetHashCode"></a> GetHashCode\(\)
+
+Returns the hash code for this instance.
+
+```csharp
+public override int GetHashCode()
+```
+
+#### Returns
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+A 32-bit signed integer that is the hash code for this instance.
+
+### <a id="TerraFluent_Barcode_BarcodeColor_ToHex"></a> ToHex\(\)
+
+Formats the colour as <code>#RRGGBB</code>.
+
+```csharp
+public string ToHex()
+```
+
+#### Returns
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+### <a id="TerraFluent_Barcode_BarcodeColor_ToString"></a> ToString\(\)
+
+Formats the colour as <code>#RRGGBB</code>.
+
+```csharp
+public override string ToString()
+```
+
+#### Returns
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+## Operators
+
+### <a id="TerraFluent_Barcode_BarcodeColor_op_Equality_TerraFluent_Barcode_BarcodeColor_TerraFluent_Barcode_BarcodeColor_"></a> operator ==\(BarcodeColor, BarcodeColor\)
+
+Whether two colours are equal.
+
+```csharp
+public static bool operator ==(BarcodeColor left, BarcodeColor right)
+```
+
+#### Parameters
+
+`left` [BarcodeColor](/docs/barcode/api/barcodecolor/)
+
+`right` [BarcodeColor](/docs/barcode/api/barcodecolor/)
+
+#### Returns
+
+ [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+### <a id="TerraFluent_Barcode_BarcodeColor_op_Inequality_TerraFluent_Barcode_BarcodeColor_TerraFluent_Barcode_BarcodeColor_"></a> operator \!=\(BarcodeColor, BarcodeColor\)
+
+Whether two colours differ.
+
+```csharp
+public static bool operator !=(BarcodeColor left, BarcodeColor right)
+```
+
+#### Parameters
+
+`left` [BarcodeColor](/docs/barcode/api/barcodecolor/)
+
+`right` [BarcodeColor](/docs/barcode/api/barcodecolor/)
+
+#### Returns
+
+ [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+
+====================================================================
+TerraFluent.Barcode — API: BarcodeGenerator class
+URL: https://terrafluent.dev/docs/barcode/api/barcodegenerator/
+====================================================================
+
+# Class BarcodeGenerator
+
+Namespace: [TerraFluent.Barcode](/docs/barcode/api/)  
+Assembly: TerraFluent.Barcode.dll  
+
+Default <a href="/docs/barcode/api/ibarcodegenerator/">IBarcodeGenerator</a>, built on <a href="/docs/barcode/api/barcodes/">Barcodes</a>. It
+holds no state besides its default options, so one instance can be shared
+(register it as a singleton).
+
+```csharp
+public sealed class BarcodeGenerator : IBarcodeGenerator
+```
+
+#### Inheritance
+
+[object](https://learn.microsoft.com/dotnet/api/system.object) ← 
+[BarcodeGenerator](/docs/barcode/api/barcodegenerator/)
+
+#### Implements
+
+[IBarcodeGenerator](/docs/barcode/api/ibarcodegenerator/)
+
+## Constructors
+
+### <a id="TerraFluent_Barcode_BarcodeGenerator__ctor_TerraFluent_Barcode_BarcodeOptions_"></a> BarcodeGenerator\(BarcodeOptions?\)
+
+Creates a generator. <code class="paramref">defaults</code> is used whenever a call
+passes no options of its own; it is read on every call, so do not change
+it while the generator is in use.
+
+```csharp
+public BarcodeGenerator(BarcodeOptions? defaults = null)
+```
+
+#### Parameters
+
+`defaults` [BarcodeOptions](/docs/barcode/api/barcodeoptions/)?
+
+## Methods
+
+### <a id="TerraFluent_Barcode_BarcodeGenerator_Create_TerraFluent_Barcode_BarcodeType_System_String_TerraFluent_Barcode_BarcodeOptions_"></a> Create\(BarcodeType, string, BarcodeOptions?\)
+
+Starts a <a href="/docs/barcode/api/barcodebuilder/">BarcodeBuilder</a> with <code class="paramref">options</code> (or the
+generator's defaults) applied, for settings that <a href="/docs/barcode/api/barcodeoptions/">BarcodeOptions</a>
+does not cover such as gradients and logos.
+
+```csharp
+public BarcodeBuilder Create(BarcodeType type, string value, BarcodeOptions? options = null)
+```
+
+#### Parameters
+
+`type` [BarcodeType](/docs/barcode/api/barcodetype/)
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+`options` [BarcodeOptions](/docs/barcode/api/barcodeoptions/)?
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeGenerator_Generate_TerraFluent_Barcode_BarcodeType_System_String_TerraFluent_Barcode_BarcodeImageFormat_TerraFluent_Barcode_BarcodeOptions_"></a> Generate\(BarcodeType, string, BarcodeImageFormat, BarcodeOptions?\)
+
+Renders the barcode as an image in <code class="paramref">format</code>.
+
+```csharp
+public byte[] Generate(BarcodeType type, string value, BarcodeImageFormat format = BarcodeImageFormat.Png, BarcodeOptions? options = null)
+```
+
+#### Parameters
+
+`type` [BarcodeType](/docs/barcode/api/barcodetype/)
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+`format` [BarcodeImageFormat](/docs/barcode/api/barcodeimageformat/)
+
+`options` [BarcodeOptions](/docs/barcode/api/barcodeoptions/)?
+
+#### Returns
+
+ [byte](https://learn.microsoft.com/dotnet/api/system.byte)\[\]
+
+### <a id="TerraFluent_Barcode_BarcodeGenerator_GenerateDataUri_TerraFluent_Barcode_BarcodeType_System_String_TerraFluent_Barcode_BarcodeImageFormat_TerraFluent_Barcode_BarcodeOptions_"></a> GenerateDataUri\(BarcodeType, string, BarcodeImageFormat, BarcodeOptions?\)
+
+Renders the barcode as a <code>data:</code> URI for an HTML <code>img</code> element.
+
+```csharp
+public string GenerateDataUri(BarcodeType type, string value, BarcodeImageFormat format = BarcodeImageFormat.Png, BarcodeOptions? options = null)
+```
+
+#### Parameters
+
+`type` [BarcodeType](/docs/barcode/api/barcodetype/)
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+`format` [BarcodeImageFormat](/docs/barcode/api/barcodeimageformat/)
+
+`options` [BarcodeOptions](/docs/barcode/api/barcodeoptions/)?
+
+#### Returns
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+### <a id="TerraFluent_Barcode_BarcodeGenerator_GenerateSvg_TerraFluent_Barcode_BarcodeType_System_String_TerraFluent_Barcode_BarcodeOptions_"></a> GenerateSvg\(BarcodeType, string, BarcodeOptions?\)
+
+Renders the barcode as an SVG document.
+
+```csharp
+public string GenerateSvg(BarcodeType type, string value, BarcodeOptions? options = null)
+```
+
+#### Parameters
+
+`type` [BarcodeType](/docs/barcode/api/barcodetype/)
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+`options` [BarcodeOptions](/docs/barcode/api/barcodeoptions/)?
+
+#### Returns
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+### <a id="TerraFluent_Barcode_BarcodeGenerator_WriteToAsync_TerraFluent_Barcode_BarcodeType_System_String_System_IO_Stream_TerraFluent_Barcode_BarcodeImageFormat_TerraFluent_Barcode_BarcodeOptions_System_Threading_CancellationToken_"></a> WriteToAsync\(BarcodeType, string, Stream, BarcodeImageFormat, BarcodeOptions?, CancellationToken\)
+
+Renders the barcode and writes it to <code class="paramref">destination</code> asynchronously.
+
+```csharp
+public Task WriteToAsync(BarcodeType type, string value, Stream destination, BarcodeImageFormat format = BarcodeImageFormat.Png, BarcodeOptions? options = null, CancellationToken cancellationToken = default)
+```
+
+#### Parameters
+
+`type` [BarcodeType](/docs/barcode/api/barcodetype/)
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+`destination` [Stream](https://learn.microsoft.com/dotnet/api/system.io.stream)
+
+`format` [BarcodeImageFormat](/docs/barcode/api/barcodeimageformat/)
+
+`options` [BarcodeOptions](/docs/barcode/api/barcodeoptions/)?
+
+`cancellationToken` [CancellationToken](https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken)
+
+#### Returns
+
+ [Task](https://learn.microsoft.com/dotnet/api/system.threading.tasks.task)
+
+
+====================================================================
+TerraFluent.Barcode — API: BarcodeImageFormat enum
+URL: https://terrafluent.dev/docs/barcode/api/barcodeimageformat/
+====================================================================
+
+# Enum BarcodeImageFormat
+
+Namespace: [TerraFluent.Barcode](/docs/barcode/api/)  
+Assembly: TerraFluent.Barcode.dll  
+
+Output image formats.
+
+```csharp
+public enum BarcodeImageFormat
+```
+
+#### Extension Methods
+
+[BarcodeImageFormatExtensions.ToFileExtension\(BarcodeImageFormat\)](TerraFluent.Barcode.BarcodeImageFormatExtensions.md\#TerraFluent\_Barcode\_BarcodeImageFormatExtensions\_ToFileExtension\_TerraFluent\_Barcode\_BarcodeImageFormat\_), 
+[BarcodeImageFormatExtensions.ToMimeType\(BarcodeImageFormat\)](TerraFluent.Barcode.BarcodeImageFormatExtensions.md\#TerraFluent\_Barcode\_BarcodeImageFormatExtensions\_ToMimeType\_TerraFluent\_Barcode\_BarcodeImageFormat\_)
+
+## Fields
+
+<a id="TerraFluent_Barcode_BarcodeImageFormat_Png"></a>`Png = 0` 
+
+Lossless PNG (8-bit RGB). The recommended raster format for barcodes.
+
+<a id="TerraFluent_Barcode_BarcodeImageFormat_Jpeg"></a>`Jpeg = 1` 
+
+Baseline JPEG. Lossy: prefer PNG or SVG unless JPEG is required.
+
+<a id="TerraFluent_Barcode_BarcodeImageFormat_Svg"></a>`Svg = 2` 
+
+Scalable vector graphics (UTF-8 XML).
+
+
+====================================================================
+TerraFluent.Barcode — API: BarcodeImageFormatExtensions class
+URL: https://terrafluent.dev/docs/barcode/api/barcodeimageformatextensions/
+====================================================================
+
+# Class BarcodeImageFormatExtensions
+
+Namespace: [TerraFluent.Barcode](/docs/barcode/api/)  
+Assembly: TerraFluent.Barcode.dll  
+
+Helpers for <a href="/docs/barcode/api/barcodeimageformat/">BarcodeImageFormat</a>.
+
+```csharp
+public static class BarcodeImageFormatExtensions
+```
+
+#### Inheritance
+
+[object](https://learn.microsoft.com/dotnet/api/system.object) ← 
+[BarcodeImageFormatExtensions](/docs/barcode/api/barcodeimageformatextensions/)
+
+## Methods
+
+### <a id="TerraFluent_Barcode_BarcodeImageFormatExtensions_FromFilePath_System_String_"></a> FromFilePath\(string\)
+
+Infers the format from a file path's extension (<code>.png</code>, <code>.jpg</code>/<code>.jpeg</code>, <code>.svg</code>).
+
+```csharp
+public static BarcodeImageFormat FromFilePath(string path)
+```
+
+#### Parameters
+
+`path` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeImageFormat](/docs/barcode/api/barcodeimageformat/)
+
+#### Exceptions
+
+ [ArgumentException](https://learn.microsoft.com/dotnet/api/system.argumentexception)
+
+The extension is missing or not recognised.
+
+### <a id="TerraFluent_Barcode_BarcodeImageFormatExtensions_ToFileExtension_TerraFluent_Barcode_BarcodeImageFormat_"></a> ToFileExtension\(BarcodeImageFormat\)
+
+Gets the usual file extension of the format, including the dot, e.g. <code>.png</code>.
+
+```csharp
+public static string ToFileExtension(this BarcodeImageFormat format)
+```
+
+#### Parameters
+
+`format` [BarcodeImageFormat](/docs/barcode/api/barcodeimageformat/)
+
+#### Returns
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+### <a id="TerraFluent_Barcode_BarcodeImageFormatExtensions_ToMimeType_TerraFluent_Barcode_BarcodeImageFormat_"></a> ToMimeType\(BarcodeImageFormat\)
+
+Gets the MIME type of the format, e.g. <code>image/png</code>.
+
+```csharp
+public static string ToMimeType(this BarcodeImageFormat format)
+```
+
+#### Parameters
+
+`format` [BarcodeImageFormat](/docs/barcode/api/barcodeimageformat/)
+
+#### Returns
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+
+====================================================================
+TerraFluent.Barcode — API: BarcodeMatrix class
+URL: https://terrafluent.dev/docs/barcode/api/barcodematrix/
+====================================================================
+
+# Class BarcodeMatrix
+
+Namespace: [TerraFluent.Barcode](/docs/barcode/api/)  
+Assembly: TerraFluent.Barcode.dll  
+
+The encoded symbol as a grid of dark/light modules, before any scaling,
+colouring or quiet zone. A linear (1D) barcode is a single row; a QR code
+is a square. Useful for custom renderers.
+
+```csharp
+public sealed class BarcodeMatrix
+```
+
+#### Inheritance
+
+[object](https://learn.microsoft.com/dotnet/api/system.object) ← 
+[BarcodeMatrix](/docs/barcode/api/barcodematrix/)
+
+## Properties
+
+### <a id="TerraFluent_Barcode_BarcodeMatrix_Height"></a> Height
+
+Height in modules (1 for linear barcodes).
+
+```csharp
+public int Height { get; }
+```
+
+#### Property Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+### <a id="TerraFluent_Barcode_BarcodeMatrix_IsLinear"></a> IsLinear
+
+<code>true</code> for 1D barcodes, whose single row is stretched to the bar height when rendered.
+
+```csharp
+public bool IsLinear { get; }
+```
+
+#### Property Value
+
+ [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+### <a id="TerraFluent_Barcode_BarcodeMatrix_RecommendedQuietZone"></a> RecommendedQuietZone
+
+The quiet zone, in modules, that the symbology's specification asks for on each side.
+
+```csharp
+public int RecommendedQuietZone { get; }
+```
+
+#### Property Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+### <a id="TerraFluent_Barcode_BarcodeMatrix_Width"></a> Width
+
+Width in modules.
+
+```csharp
+public int Width { get; }
+```
+
+#### Property Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+### <a id="TerraFluent_Barcode_BarcodeMatrix_Item_System_Int32_System_Int32_"></a> this\[int, int\]
+
+Whether the module at (<code class="paramref">x</code>, <code class="paramref">y</code>) is dark.
+
+```csharp
+public bool this[int x, int y] { get; }
+```
+
+#### Property Value
+
+ [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+## Methods
+
+### <a id="TerraFluent_Barcode_BarcodeMatrix_ToString"></a> ToString\(\)
+
+Renders the matrix as text, one line per row, for debugging (<code>#</code> = dark).
+
+```csharp
+public override string ToString()
+```
+
+#### Returns
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+
+====================================================================
+TerraFluent.Barcode — API: BarcodeOptions class
+URL: https://terrafluent.dev/docs/barcode/api/barcodeoptions/
+====================================================================
+
+# Class BarcodeOptions
+
+Namespace: [TerraFluent.Barcode](/docs/barcode/api/)  
+Assembly: TerraFluent.Barcode.dll  
+
+Settings used by <a href="/docs/barcode/api/ibarcodegenerator/">IBarcodeGenerator</a>. Every property is optional;
+a <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a> value keeps the default
+that <a href="/docs/barcode/api/barcodebuilder/">BarcodeBuilder</a> uses. Settings that only apply to some
+symbologies (for example <a href="/docs/barcode/api/barcodeoptions/#TerraFluent_Barcode_BarcodeOptions_Height">BarcodeOptions.Height</a> or <a href="/docs/barcode/api/barcodeoptions/#TerraFluent_Barcode_BarcodeOptions_QrErrorCorrection">BarcodeOptions.QrErrorCorrection</a>)
+are ignored for the others, so one instance can serve every type.
+
+```csharp
+public sealed class BarcodeOptions
+```
+
+#### Inheritance
+
+[object](https://learn.microsoft.com/dotnet/api/system.object) ← 
+[BarcodeOptions](/docs/barcode/api/barcodeoptions/)
+
+## Properties
+
+### <a id="TerraFluent_Barcode_BarcodeOptions_Background"></a> Background
+
+Background colour (default white).
+
+```csharp
+public BarcodeColor? Background { get; set; }
+```
+
+#### Property Value
+
+ [BarcodeColor](/docs/barcode/api/barcodecolor/)?
+
+### <a id="TerraFluent_Barcode_BarcodeOptions_Code39Checksum"></a> Code39Checksum
+
+Adds the Code 39 modulo 43 check character. See <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_WithChecksum_System_Boolean_">BarcodeBuilder.WithChecksum</a>.
+
+```csharp
+public bool Code39Checksum { get; set; }
+```
+
+#### Property Value
+
+ [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+### <a id="TerraFluent_Barcode_BarcodeOptions_Code39FullAscii"></a> Code39FullAscii
+
+Uses the Code 39 full ASCII extension. See <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_FullAscii_System_Boolean_">BarcodeBuilder.FullAscii</a>.
+
+```csharp
+public bool Code39FullAscii { get; set; }
+```
+
+#### Property Value
+
+ [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+### <a id="TerraFluent_Barcode_BarcodeOptions_DataMatrixShape"></a> DataMatrixShape
+
+Data Matrix symbol shapes. See <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_DataMatrixShape_TerraFluent_Barcode_DataMatrixShape_">BarcodeBuilder.DataMatrixShape</a>.
+
+```csharp
+public DataMatrixShape? DataMatrixShape { get; set; }
+```
+
+#### Property Value
+
+ [DataMatrixShape](/docs/barcode/api/datamatrixshape/)?
+
+### <a id="TerraFluent_Barcode_BarcodeOptions_Foreground"></a> Foreground
+
+Colour of bars and dark modules (default black).
+
+```csharp
+public BarcodeColor? Foreground { get; set; }
+```
+
+#### Property Value
+
+ [BarcodeColor](/docs/barcode/api/barcodecolor/)?
+
+### <a id="TerraFluent_Barcode_BarcodeOptions_Height"></a> Height
+
+Bar height in pixels for linear barcodes. See <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_Height_System_Int32_">BarcodeBuilder.Height</a>.
+
+```csharp
+public int? Height { get; set; }
+```
+
+#### Property Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)?
+
+### <a id="TerraFluent_Barcode_BarcodeOptions_HumanReadableText"></a> HumanReadableText
+
+Prints human-readable text under linear barcodes. See <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_HumanReadableText_System_Boolean_">BarcodeBuilder.HumanReadableText</a>.
+
+```csharp
+public bool HumanReadableText { get; set; }
+```
+
+#### Property Value
+
+ [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+### <a id="TerraFluent_Barcode_BarcodeOptions_JpegQuality"></a> JpegQuality
+
+JPEG quality, 1 to 100. See <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_JpegQuality_System_Int32_">BarcodeBuilder.JpegQuality</a>.
+
+```csharp
+public int? JpegQuality { get; set; }
+```
+
+#### Property Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)?
+
+### <a id="TerraFluent_Barcode_BarcodeOptions_MaxImagePixels"></a> MaxImagePixels
+
+Largest output area in pixels. See <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_ImageSizeLimit_System_Int64_">BarcodeBuilder.ImageSizeLimit</a>.
+
+```csharp
+public long? MaxImagePixels { get; set; }
+```
+
+#### Property Value
+
+ [long](https://learn.microsoft.com/dotnet/api/system.int64)?
+
+### <a id="TerraFluent_Barcode_BarcodeOptions_ModuleSize"></a> ModuleSize
+
+Module size in pixels. See <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_ModuleSize_System_Int32_">BarcodeBuilder.ModuleSize</a>.
+
+```csharp
+public int? ModuleSize { get; set; }
+```
+
+#### Property Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)?
+
+### <a id="TerraFluent_Barcode_BarcodeOptions_Pdf417Columns"></a> Pdf417Columns
+
+PDF417 data columns. See <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_Pdf417Columns_System_Int32_">BarcodeBuilder.Pdf417Columns</a>.
+
+```csharp
+public int? Pdf417Columns { get; set; }
+```
+
+#### Property Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)?
+
+### <a id="TerraFluent_Barcode_BarcodeOptions_Pdf417ErrorCorrection"></a> Pdf417ErrorCorrection
+
+PDF417 error-correction level. See <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_Pdf417ErrorCorrection_System_Int32_">BarcodeBuilder.Pdf417ErrorCorrection</a>.
+
+```csharp
+public int? Pdf417ErrorCorrection { get; set; }
+```
+
+#### Property Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)?
+
+### <a id="TerraFluent_Barcode_BarcodeOptions_QrErrorCorrection"></a> QrErrorCorrection
+
+QR error-correction level. See <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_ErrorCorrection_TerraFluent_Barcode_QrErrorCorrectionLevel_">BarcodeBuilder.ErrorCorrection</a>.
+
+```csharp
+public QrErrorCorrectionLevel? QrErrorCorrection { get; set; }
+```
+
+#### Property Value
+
+ [QrErrorCorrectionLevel](/docs/barcode/api/qrerrorcorrectionlevel/)?
+
+### <a id="TerraFluent_Barcode_BarcodeOptions_QuietZone"></a> QuietZone
+
+Quiet zone in modules. See <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_QuietZone_System_Int32_">BarcodeBuilder.QuietZone</a>.
+
+```csharp
+public int? QuietZone { get; set; }
+```
+
+#### Property Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)?
+
+### <a id="TerraFluent_Barcode_BarcodeOptions_TextSize"></a> TextSize
+
+Font size of the human-readable text in pixels. See <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_TextSize_System_Int32_">BarcodeBuilder.TextSize</a>.
+
+```csharp
+public int? TextSize { get; set; }
+```
+
+#### Property Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)?
+
+### <a id="TerraFluent_Barcode_BarcodeOptions_TransparentBackground"></a> TransparentBackground
+
+Leaves the background transparent in PNG and SVG output. See <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_TransparentBackground_System_Boolean_">BarcodeBuilder.TransparentBackground</a>.
+
+```csharp
+public bool TransparentBackground { get; set; }
+```
+
+#### Property Value
+
+ [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+
+====================================================================
+TerraFluent.Barcode — API: Barcodes class
+URL: https://terrafluent.dev/docs/barcode/api/barcodes/
+====================================================================
+
+# Class Barcodes
+
+Namespace: [TerraFluent.Barcode](/docs/barcode/api/)  
+Assembly: TerraFluent.Barcode.dll  
+
+Entry point. Pick a symbology, configure it fluently, then ask for the
+output you need:
+
+<pre><code class="lang-csharp">byte[] png = Barcodes.Code128("ABC-12345").Height(60).ToPng();
+string svg = Barcodes.QrCode("https://terrafluent.dev").ErrorCorrection(QrErrorCorrectionLevel.H).ToSvg();
+string uri = Barcodes.Ean13("590123412345").ToDataUri(BarcodeImageFormat.Png);</code></pre>
+
+```csharp
+public static class Barcodes
+```
+
+#### Inheritance
+
+[object](https://learn.microsoft.com/dotnet/api/system.object) ← 
+[Barcodes](/docs/barcode/api/barcodes/)
+
+## Fields
+
+### <a id="TerraFluent_Barcode_Barcodes_MaxCode128Length"></a> MaxCode128Length
+
+Longest value accepted by <a href="/docs/barcode/api/barcodes/#TerraFluent_Barcode_Barcodes_Code128_System_String_">Barcodes.Code128</a>, in characters.
+
+```csharp
+public const int MaxCode128Length = 256
+```
+
+#### Field Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+### <a id="TerraFluent_Barcode_Barcodes_MaxCode39Length"></a> MaxCode39Length
+
+Longest value accepted by <a href="/docs/barcode/api/barcodes/#TerraFluent_Barcode_Barcodes_Code39_System_String_">Barcodes.Code39</a>, in characters.
+
+```csharp
+public const int MaxCode39Length = 128
+```
+
+#### Field Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+## Methods
+
+### <a id="TerraFluent_Barcode_Barcodes_Code128_System_String_"></a> Code128\(string\)
+
+Code 128 for any ASCII text, up to <a href="/docs/barcode/api/barcodes/#TerraFluent_Barcode_Barcodes_MaxCode128Length">Barcodes.MaxCode128Length</a> characters.
+Code sets are chosen automatically for the shortest symbol.
+
+```csharp
+public static BarcodeBuilder Code128(string value)
+```
+
+#### Parameters
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_Barcodes_Code39_System_String_"></a> Code39\(string\)
+
+Code 39 for digits, upper-case letters, space and <code>- . $ / + %</code>, up to
+<a href="/docs/barcode/api/barcodes/#TerraFluent_Barcode_Barcodes_MaxCode39Length">Barcodes.MaxCode39Length</a> characters.
+Call <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_WithChecksum_System_Boolean_">BarcodeBuilder.WithChecksum</a> to add the optional modulo 43 check character.
+
+```csharp
+public static BarcodeBuilder Code39(string value)
+```
+
+#### Parameters
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_Barcodes_Create_TerraFluent_Barcode_BarcodeType_System_String_"></a> Create\(BarcodeType, string\)
+
+Starts a barcode of the given <code class="paramref">type</code>.
+
+```csharp
+public static BarcodeBuilder Create(BarcodeType type, string value)
+```
+
+#### Parameters
+
+`type` [BarcodeType](/docs/barcode/api/barcodetype/)
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_Barcodes_DataMatrix_System_String_"></a> DataMatrix\(string\)
+
+Data Matrix ECC 200 for any text (UTF-8). The smallest symbol that fits is picked automatically.
+
+```csharp
+public static BarcodeBuilder DataMatrix(string value)
+```
+
+#### Parameters
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_Barcodes_Ean13_System_String_"></a> Ean13\(string\)
+
+EAN-13 from 12 digits (check digit added) or 13 digits (check digit validated).
+
+```csharp
+public static BarcodeBuilder Ean13(string value)
+```
+
+#### Parameters
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_Barcodes_Ean8_System_String_"></a> Ean8\(string\)
+
+EAN-8 from 7 digits (check digit added) or 8 digits (check digit validated).
+
+```csharp
+public static BarcodeBuilder Ean8(string value)
+```
+
+#### Parameters
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_Barcodes_Gs1Code128_System_String_"></a> Gs1Code128\(string\)
+
+GS1-128 from an element string with application identifiers in parentheses,
+for example <code>(01)09501101530003(17)250101(10)ABC123</code>. FNC1 characters are
+inserted where GS1 requires them. Each AI must be one GS1 defines, and its data
+is checked against the AI's format: length, digits, check digit and date.
+
+```csharp
+public static BarcodeBuilder Gs1Code128(string value)
+```
+
+#### Parameters
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_Barcodes_Gs1Code128_System_ValueTuple_System_String_System_String____"></a> Gs1Code128\(params \(string Ai, string Data\)\[\]\)
+
+GS1-128 from application identifier and data pairs, for example
+<code>Gs1Code128(("01", "09501101530003"), ("10", "ABC(1)"))</code>. Use this
+overload when the data contains parentheses, which the element-string
+form cannot express. <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_Value">BarcodeBuilder.Value</a> is the element
+string with AIs in parentheses.
+
+```csharp
+public static BarcodeBuilder Gs1Code128(params (string Ai, string Data)[] elements)
+```
+
+#### Parameters
+
+`elements` \([string](https://learn.microsoft.com/dotnet/api/system.string) [Ai](https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.string-.ai), [string](https://learn.microsoft.com/dotnet/api/system.string) [Data](https://learn.microsoft.com/dotnet/api/system.valuetuple\-system.string,system.string\-.data)\)\[\]
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_Barcodes_Pdf417_System_String_"></a> Pdf417\(string\)
+
+PDF417 for any text (UTF-8). Columns and error correction are chosen automatically unless set.
+
+```csharp
+public static BarcodeBuilder Pdf417(string value)
+```
+
+#### Parameters
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_Barcodes_QrCode_System_String_"></a> QrCode\(string\)
+
+QR code for any text (UTF-8). The smallest version that fits is picked automatically.
+
+```csharp
+public static BarcodeBuilder QrCode(string value)
+```
+
+#### Parameters
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_Barcodes_UpcA_System_String_"></a> UpcA\(string\)
+
+UPC-A from 11 digits (check digit added) or 12 digits (check digit validated).
+
+```csharp
+public static BarcodeBuilder UpcA(string value)
+```
+
+#### Parameters
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+
+====================================================================
+TerraFluent.Barcode — API: BarcodeType enum
+URL: https://terrafluent.dev/docs/barcode/api/barcodetype/
+====================================================================
+
+# Enum BarcodeType
+
+Namespace: [TerraFluent.Barcode](/docs/barcode/api/)  
+Assembly: TerraFluent.Barcode.dll  
+
+The barcode symbologies supported by TerraFluent.Barcode.
+
+```csharp
+public enum BarcodeType
+```
+
+## Fields
+
+<a id="TerraFluent_Barcode_BarcodeType_Code128"></a>`Code128 = 0` 
+
+Code 128 (ISO/IEC 15417): full ASCII, with automatic code set A/B/C switching.
+
+<a id="TerraFluent_Barcode_BarcodeType_Code39"></a>`Code39 = 1` 
+
+Code 39 (ISO/IEC 16388): digits, upper-case letters and <code>- . $ / + %</code> and space.
+
+<a id="TerraFluent_Barcode_BarcodeType_Ean13"></a>`Ean13 = 2` 
+
+EAN-13 (ISO/IEC 15420): 12 digits plus a check digit.
+
+<a id="TerraFluent_Barcode_BarcodeType_Ean8"></a>`Ean8 = 3` 
+
+EAN-8 (ISO/IEC 15420): 7 digits plus a check digit.
+
+<a id="TerraFluent_Barcode_BarcodeType_UpcA"></a>`UpcA = 4` 
+
+UPC-A (ISO/IEC 15420): 11 digits plus a check digit.
+
+<a id="TerraFluent_Barcode_BarcodeType_QrCode"></a>`QrCode = 5` 
+
+QR code (ISO/IEC 18004), model 2, versions 1-40.
+
+<a id="TerraFluent_Barcode_BarcodeType_Gs1Code128"></a>`Gs1Code128 = 6` 
+
+GS1-128 (Code 128 with FNC1): GS1 application identifiers and data for logistics labels.
+
+<a id="TerraFluent_Barcode_BarcodeType_DataMatrix"></a>`DataMatrix = 7` 
+
+Data Matrix ECC 200 (ISO/IEC 16022): compact 2D code, square or rectangular.
+
+<a id="TerraFluent_Barcode_BarcodeType_Pdf417"></a>`Pdf417 = 8` 
+
+PDF417 (ISO/IEC 15438): stacked 2D code used on ID cards, boarding passes and shipping labels.
+
+
+====================================================================
+TerraFluent.Barcode — API: DataMatrixShape enum
+URL: https://terrafluent.dev/docs/barcode/api/datamatrixshape/
+====================================================================
+
+# Enum DataMatrixShape
+
+Namespace: [TerraFluent.Barcode](/docs/barcode/api/)  
+Assembly: TerraFluent.Barcode.dll  
+
+Which Data Matrix symbol shapes may be chosen.
+
+```csharp
+public enum DataMatrixShape
+```
+
+## Fields
+
+<a id="TerraFluent_Barcode_DataMatrixShape_Square"></a>`Square = 0` 
+
+Square symbols only, 10x10 to 144x144 (the default, and what most scanners expect).
+
+<a id="TerraFluent_Barcode_DataMatrixShape_Rectangle"></a>`Rectangle = 1` 
+
+Rectangular symbols only, 8x18 to 16x48, for narrow labels.
+
+<a id="TerraFluent_Barcode_DataMatrixShape_Any"></a>`Any = 2` 
+
+The smallest symbol of either shape.
+
+
+====================================================================
+TerraFluent.Barcode — API: GradientDirection enum
+URL: https://terrafluent.dev/docs/barcode/api/gradientdirection/
+====================================================================
+
+# Enum GradientDirection
+
+Namespace: [TerraFluent.Barcode](/docs/barcode/api/)  
+Assembly: TerraFluent.Barcode.dll  
+
+Direction of a foreground colour gradient, measured across the symbol (quiet zone excluded).
+
+```csharp
+public enum GradientDirection
+```
+
+## Fields
+
+<a id="TerraFluent_Barcode_GradientDirection_Horizontal"></a>`Horizontal = 0` 
+
+Start colour on the left, end colour on the right.
+
+<a id="TerraFluent_Barcode_GradientDirection_Vertical"></a>`Vertical = 1` 
+
+Start colour at the top, end colour at the bottom.
+
+<a id="TerraFluent_Barcode_GradientDirection_Diagonal"></a>`Diagonal = 2` 
+
+Start colour at the top-left corner, end colour at the bottom-right corner.
+
+<a id="TerraFluent_Barcode_GradientDirection_Radial"></a>`Radial = 3` 
+
+Start colour in the centre, end colour at the corners.
+
+
+====================================================================
+TerraFluent.Barcode — API: IBarcodeGenerator interface
+URL: https://terrafluent.dev/docs/barcode/api/ibarcodegenerator/
+====================================================================
+
+# Interface IBarcodeGenerator
+
+Namespace: [TerraFluent.Barcode](/docs/barcode/api/)  
+Assembly: TerraFluent.Barcode.dll  
+
+Barcode generation as a service, for dependency injection and mocking in tests.
+Register the default implementation once:
+
+<pre><code class="lang-csharp">services.AddSingleton&lt;IBarcodeGenerator&gt;(new BarcodeGenerator(new BarcodeOptions { HumanReadableText = true }));</code></pre>
+
+Implementations are thread-safe.
+
+```csharp
+public interface IBarcodeGenerator
+```
+
+## Methods
+
+### <a id="TerraFluent_Barcode_IBarcodeGenerator_Create_TerraFluent_Barcode_BarcodeType_System_String_TerraFluent_Barcode_BarcodeOptions_"></a> Create\(BarcodeType, string, BarcodeOptions?\)
+
+Starts a <a href="/docs/barcode/api/barcodebuilder/">BarcodeBuilder</a> with <code class="paramref">options</code> (or the
+generator's defaults) applied, for settings that <a href="/docs/barcode/api/barcodeoptions/">BarcodeOptions</a>
+does not cover such as gradients and logos.
+
+```csharp
+BarcodeBuilder Create(BarcodeType type, string value, BarcodeOptions? options = null)
+```
+
+#### Parameters
+
+`type` [BarcodeType](/docs/barcode/api/barcodetype/)
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+`options` [BarcodeOptions](/docs/barcode/api/barcodeoptions/)?
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_IBarcodeGenerator_Generate_TerraFluent_Barcode_BarcodeType_System_String_TerraFluent_Barcode_BarcodeImageFormat_TerraFluent_Barcode_BarcodeOptions_"></a> Generate\(BarcodeType, string, BarcodeImageFormat, BarcodeOptions?\)
+
+Renders the barcode as an image in <code class="paramref">format</code>.
+
+```csharp
+byte[] Generate(BarcodeType type, string value, BarcodeImageFormat format = BarcodeImageFormat.Png, BarcodeOptions? options = null)
+```
+
+#### Parameters
+
+`type` [BarcodeType](/docs/barcode/api/barcodetype/)
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+`format` [BarcodeImageFormat](/docs/barcode/api/barcodeimageformat/)
+
+`options` [BarcodeOptions](/docs/barcode/api/barcodeoptions/)?
+
+#### Returns
+
+ [byte](https://learn.microsoft.com/dotnet/api/system.byte)\[\]
+
+### <a id="TerraFluent_Barcode_IBarcodeGenerator_GenerateDataUri_TerraFluent_Barcode_BarcodeType_System_String_TerraFluent_Barcode_BarcodeImageFormat_TerraFluent_Barcode_BarcodeOptions_"></a> GenerateDataUri\(BarcodeType, string, BarcodeImageFormat, BarcodeOptions?\)
+
+Renders the barcode as a <code>data:</code> URI for an HTML <code>img</code> element.
+
+```csharp
+string GenerateDataUri(BarcodeType type, string value, BarcodeImageFormat format = BarcodeImageFormat.Png, BarcodeOptions? options = null)
+```
+
+#### Parameters
+
+`type` [BarcodeType](/docs/barcode/api/barcodetype/)
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+`format` [BarcodeImageFormat](/docs/barcode/api/barcodeimageformat/)
+
+`options` [BarcodeOptions](/docs/barcode/api/barcodeoptions/)?
+
+#### Returns
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+### <a id="TerraFluent_Barcode_IBarcodeGenerator_GenerateSvg_TerraFluent_Barcode_BarcodeType_System_String_TerraFluent_Barcode_BarcodeOptions_"></a> GenerateSvg\(BarcodeType, string, BarcodeOptions?\)
+
+Renders the barcode as an SVG document.
+
+```csharp
+string GenerateSvg(BarcodeType type, string value, BarcodeOptions? options = null)
+```
+
+#### Parameters
+
+`type` [BarcodeType](/docs/barcode/api/barcodetype/)
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+`options` [BarcodeOptions](/docs/barcode/api/barcodeoptions/)?
+
+#### Returns
+
+ [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+### <a id="TerraFluent_Barcode_IBarcodeGenerator_WriteToAsync_TerraFluent_Barcode_BarcodeType_System_String_System_IO_Stream_TerraFluent_Barcode_BarcodeImageFormat_TerraFluent_Barcode_BarcodeOptions_System_Threading_CancellationToken_"></a> WriteToAsync\(BarcodeType, string, Stream, BarcodeImageFormat, BarcodeOptions?, CancellationToken\)
+
+Renders the barcode and writes it to <code class="paramref">destination</code> asynchronously.
+
+```csharp
+Task WriteToAsync(BarcodeType type, string value, Stream destination, BarcodeImageFormat format = BarcodeImageFormat.Png, BarcodeOptions? options = null, CancellationToken cancellationToken = default)
+```
+
+#### Parameters
+
+`type` [BarcodeType](/docs/barcode/api/barcodetype/)
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+`destination` [Stream](https://learn.microsoft.com/dotnet/api/system.io.stream)
+
+`format` [BarcodeImageFormat](/docs/barcode/api/barcodeimageformat/)
+
+`options` [BarcodeOptions](/docs/barcode/api/barcodeoptions/)?
+
+`cancellationToken` [CancellationToken](https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken)
+
+#### Returns
+
+ [Task](https://learn.microsoft.com/dotnet/api/system.threading.tasks.task)
+
+
+====================================================================
+TerraFluent.Barcode — API: API reference
+URL: https://terrafluent.dev/docs/barcode/api/
+====================================================================
+
+# API reference
+
+Everything lives in the `TerraFluent.Barcode` namespace. These pages are generated from the
+XML documentation comments in the source, so they always match the released package.
+
+The types you will use most:
+
+| Type | What it is |
+| --- | --- |
+| [Barcodes](/docs/barcode/api/barcodes/) | Static entry point: one method per symbology, each returning a builder. |
+| [BarcodeBuilder](/docs/barcode/api/barcodebuilder/) | Fluent builder: options, styles and every output method. |
+| [IBarcodeGenerator](/docs/barcode/api/ibarcodegenerator/) / [BarcodeGenerator](/docs/barcode/api/barcodegenerator/) | Injectable, mockable service for dependency injection. |
+| [BarcodeOptions](/docs/barcode/api/barcodeoptions/) | Default options for `BarcodeGenerator`. |
+| [BarcodeColor](/docs/barcode/api/barcodecolor/) | An RGB colour, with hex parsing and the WCAG contrast check. |
+| [BarcodeMatrix](/docs/barcode/api/barcodematrix/) | The encoded modules, for custom rendering. |
+
+Every type in the namespace is listed below.
+
+### Classes
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+Fluent configuration and output for one barcode. Configuration methods
+return the same builder; output methods (<code>To...</code>, <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_WriteTo_System_IO_Stream_TerraFluent_Barcode_BarcodeImageFormat_">BarcodeBuilder.WriteTo</a>,
+<a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_Save_System_String_">BarcodeBuilder.Save</a>) can be called any number of times.
+
+ [BarcodeGenerator](/docs/barcode/api/barcodegenerator/)
+
+Default <a href="/docs/barcode/api/ibarcodegenerator/">IBarcodeGenerator</a>, built on <a href="/docs/barcode/api/barcodes/">Barcodes</a>. It
+holds no state besides its default options, so one instance can be shared
+(register it as a singleton).
+
+ [BarcodeImageFormatExtensions](/docs/barcode/api/barcodeimageformatextensions/)
+
+Helpers for <a href="/docs/barcode/api/barcodeimageformat/">BarcodeImageFormat</a>.
+
+ [BarcodeMatrix](/docs/barcode/api/barcodematrix/)
+
+The encoded symbol as a grid of dark/light modules, before any scaling,
+colouring or quiet zone. A linear (1D) barcode is a single row; a QR code
+is a square. Useful for custom renderers.
+
+ [BarcodeOptions](/docs/barcode/api/barcodeoptions/)
+
+Settings used by <a href="/docs/barcode/api/ibarcodegenerator/">IBarcodeGenerator</a>. Every property is optional;
+a <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a> value keeps the default
+that <a href="/docs/barcode/api/barcodebuilder/">BarcodeBuilder</a> uses. Settings that only apply to some
+symbologies (for example <a href="/docs/barcode/api/barcodeoptions/#TerraFluent_Barcode_BarcodeOptions_Height">BarcodeOptions.Height</a> or <a href="/docs/barcode/api/barcodeoptions/#TerraFluent_Barcode_BarcodeOptions_QrErrorCorrection">BarcodeOptions.QrErrorCorrection</a>)
+are ignored for the others, so one instance can serve every type.
+
+ [Barcodes](/docs/barcode/api/barcodes/)
+
+Entry point. Pick a symbology, configure it fluently, then ask for the
+output you need:
+
+<pre><code class="lang-csharp">byte[] png = Barcodes.Code128("ABC-12345").Height(60).ToPng();
+string svg = Barcodes.QrCode("https://terrafluent.dev").ErrorCorrection(QrErrorCorrectionLevel.H).ToSvg();
+string uri = Barcodes.Ean13("590123412345").ToDataUri(BarcodeImageFormat.Png);</code></pre>
+
+### Structs
+
+ [BarcodeColor](/docs/barcode/api/barcodecolor/)
+
+An opaque RGB colour used for bars/modules and the background.
+
+### Interfaces
+
+ [IBarcodeGenerator](/docs/barcode/api/ibarcodegenerator/)
+
+Barcode generation as a service, for dependency injection and mocking in tests.
+Register the default implementation once:
+
+<pre><code class="lang-csharp">services.AddSingleton&lt;IBarcodeGenerator&gt;(new BarcodeGenerator(new BarcodeOptions { HumanReadableText = true }));</code></pre>
+
+Implementations are thread-safe.
+
+### Enums
+
+ [BarcodeImageFormat](/docs/barcode/api/barcodeimageformat/)
+
+Output image formats.
+
+ [BarcodeType](/docs/barcode/api/barcodetype/)
+
+The barcode symbologies supported by TerraFluent.Barcode.
+
+ [DataMatrixShape](/docs/barcode/api/datamatrixshape/)
+
+Which Data Matrix symbol shapes may be chosen.
+
+ [GradientDirection](/docs/barcode/api/gradientdirection/)
+
+Direction of a foreground colour gradient, measured across the symbol (quiet zone excluded).
+
+ [QrErrorCorrectionLevel](/docs/barcode/api/qrerrorcorrectionlevel/)
+
+QR code error-correction level: how much of the symbol can be damaged and still read.
+
+ [QrEyeStyle](/docs/barcode/api/qreyestyle/)
+
+How the three large corner squares (finder patterns, or "eyes") of a QR code are drawn.
+
+ [QrModuleStyle](/docs/barcode/api/qrmodulestyle/)
+
+How the data modules (the small squares) of a QR code are drawn.
+
+
+====================================================================
+TerraFluent.Barcode — API: QrErrorCorrectionLevel enum
+URL: https://terrafluent.dev/docs/barcode/api/qrerrorcorrectionlevel/
+====================================================================
+
+# Enum QrErrorCorrectionLevel
+
+Namespace: [TerraFluent.Barcode](/docs/barcode/api/)  
+Assembly: TerraFluent.Barcode.dll  
+
+QR code error-correction level: how much of the symbol can be damaged and still read.
+
+```csharp
+public enum QrErrorCorrectionLevel
+```
+
+## Fields
+
+<a id="TerraFluent_Barcode_QrErrorCorrectionLevel_L"></a>`L = 0` 
+
+About 7% of codewords can be restored. Smallest symbol.
+
+<a id="TerraFluent_Barcode_QrErrorCorrectionLevel_M"></a>`M = 1` 
+
+About 15% of codewords can be restored. The default.
+
+<a id="TerraFluent_Barcode_QrErrorCorrectionLevel_Q"></a>`Q = 2` 
+
+About 25% of codewords can be restored.
+
+<a id="TerraFluent_Barcode_QrErrorCorrectionLevel_H"></a>`H = 3` 
+
+About 30% of codewords can be restored. Use when printing a logo over the code or on rough surfaces.
+
+
+====================================================================
+TerraFluent.Barcode — API: QrEyeStyle enum
+URL: https://terrafluent.dev/docs/barcode/api/qreyestyle/
+====================================================================
+
+# Enum QrEyeStyle
+
+Namespace: [TerraFluent.Barcode](/docs/barcode/api/)  
+Assembly: TerraFluent.Barcode.dll  
+
+How the three large corner squares (finder patterns, or "eyes") of a QR code are drawn.
+
+```csharp
+public enum QrEyeStyle
+```
+
+## Fields
+
+<a id="TerraFluent_Barcode_QrEyeStyle_Square"></a>`Square = 0` 
+
+Square frame and square centre (the default).
+
+<a id="TerraFluent_Barcode_QrEyeStyle_Rounded"></a>`Rounded = 1` 
+
+Rounded frame and rounded centre.
+
+<a id="TerraFluent_Barcode_QrEyeStyle_Circle"></a>`Circle = 2` 
+
+Circular frame and circular centre.
+
+
+====================================================================
+TerraFluent.Barcode — API: QrModuleStyle enum
+URL: https://terrafluent.dev/docs/barcode/api/qrmodulestyle/
+====================================================================
+
+# Enum QrModuleStyle
+
+Namespace: [TerraFluent.Barcode](/docs/barcode/api/)  
+Assembly: TerraFluent.Barcode.dll  
+
+How the data modules (the small squares) of a QR code are drawn.
+
+```csharp
+public enum QrModuleStyle
+```
+
+## Fields
+
+<a id="TerraFluent_Barcode_QrModuleStyle_Square"></a>`Square = 0` 
+
+Plain squares (the default).
+
+<a id="TerraFluent_Barcode_QrModuleStyle_Rounded"></a>`Rounded = 1` 
+
+Squares with softly rounded corners.
+
+<a id="TerraFluent_Barcode_QrModuleStyle_Dots"></a>`Dots = 2` 
+
+Circles.
+
+<a id="TerraFluent_Barcode_QrModuleStyle_Connected"></a>`Connected = 3` 
+
+Squares that join up with their neighbours and round only their outer
+corners, giving smooth, flowing shapes.

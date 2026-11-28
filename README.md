@@ -7,6 +7,7 @@ visualization solutions:
 - [TerraFluent.Html.Reporting](https://github.com/sahebansari/TerraFluent.Html.Reporting) — paginated, print-ready HTML reports
 - [TerraFluent.Docx.Reporting](https://github.com/sahebansari/TerraFluent.Docx.Reporting) — native Word documents via Open XML
 - [TerraFluent.Chart.Reporting](https://github.com/sahebansari/TerraFluent.Chart.Reporting) — server-side SVG charts, zero JavaScript
+- [TerraFluent.Barcode](https://github.com/sahebansari/TerraFluent.Barcode) — barcodes and QR codes as PNG, JPEG or SVG, zero dependencies
 
 ## Stack
 
@@ -28,7 +29,7 @@ assets/css/main.css  Design tokens (light/dark) + all components
 assets/js/main.js    Theme toggle, copy buttons, mobile nav
 index.html           Home page
 solutions/           Solutions overview (all four packages)
-pdf/ html/ docx/ chart/   Per-solution product pages
+pdf/ html/ docx/ chart/ barcode/   Per-solution product pages
 getting-started/ compare/ samples/ docs/   Section pages
 enterprise/ support/ security/ releases/ privacy/   Trust & company pages
 ```

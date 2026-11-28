@@ -89,3 +89,28 @@ chart:
     url: /docs/chart/api-reference/
   - title: "Troubleshooting & FAQ"
     url: /docs/chart/troubleshooting/
+barcode:
+  - title: "Introduction"
+    url: /docs/barcode/introduction/
+  - title: "Getting started"
+    url: /docs/barcode/getting-started/
+  - title: "Barcode types"
+    url: /docs/barcode/barcode-types/
+  - title: "Output formats"
+    url: /docs/barcode/output-formats/
+  - title: "Options"
+    url: /docs/barcode/options/
+  - title: "Styling"
+    url: /docs/barcode/styling/
+  - title: "Dependency injection"
+    url: /docs/barcode/dependency-injection/
+  - title: "Custom rendering"
+    url: /docs/barcode/custom-rendering/
+  - title: "Errors, limits and thread safety"
+    url: /docs/barcode/errors-and-limits/
+  - title: "Performance"
+    url: /docs/barcode/performance/
+  - title: "Roadmap"
+    url: /docs/barcode/roadmap/
+  - title: "API Reference"
+    url: /docs/barcode/api/

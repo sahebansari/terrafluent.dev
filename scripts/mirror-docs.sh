@@ -308,4 +308,14 @@ else
   echo "WARNING: no _showcase-source/showcase.html — chart hub-and-spoke pages NOT regenerated." >&2
 fi
 
+# ---------- Barcode docs ----------
+# Its own script: the Barcode repo's docs are plain Markdown with relative links,
+# library-rendered images and a generated API reference (see the script's header).
+# It appends the `barcode:` block to _data/docs.yml and its pages to llms-full.txt.
+if [ -f "$SCRATCH/docs-barcode/getting-started.md" ]; then
+  bash "$SITE/scripts/mirror-barcode-docs.sh"
+else
+  echo "WARNING: $SCRATCH/docs-barcode not downloaded — Barcode docs NOT regenerated, and the barcode: block of _data/docs.yml is now missing. Download them (see scripts/README.md) and re-run." >&2
+fi
+
 echo "DONE. _data/docs.yml + $(ls "$SITE"/docs/html | wc -l) html docs + $(ls "$SITE"/docs/docx | wc -l) docx docs + $(ls "$SITE"/docs/pdf | wc -l) pdf docs + $(ls "$SITE"/docs/chart | wc -l) chart docs + $(ls -d "$SITE"/chart/types/*/ 2>/dev/null | wc -l) chart type pages + llms-full.txt ($(wc -l < "$LLMS_FULL") lines)"

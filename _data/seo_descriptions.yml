@@ -61,3 +61,49 @@
 /docs/docx/samples/: >-
   Runnable TerraFluent.Docx.Reporting samples in C# — a sample project that
   generates several realistic .docx reports you can open, inspect and adapt.
+
+# ---------- TerraFluent.Barcode (docs/barcode/, mirrored by scripts/mirror-barcode-docs.sh) ----------
+
+/docs/barcode/introduction/: >-
+  How TerraFluent.Barcode works: pick a symbology, set options, choose an
+  output. A dependency-free C# barcode and QR code generator for .NET.
+
+/docs/barcode/getting-started/: >-
+  Generate your first barcode and QR code in C# with TerraFluent.Barcode:
+  install, save a PNG or SVG, embed a data URI, return one from ASP.NET Core.
+
+/docs/barcode/barcode-types/: >-
+  Code 128, GS1-128, Code 39, EAN-13, EAN-8, UPC-A, QR code, Data Matrix and
+  PDF417 in C#: input rules, options and a rendered example for each.
+
+/docs/barcode/output-formats/: >-
+  Output barcodes from C# as PNG, JPEG or SVG: byte arrays, streams, base64,
+  data URIs and files, synchronously or asynchronously.
+
+/docs/barcode/options/: >-
+  Barcode options in TerraFluent.Barcode: module size, bar height, quiet zone,
+  colours with a contrast check, and human-readable text under the bars.
+
+/docs/barcode/styling/: >-
+  Style QR codes and barcodes in C#: rounded, dotted and connected modules,
+  shaped eyes, gradients, a centred logo and rounded bars, with examples.
+
+/docs/barcode/dependency-injection/: >-
+  Inject barcode generation into ASP.NET Core with IBarcodeGenerator: register
+  BarcodeGenerator with shared BarcodeOptions defaults, and mock it in tests.
+
+/docs/barcode/custom-rendering/: >-
+  Draw barcodes yourself: Encode() returns a BarcodeMatrix of dark and light
+  modules for PDF canvases, label printers or game textures.
+
+/docs/barcode/errors-and-limits/: >-
+  How TerraFluent.Barcode validates input, which exceptions it throws, its image
+  size limits for untrusted input, the contrast check and thread safety.
+
+/docs/barcode/performance/: >-
+  TerraFluent.Barcode performance: a Code 128 PNG in about 25 µs and a QR code
+  in about 0.1 ms, with tips for fast barcode generation in .NET.
+
+/docs/barcode/roadmap/: >-
+  What is next for TerraFluent.Barcode: Aztec, ITF-14, Codabar and MaxiCode
+  symbologies, and an MCP server package for AI assistants.

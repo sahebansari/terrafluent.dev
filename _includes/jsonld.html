@@ -20,10 +20,12 @@
     "{{ site.repos.html }}",
     "{{ site.repos.docx }}",
     "{{ site.repos.chart }}",
+    "{{ site.repos.barcode }}",
     "{{ site.nuget.pdf }}",
     "{{ site.nuget.html }}",
     "{{ site.nuget.docx }}",
     "{{ site.nuget.chart }}",
+    "{{ site.nuget.barcode }}",
     "https://github.com/{{ site.github_user }}"
   ]
 }
@@ -80,7 +82,7 @@
   "isPartOf": { "@type": "WebSite", "name": "TerraFluent", "url": "{{ site.url }}/" }{% if page.doc_nav or page.type_slug or page.doc_section == 'Chart Reporting' %},
   "about": {
     "@type": "SoftwareApplication",
-    "name": "{% if page.doc_nav == 'pdf' %}TerraFluent.Pdf.Reporting{% elsif page.doc_nav == 'html' %}TerraFluent.Html.Reporting{% elsif page.doc_nav == 'docx' %}TerraFluent.Docx.Reporting{% else %}TerraFluent.Chart.Reporting{% endif %}",
+    "name": "{% if page.doc_nav == 'pdf' %}TerraFluent.Pdf.Reporting{% elsif page.doc_nav == 'html' %}TerraFluent.Html.Reporting{% elsif page.doc_nav == 'docx' %}TerraFluent.Docx.Reporting{% elsif page.doc_nav == 'barcode' %}TerraFluent.Barcode{% else %}TerraFluent.Chart.Reporting{% endif %}",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Windows, Linux, macOS",
     "programmingLanguage": "C#",

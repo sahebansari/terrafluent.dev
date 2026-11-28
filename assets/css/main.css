@@ -85,6 +85,8 @@
   --accent-pdf-soft: #fde3e3;
   --accent-chart: #1f52d4;
   --accent-chart-soft: #dee6fc;
+  --accent-barcode: #c2410c;
+  --accent-barcode-soft: #ffeadb;
   --link: #0f766e;
 
   --hero-bg: linear-gradient(180deg, color-mix(in srgb, var(--brand) 5%, var(--bg)), var(--bg) 72%);
@@ -128,6 +130,8 @@
   --accent-pdf-soft: #3b1720;
   --accent-chart: #60a5fa;
   --accent-chart-soft: #13284a;
+  --accent-barcode: #fb923c;
+  --accent-barcode-soft: #3a1f0e;
   --link: #2dd4bf;
 
   --hero-bg: linear-gradient(180deg, color-mix(in srgb, var(--brand) 9%, var(--bg)), var(--bg) 72%);
@@ -424,6 +428,7 @@ a.nav-dropdown-item {
 .nav-dropdown-dot.accent-html { --card-accent: var(--accent-html); }
 .nav-dropdown-dot.accent-docx { --card-accent: var(--accent-docx); }
 .nav-dropdown-dot.accent-chart { --card-accent: var(--accent-chart); }
+.nav-dropdown-dot.accent-barcode { --card-accent: var(--accent-barcode); }
 .nav-dropdown-text { display: flex; flex-direction: column; gap: 3px; }
 .nav-dropdown-text strong { font-size: 0.9rem; font-weight: 650; letter-spacing: -0.01em; }
 .nav-dropdown-text small { font-size: 0.78rem; color: var(--text-muted); font-weight: 400; }
@@ -872,6 +877,9 @@ div.highlighter-rouge {
 .product-card.accent-docx { --card-accent: var(--accent-docx); --card-accent-soft: var(--accent-docx-soft); }
 .product-card.accent-pdf { --card-accent: var(--accent-pdf); --card-accent-soft: var(--accent-pdf-soft); }
 .product-card.accent-chart { --card-accent: var(--accent-chart); --card-accent-soft: var(--accent-chart-soft); }
+.product-card.accent-barcode { --card-accent: var(--accent-barcode); --card-accent-soft: var(--accent-barcode-soft); }
+/* A fifth card would sit alone in the two-column grid, so it spans the row. */
+.product-card-wide { grid-column: 1 / -1; }
 
 .product-head {
   display: flex;
@@ -1399,10 +1407,12 @@ div.highlighter-rouge {
 .accent-scope-docx { --feature-accent: var(--accent-docx); }
 .accent-scope-pdf { --feature-accent: var(--accent-pdf); }
 .accent-scope-chart { --feature-accent: var(--accent-chart); }
+.accent-scope-barcode { --feature-accent: var(--accent-barcode); }
 .accent-scope-html .eyebrow,
 .accent-scope-docx .eyebrow,
 .accent-scope-pdf .eyebrow,
-.accent-scope-chart .eyebrow { color: var(--feature-accent); }
+.accent-scope-chart .eyebrow,
+.accent-scope-barcode .eyebrow { color: var(--feature-accent); }
 
 /* ---------- What's-new card ---------- */
 
@@ -2065,4 +2075,56 @@ div.highlighter-rouge {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn:hover { transform: none; }
+}
+
+/* ---------- Barcode product page and docs ---------- */
+
+/* Barcode images are the library's own output on a white background; a light
+   card keeps them scannable and consistent in both themes. */
+.barcode-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 820px) { .barcode-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .barcode-gallery { grid-template-columns: 1fr; } }
+.barcode-gallery a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 14px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.barcode-gallery a:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+  border-color: var(--accent-barcode);
+}
+.barcode-gallery img {
+  max-width: 100%;
+  max-height: 110px;
+  height: auto;
+  background: #fff;
+  border-radius: 6px;
+}
+.barcode-gallery span { font-size: 0.88rem; font-weight: 600; }
+.barcode-style-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.barcode-style-row img { background: #fff; border-radius: 8px; border: 1px solid var(--border); }
+
+/* Example images in the Barcode docs */
+.doc-content img[src*="/assets/img/barcode/"] {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  vertical-align: middle;
+}
+:root[data-theme="dark"] .doc-content img[src*="/assets/img/barcode/style-transparent"] {
+  background: #fff;
 }

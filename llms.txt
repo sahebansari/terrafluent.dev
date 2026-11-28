@@ -1,14 +1,15 @@
 # TerraFluent
 
-> Open-source fluent .NET libraries for reports and charts, MIT licensed. TerraFluent.Pdf.Reporting creates true PDF 1.7 files in C# with zero dependencies — no native binaries, no headless browser. TerraFluent.Html.Reporting creates paginated, print-ready HTML reports in C# without a PDF engine. TerraFluent.Docx.Reporting creates native Word (.docx) documents without Microsoft Office or COM interop. TerraFluent.Chart.Reporting renders 26 chart types as self-contained SVG server-side with zero JavaScript dependency. Html, Docx, and Chart target netstandard2.0 and up; Pdf targets .NET 8/9/10. All run on Windows, Linux, macOS, Docker, and serverless.
+> Open-source fluent .NET libraries for reports and charts, MIT licensed. TerraFluent.Pdf.Reporting creates true PDF 1.7 files in C# with zero dependencies — no native binaries, no headless browser. TerraFluent.Html.Reporting creates paginated, print-ready HTML reports in C# without a PDF engine. TerraFluent.Docx.Reporting creates native Word (.docx) documents without Microsoft Office or COM interop. TerraFluent.Chart.Reporting renders 26 chart types as self-contained SVG server-side with zero JavaScript dependency. TerraFluent.Barcode generates barcodes and QR codes as PNG, JPEG or SVG with zero dependencies. Html, Docx, Chart and Barcode target netstandard2.0 and up; Pdf targets .NET 8/9/10. All run on Windows, Linux, macOS, Docker, and serverless.
 
 Key facts:
-- Install: `dotnet add package TerraFluent.Pdf.Reporting`, `dotnet add package TerraFluent.Html.Reporting`, `dotnet add package TerraFluent.Docx.Reporting`, or `dotnet add package TerraFluent.Chart.Reporting`
+- Install: `dotnet add package TerraFluent.Pdf.Reporting`, `dotnet add package TerraFluent.Html.Reporting`, `dotnet add package TerraFluent.Docx.Reporting`, `dotnet add package TerraFluent.Chart.Reporting`, or `dotnet add package TerraFluent.Barcode`
 - Free for commercial use (MIT). No page limits, watermarks, or paid tiers.
 - PDF output: true PDF 1.7 bytes from pure managed C# — Column/Row/Table layouts, text styling, PNG/JPEG images, hyperlinks, bookmarks, automatic table of contents, Code 128 barcodes, QR codes (ISO/IEC 18004), vector graphics canvas, five predefined branded page templates (Corporate/Modern/Minimal/Elegant/Cover), custom TrueType font embedding with Devanagari shaping, gradients and background images, headers/footers with page numbers, AES-256 encryption by default (AES-128 compatibility), document metadata. TerraFluent.Pdf.Reporting 2.x is the continuation of TerraPDF 1.x.
 - HTML output: fixed page geometry (A4/Letter/Legal/custom), repeating headers/footers with {page}/{totalPages}, line-level pagination, ColSpan/RowSpan tables, native Code 128 barcodes, native QR codes, multi-column "newspaper" layouts, right-to-left text direction, custom font embedding, async streaming.
 - DOCX output: real Open XML .docx (no Word required), styled tables, native editable charts, images, vector Code 128 barcodes, vector QR codes, auto-numbered figure/table captions, "Restrict Editing" document protection, template placeholder replacement.
 - Chart output: 26 chart types (line, spline, area, column, bar, pie/donut, scatter, bubble, waterfall, gauge, candlestick, OHLC, Sankey, treemap, funnel, Gantt, radar, heatmap, and more) as self-contained SVG, 18 built-in themes plus custom palettes, Static/Animated/Interactive render modes, data-quality analysis, zero third-party dependencies.
+- Barcode output: Code 128, GS1-128, Code 39, EAN-13, EAN-8, UPC-A (with EAN-2/EAN-5 add-ons), QR code, Data Matrix and PDF417 as PNG, JPEG or SVG, returned as byte[], Stream, base64, data URI or file; human-readable text, styled QR codes (rounded/dotted modules, shaped eyes, gradients, logos), injectable IBarcodeGenerator, zero dependencies.
 - For server-side PDF bytes use TerraFluent.Pdf.Reporting; the HTML output also prints/saves to PDF from any browser or HTML-to-PDF converter. Chart output is SVG that embeds into any of the other three.
 
 ## Docs
@@ -58,6 +59,13 @@ Key facts:
 - [Chart Reporting — Advanced Features](https://terrafluent.dev/docs/chart/advanced/): render modes, axes, stacking, DI
 - [Chart Reporting — API Reference](https://terrafluent.dev/docs/chart/api-reference/)
 - [Chart Reporting — Troubleshooting & FAQ](https://terrafluent.dev/docs/chart/troubleshooting/)
+- [Barcode — Getting Started](https://terrafluent.dev/docs/barcode/getting-started/)
+- [Barcode — Barcode Types](https://terrafluent.dev/docs/barcode/barcode-types/): Code 128, GS1-128, Code 39, EAN-13, EAN-8, UPC-A, QR code, Data Matrix, PDF417
+- [Barcode — Output Formats](https://terrafluent.dev/docs/barcode/output-formats/): PNG, JPEG, SVG, bytes, streams, base64, data URIs, files
+- [Barcode — Options](https://terrafluent.dev/docs/barcode/options/): module size, height, quiet zone, colours, human-readable text
+- [Barcode — Styling](https://terrafluent.dev/docs/barcode/styling/): module and eye shapes, gradients, logos, rounded bars
+- [Barcode — Dependency Injection](https://terrafluent.dev/docs/barcode/dependency-injection/): IBarcodeGenerator and BarcodeOptions
+- [Barcode — API Reference](https://terrafluent.dev/docs/barcode/api/): every public type and member
 
 <!-- BEGIN chart-spokes (generated by scripts/split_showcase.py) -->
 
@@ -110,11 +118,12 @@ One page per chart type — specimen, C# source, and when not to use it.
 ## Solution pages
 
 - [Home](https://terrafluent.dev/): what TerraFluent is and which package solves which problem
-- [All solutions](https://terrafluent.dev/solutions/): overview of all four packages
+- [All solutions](https://terrafluent.dev/solutions/): overview of all five packages
 - [TerraFluent.Pdf.Reporting](https://terrafluent.dev/pdf/): free C# PDF library, zero dependencies
 - [TerraFluent.Html.Reporting](https://terrafluent.dev/html/): C# HTML report generator, no PDF engine
 - [TerraFluent.Docx.Reporting](https://terrafluent.dev/docx/): C# Word document library, no Office interop
 - [TerraFluent.Chart.Reporting](https://terrafluent.dev/chart/): C# SVG chart library, zero JavaScript required
+- [TerraFluent.Barcode](https://terrafluent.dev/barcode/): C# barcode and QR code generator, PNG/JPEG/SVG, zero dependencies
 - [Live chart showcase](https://terrafluent.dev/chart/showcase/): the gallery index — 26 chart types, 8 feature groups and a cookbook, 102 live SVG specimens across 36 pages
 - [Which package do I need?](https://terrafluent.dev/compare/): PDF vs HTML vs DOCX decision guide
 - [Sample output](https://terrafluent.dev/samples/): live rendered reports, Word documents, and runnable PDF samples
@@ -122,7 +131,7 @@ One page per chart type — specimen, C# source, and when not to use it.
 ## Project and policies
 
 - [Enterprise evaluation](https://terrafluent.dev/enterprise/): licensing, support posture, and supply-chain answers for procurement
-- [Releases](https://terrafluent.dev/releases/): version history and changelogs for all four packages
+- [Releases](https://terrafluent.dev/releases/): version history and changelogs for all five packages
 - [Security policy](https://terrafluent.dev/security/): how to report a vulnerability, and the disclosure process
 - [Support](https://terrafluent.dev/support/): where to ask questions and file issues
 - [Privacy policy](https://terrafluent.dev/privacy/): what the site collects, which is almost nothing
@@ -133,10 +142,12 @@ One page per chart type — specimen, C# source, and when not to use it.
 - [TerraFluent.Html.Reporting on GitHub](https://github.com/sahebansari/TerraFluent.Html.Reporting)
 - [TerraFluent.Docx.Reporting on GitHub](https://github.com/sahebansari/TerraFluent.Docx.Reporting)
 - [TerraFluent.Chart.Reporting on GitHub](https://github.com/sahebansari/TerraFluent.Chart.Reporting)
+- [TerraFluent.Barcode on GitHub](https://github.com/sahebansari/TerraFluent.Barcode)
 - [TerraFluent.Pdf.Reporting on NuGet](https://www.nuget.org/packages/TerraFluent.Pdf.Reporting)
 - [TerraFluent.Html.Reporting on NuGet](https://www.nuget.org/packages/TerraFluent.Html.Reporting)
 - [TerraFluent.Docx.Reporting on NuGet](https://www.nuget.org/packages/TerraFluent.Docx.Reporting)
 - [TerraFluent.Chart.Reporting on NuGet](https://www.nuget.org/packages/TerraFluent.Chart.Reporting)
+- [TerraFluent.Barcode on NuGet](https://www.nuget.org/packages/TerraFluent.Barcode)
 
 ## Optional
 
