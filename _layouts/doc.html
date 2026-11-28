@@ -32,6 +32,17 @@ layout: default
       <li><a href="{{ item.url | relative_url }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.title }}</a></li>
       {% endfor %}
     </ul>
+
+    <h2>Barcode</h2>
+    <ul>
+      {% for item in site.data.docs.barcode %}
+      {%- comment -%} API type pages sit under the API Reference entry, so mark it current on them too. {%- endcomment -%}
+      {%- assign current = false -%}
+      {%- if page.url == item.url -%}{%- assign current = true -%}
+      {%- elsif item.url == '/docs/barcode/api/' and page.url contains '/docs/barcode/api/' -%}{%- assign current = true -%}{%- endif %}
+      <li><a href="{{ item.url | relative_url }}" {% if current %}aria-current="page"{% endif %}>{{ item.title }}</a></li>
+      {% endfor %}
+    </ul>
   </aside>
 
   <article class="prose doc-content">

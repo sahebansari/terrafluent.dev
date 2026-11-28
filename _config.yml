@@ -22,11 +22,13 @@ repos:
   docx: https://github.com/sahebansari/TerraFluent.Docx.Reporting
   pdf: https://github.com/sahebansari/TerraFluent.Pdf.Reporting
   chart: https://github.com/sahebansari/TerraFluent.Chart.Reporting
+  barcode: https://github.com/sahebansari/TerraFluent.Barcode
 nuget:
   html: https://www.nuget.org/packages/TerraFluent.Html.Reporting
   docx: https://www.nuget.org/packages/TerraFluent.Docx.Reporting
   pdf: https://www.nuget.org/packages/TerraFluent.Pdf.Reporting
   chart: https://www.nuget.org/packages/TerraFluent.Chart.Reporting
+  barcode: https://www.nuget.org/packages/TerraFluent.Barcode
 
 plugins:
   - jekyll-sitemap

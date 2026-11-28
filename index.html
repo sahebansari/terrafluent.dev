@@ -42,7 +42,7 @@ faq:
       TerraFluent.Pdf.Reporting targets .NET 8, .NET 9, and .NET 10.
   - q: Does TerraFluent run on Linux and in Docker?
     a: >-
-      Yes. All four libraries are pure managed code with no native binaries, no headless
+      Yes. All five libraries are pure managed code with no native binaries, no headless
       browser, and no Office dependency, so they deploy cleanly to Linux, macOS,
       containers, Azure Functions, AWS Lambda, and locked-down servers.
   - q: How is TerraFluent different from the Open XML SDK?
@@ -76,7 +76,7 @@ faq:
       })();
     </script>
     <p class="hero-lede">
-      One fluent API family, four professional solutions. Real PDF files with zero
+      One fluent API family, five professional solutions. Real PDF files with zero
       dependencies, paginated printable HTML without a browser engine, real Word
       documents without Word automation — and server-side SVG charts without a
       JavaScript charting library.
@@ -227,7 +227,7 @@ report.RenderHtmlDocument("monthly-sales.html");
     <div class="section-head">
       <span class="eyebrow">Four solutions, one mental model</span>
       <h2 id="products-title">Pick your output. Keep your API.</h2>
-      <p>All four libraries share the same fluent design, so a team that learns one already knows the others.</p>
+      <p>All five libraries share the same fluent design, so a team that learns one already knows the others.</p>
     </div>
 
     <div class="product-grid">
@@ -312,6 +312,26 @@ report.RenderHtmlDocument("monthly-sales.html");
           <a href="{{ '/chart/' | relative_url }}">Learn more →</a>
           <a href="{{ site.repos.chart }}" target="_blank" rel="noopener">GitHub</a>
           <a href="{{ site.nuget.chart }}" target="_blank" rel="noopener">NuGet</a>
+        </div>
+      </article>
+
+      <article class="product-card accent-barcode product-card-wide">
+        <div class="product-head">
+          <span class="product-kicker">Barcodes &amp; QR codes</span>
+        </div>
+        <h3>TerraFluent.<wbr>Barcode</h3>
+        <p>Nine barcode and 2D symbologies generated in pure C# and returned as PNG, JPEG or
+           SVG — bytes, streams, base64 or data URIs, with zero dependencies.</p>
+        <ul class="product-points">
+          <li>Code 128, GS1-128, Code 39, EAN-13/8, UPC-A, QR code, Data Matrix, PDF417</li>
+          <li>Styled QR codes: rounded and dotted modules, gradients, logos</li>
+          <li>Injectable, thread-safe <code>IBarcodeGenerator</code></li>
+        </ul>
+        {% include install-row.html package="TerraFluent.Barcode" %}
+        <div class="product-links">
+          <a href="{{ '/barcode/' | relative_url }}">Learn more →</a>
+          <a href="{{ site.repos.barcode }}" target="_blank" rel="noopener">GitHub</a>
+          <a href="{{ site.nuget.barcode }}" target="_blank" rel="noopener">NuGet</a>
         </div>
       </article>
     </div>
