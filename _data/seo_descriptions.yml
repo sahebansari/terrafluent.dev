@@ -73,8 +73,8 @@
   install, save a PNG or SVG, embed a data URI, return one from ASP.NET Core.
 
 /docs/barcode/barcode-types/: >-
-  Code 128, EAN-13, ITF-14, Codabar, QR code, Data Matrix, PDF417, Aztec,
-  MaxiCode and more in C#: input rules, options and an example for each.
+  Code 128, EAN-13, GS1 DataBar, QR, Micro QR, rMQR, Data Matrix, PDF417,
+  Aztec, USPS IMb and more in C#: input rules and an example for each.
 
 /docs/barcode/output-formats/: >-
   Output barcodes from C# as PNG, JPEG or SVG: byte arrays, streams, base64,
@@ -114,4 +114,4 @@
 
 /docs/barcode/roadmap/: >-
   What is next for TerraFluent.Barcode: QR Kanji and structured append, Data
-  Matrix C40/Text/EDIFACT, ITF-14 bearer bars and Aztec runes.
+  Matrix C40/Text/EDIFACT, ITF-14 bearer bars, Aztec runes and stacked DataBar.

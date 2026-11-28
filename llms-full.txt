@@ -11230,6 +11230,7 @@ Related: pie, radar, treemap
 
 
 
+
 # ---------- TerraFluent.Barcode ----------
 
 
@@ -11294,7 +11295,7 @@ dotnet add package TerraFluent.Barcode
 Or add the package reference to your project file:
 
 ```xml
-<PackageReference Include="TerraFluent.Barcode" Version="1.3.0" />
+<PackageReference Include="TerraFluent.Barcode" Version="1.4.0" />
 ```
 
 ## Your first barcode
@@ -11386,6 +11387,12 @@ same for a type chosen at run time.
 | [`Pdf417`](#pdf417) | Stacked 2D | ISO/IEC 15438 | ID cards, boarding passes, shipping documents |
 | [`Aztec`](#aztec) | 2D | ISO/IEC 24778 | Transport tickets, boarding passes |
 | [`MaxiCode`](#maxicode) | 2D | ISO/IEC 16023 | Parcel sorting |
+| [`MicroQrCode`](#micro-qr) | 2D | ISO/IEC 18004 | Tiny items: electronic parts, small labels |
+| [`RectangularMicroQrCode`](#rmqr) | 2D | ISO/IEC 23941 | Narrow print areas: cable tags, edges of packaging |
+| [`Gs1DataBar`](#gs1-databar) | Linear | ISO/IEC 24724 | Retail point of sale, fresh produce (GTIN) |
+| [`Gs1DataBarLimited`](#gs1-databar-limited) | Linear | ISO/IEC 24724 | Very small retail items (GTIN starting with 0 or 1) |
+| [`Gs1DataBarExpanded`](#gs1-databar-expanded) | Linear | ISO/IEC 24724 | Variable-weight foods, coupons (GTIN plus weight, price, dates) |
+| [`IntelligentMail`](#usps-intelligent-mail) | 4-state | USPS-B-3200 | US mail pieces |
 
 ## Code 128
 
@@ -11623,11 +11630,102 @@ Barcodes.MaxiCode("152382802", 840, 1, "TerraFluent.Barcode MaxiCode");
 Barcodes.MaxiCode("TerraFluent.Barcode").MaxiCodeMode(5);
 ```
 
+## Micro QR
+
+```csharp
+Barcodes.MicroQrCode("TF-2026");
+```
+
+![Micro QR code](/assets/img/barcode/micro-qr.svg)
+
+- **Input:** up to 35 digits, 21 alphanumeric characters (`0-9 A-Z`, space, `$ % * + - . / :`) or
+  15 ISO-8859-1 (Latin-1) characters at level L. Micro QR has no ECI, so characters outside Latin-1
+  are rejected; use a QR code or rMQR for them.
+- One finder pattern and a 2-module quiet zone. The smallest of versions M1 (11 x 11) to
+  M4 (17 x 17) that fits is used.
+- `ErrorCorrection` takes L, M (default) or Q. Q needs version M4. At level L the value may fit
+  M1, which detects errors but cannot correct them.
+
+## rMQR
+
+```csharp
+Barcodes.RectangularMicroQrCode("https://terrafluent.dev/barcode/");
+```
+
+![rMQR code](/assets/img/barcode/rmqr.svg)
+
+- **Input:** any text, up to 361 digits or 150 bytes. Non-ASCII text is sent as UTF-8 with an ECI.
+- 32 sizes, 7 to 17 modules high and 27 to 139 wide. The symbol with the smallest area that fits
+  is used; `RectangularMicroQrHeight(7, 9, 11, 13, 15 or 17)` fixes the height and picks the
+  narrowest width that fits:
+
+```csharp
+Barcodes.RectangularMicroQrCode("TERRAFLUENT 2026").RectangularMicroQrHeight(7);
+```
+
+![rMQR code 7 modules high](/assets/img/barcode/rmqr-height-7.svg)
+
+- `ErrorCorrection` takes M (default) or H.
+
+## GS1 DataBar
+
+```csharp
+Barcodes.Gs1DataBar("0950110153000").HumanReadableText();
+```
+
+![GS1 DataBar Omnidirectional](/assets/img/barcode/databar.svg)
+
+- **Input:** a GTIN: 13 digits (the check digit is added) or 14 digits (validated), optionally
+  after `(01)`. The human-readable text is `(01)` and the 14 digits.
+- DataBar Omnidirectional, 96 modules wide. Keep the bars at least 33 modules high (66 px at the
+  default 2 px module) for omnidirectional scanning; the default height of 80 px is enough.
+
+## GS1 DataBar Limited
+
+```csharp
+Barcodes.Gs1DataBarLimited("1501234567890").HumanReadableText();
+```
+
+![GS1 DataBar Limited](/assets/img/barcode/databar-limited.svg)
+
+- **Input:** as for GS1 DataBar, but the GTIN's first digit (the indicator) must be 0 or 1.
+- 79 modules wide, the narrowest DataBar; read by linear scanners only, not omnidirectionally.
+
+## GS1 DataBar Expanded
+
+```csharp
+Barcodes.Gs1DataBarExpanded("(01)09501101530003(3103)000450(15)261231").HumanReadableText();
+```
+
+![GS1 DataBar Expanded](/assets/img/barcode/databar-expanded.svg)
+
+- **Input:** a GS1 element string, validated as for [GS1-128](#gs1-128), or AI and data pairs.
+  Up to 74 digits or 41 letters, depending on the mix.
+- A leading `(01)` GTIN is compressed (its check digit is implied); the rest uses numeric,
+  alphanumeric and ISO 646 compaction. Drawn in a single row (the stacked variant is not supported).
+
+## USPS Intelligent Mail
+
+```csharp
+Barcodes.IntelligentMail("01234567094987654321", "01234567891");
+```
+
+![USPS Intelligent Mail barcode](/assets/img/barcode/intelligent-mail.svg)
+
+- **Input:** a 20-digit tracking code (barcode identifier, service type, mailer ID and serial
+  number; the second digit is 0 to 4) and a routing code of 0, 5, 9 or 11 digits (the delivery
+  point ZIP code). `Barcodes.Create(BarcodeType.IntelligentMail, value)` takes the two run together.
+- 65 bars of four states (full, ascender, descender, tracker), drawn as a 129 x 6 module matrix
+  with bars one module wide. At the default 2 px module and 300 dpi this is close to the
+  specification's 22 bars per inch and 0.125 to 0.165 inch height; print at 300 dpi or scale the
+  module size for your printer.
+
 ## Not yet supported
 
 QR Kanji mode, structured append, and Data Matrix C40, Text and EDIFACT compaction (Data Matrix
 uses ASCII encodation, which still packs digit pairs). ITF-14 bearer bars, Aztec runes and
-structured append, and MaxiCode ECI and structured append. Planned work is listed in the
+structured append, MaxiCode ECI and structured append, Micro QR and rMQR Kanji mode, and the
+stacked DataBar variants (Stacked, Stacked Omnidirectional, Expanded Stacked). Planned work is listed in the
 [Roadmap](/docs/barcode/roadmap/).
 
 
@@ -12264,7 +12362,7 @@ The path names the type and, optionally, the format:
 
 | Part | Values |
 | --- | --- |
-| `type` | Any `BarcodeType`, ignoring case, dashes and underscores (`code128`, `gs1-128`, `ean13`, `upca`, `itf14`, `qrcode`, `datamatrix`, `pdf417`, `aztec`, `maxicode`), and the aliases `qr`, `upc`, `dm`, `ean128`, `i2of5` and `nw7`. |
+| `type` | Any `BarcodeType`, ignoring case, dashes and underscores (`code128`, `gs1-128`, `ean13`, `upca`, `itf14`, `qrcode`, `datamatrix`, `pdf417`, `aztec`, `maxicode`, `microqrcode`, `gs1databar`, `intelligentmail`), and the aliases `qr`, `upc`, `dm`, `ean128`, `i2of5`, `nw7`, `microqr`, `rmqr`, `databar`, `databar-limited`, `databar-expanded` and `imb`. |
 | `format` | `png`, `jpg` / `jpeg` or `svg`. Without an extension the `format` query parameter applies, then `DefaultFormat` (PNG). |
 
 Query parameters, all optional except `data`:
@@ -12570,7 +12668,7 @@ URL: https://terrafluent.dev/docs/barcode/roadmap/
 
 # Roadmap
 
-These are planned. Aztec, ITF-14, Codabar, MaxiCode and the [MCP server](https://github.com/sahebansari/TerraFluent.Barcode/tree/main/src/TerraFluent.Barcode.Mcp) have shipped; see [Barcode types](/docs/barcode/barcode-types/).
+These are planned. Micro QR, rMQR, GS1 DataBar, USPS Intelligent Mail, Aztec, ITF-14, Codabar, MaxiCode and the [MCP server](https://github.com/sahebansari/TerraFluent.Barcode/tree/main/src/TerraFluent.Barcode.Mcp) have shipped; see [Barcode types](/docs/barcode/barcode-types/).
 
 ## Smaller items
 
@@ -12578,6 +12676,7 @@ These are planned. Aztec, ITF-14, Codabar, MaxiCode and the [MCP server](https:/
 - Data Matrix C40, Text and EDIFACT compaction.
 - ITF-14 bearer bars.
 - Aztec runes and structured append; MaxiCode ECI and structured append.
+- GS1 DataBar Stacked, Stacked Omnidirectional and Expanded Stacked.
 
 Changes in each release are listed in the
 [changelog](https://github.com/sahebansari/TerraFluent.Barcode/blob/main/CHANGELOG.md). Ideas and
@@ -12934,7 +13033,9 @@ The value cannot be encoded in this symbology.
 
 ### <a id="TerraFluent_Barcode_BarcodeBuilder_ErrorCorrection_TerraFluent_Barcode_QrErrorCorrectionLevel_"></a> ErrorCorrection\(QrErrorCorrectionLevel\)
 
-QR error-correction level (default <a href="/docs/barcode/api/qrerrorcorrectionlevel/#TerraFluent_Barcode_QrErrorCorrectionLevel_M">QrErrorCorrectionLevel.M</a>). QR codes only.
+Error-correction level (default <a href="/docs/barcode/api/qrerrorcorrectionlevel/#TerraFluent_Barcode_QrErrorCorrectionLevel_M">QrErrorCorrectionLevel.M</a>) for QR codes,
+Micro QR (L, M or Q; at L the smallest version, M1, can be used, which only detects
+errors) and rMQR (M or H).
 
 ```csharp
 public BarcodeBuilder ErrorCorrection(QrErrorCorrectionLevel level)
@@ -13305,6 +13406,24 @@ MaxiCode. Scanners may fail with a smaller value.
 
 ```csharp
 public BarcodeBuilder QuietZone(int modules)
+```
+
+#### Parameters
+
+`modules` [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_RectangularMicroQrHeight_System_Int32_"></a> RectangularMicroQrHeight\(int\)
+
+Fixes the height of an rMQR symbol: 7, 9, 11, 13, 15 or 17 modules. The
+narrowest symbol of that height that holds the value is used. By default
+the symbol with the smallest area is picked. rMQR only.
+
+```csharp
+public BarcodeBuilder RectangularMicroQrHeight(int modules)
 ```
 
 #### Parameters
@@ -14460,7 +14579,8 @@ public int? Pdf417ErrorCorrection { get; set; }
 
 ### <a id="TerraFluent_Barcode_BarcodeOptions_QrErrorCorrection"></a> QrErrorCorrection
 
-QR error-correction level. See <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_ErrorCorrection_TerraFluent_Barcode_QrErrorCorrectionLevel_">BarcodeBuilder.ErrorCorrection</a>.
+QR, Micro QR and rMQR error-correction level. See <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_ErrorCorrection_TerraFluent_Barcode_QrErrorCorrectionLevel_">BarcodeBuilder.ErrorCorrection</a>.
+Ignored for Micro QR when it is H, and for rMQR when it is L or Q.
 
 ```csharp
 public QrErrorCorrectionLevel? QrErrorCorrection { get; set; }
@@ -14760,6 +14880,100 @@ public static BarcodeBuilder Gs1Code128(params (string Ai, string Data)[] elemen
 
  [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
 
+### <a id="TerraFluent_Barcode_Barcodes_Gs1DataBar_System_String_"></a> Gs1DataBar\(string\)
+
+GS1 DataBar Omnidirectional for a GTIN: 13 digits (check digit added),
+14 digits (check digit validated), or either written as <code>(01)</code> and the
+digits. Printed with the human-readable text <code>(01)</code> and the 14 digits.
+
+```csharp
+public static BarcodeBuilder Gs1DataBar(string gtin)
+```
+
+#### Parameters
+
+`gtin` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_Barcodes_Gs1DataBarExpanded_System_String_"></a> Gs1DataBarExpanded\(string\)
+
+GS1 DataBar Expanded from an element string with application identifiers in
+parentheses, for example <code>(01)09501101530003(3103)000450(15)261231</code>,
+validated as for <a href="/docs/barcode/api/barcodes/#TerraFluent_Barcode_Barcodes_Gs1Code128_System_String_">Barcodes.Gs1Code128</a>. Holds up to 74 digits or
+41 letters.
+
+```csharp
+public static BarcodeBuilder Gs1DataBarExpanded(string value)
+```
+
+#### Parameters
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_Barcodes_Gs1DataBarExpanded_System_ValueTuple_System_String_System_String____"></a> Gs1DataBarExpanded\(params \(string Ai, string Data\)\[\]\)
+
+GS1 DataBar Expanded from application identifier and data pairs; use it when
+the data contains parentheses. <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_Value">BarcodeBuilder.Value</a> is the element
+string with AIs in parentheses.
+
+```csharp
+public static BarcodeBuilder Gs1DataBarExpanded(params (string Ai, string Data)[] elements)
+```
+
+#### Parameters
+
+`elements` \([string](https://learn.microsoft.com/dotnet/api/system.string) [Ai](https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.string-.ai), [string](https://learn.microsoft.com/dotnet/api/system.string) [Data](https://learn.microsoft.com/dotnet/api/system.valuetuple\-system.string,system.string\-.data)\)\[\]
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_Barcodes_Gs1DataBarLimited_System_String_"></a> Gs1DataBarLimited\(string\)
+
+GS1 DataBar Limited for a GTIN whose first digit (the indicator) is 0 or 1:
+13 digits (check digit added) or 14 digits (validated), optionally after <code>(01)</code>.
+
+```csharp
+public static BarcodeBuilder Gs1DataBarLimited(string gtin)
+```
+
+#### Parameters
+
+`gtin` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_Barcodes_IntelligentMail_System_String_System_String_"></a> IntelligentMail\(string, string\)
+
+USPS Intelligent Mail barcode. <code class="paramref">trackingCode</code> is 20 digits:
+barcode identifier (2 digits, the second 0 to 4), service type (3), mailer ID
+and serial number (15). <code class="paramref">routingCode</code> is the delivery point
+ZIP code: empty, 5, 9 or 11 digits. <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_Value">BarcodeBuilder.Value</a> is the
+two run together, the form <a href="/docs/barcode/api/barcodes/#TerraFluent_Barcode_Barcodes_Create_TerraFluent_Barcode_BarcodeType_System_String_">Barcodes.Create</a> also accepts.
+
+```csharp
+public static BarcodeBuilder IntelligentMail(string trackingCode, string routingCode = "")
+```
+
+#### Parameters
+
+`trackingCode` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+`routingCode` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
 ### <a id="TerraFluent_Barcode_Barcodes_Itf_System_String_"></a> Itf\(string\)
 
 Interleaved 2 of 5 (ITF) for an even number of digits, up to <a href="/docs/barcode/api/barcodes/#TerraFluent_Barcode_Barcodes_MaxItfLength">Barcodes.MaxItfLength</a>.
@@ -14838,6 +15052,25 @@ public static BarcodeBuilder MaxiCode(string postalCode, int countryCode, int se
 
  [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
 
+### <a id="TerraFluent_Barcode_Barcodes_MicroQrCode_System_String_"></a> MicroQrCode\(string\)
+
+Micro QR code for short text: up to 35 digits, 21 alphanumeric characters
+(<code>0-9 A-Z</code>, space and <code>$ % * + - . / :</code>) or 15 ISO-8859-1 (Latin-1)
+characters at level L. The smallest of versions M1 to M4 that fits is
+picked; see <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_ErrorCorrection_TerraFluent_Barcode_QrErrorCorrectionLevel_">BarcodeBuilder.ErrorCorrection</a> for levels L, M and Q.
+
+```csharp
+public static BarcodeBuilder MicroQrCode(string value)
+```
+
+#### Parameters
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
 ### <a id="TerraFluent_Barcode_Barcodes_Pdf417_System_String_"></a> Pdf417\(string\)
 
 PDF417 for any text (UTF-8). Columns and error correction are chosen automatically unless set.
@@ -14860,6 +15093,25 @@ QR code for any text (UTF-8). The smallest version that fits is picked automatic
 
 ```csharp
 public static BarcodeBuilder QrCode(string value)
+```
+
+#### Parameters
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_Barcodes_RectangularMicroQrCode_System_String_"></a> RectangularMicroQrCode\(string\)
+
+Rectangular Micro QR code (rMQR) for any text (UTF-8), up to 361 digits or
+150 bytes. The symbol with the smallest area that fits is picked; use
+<a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_RectangularMicroQrHeight_System_Int32_">BarcodeBuilder.RectangularMicroQrHeight</a> to fix the height, and
+<a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_ErrorCorrection_TerraFluent_Barcode_QrErrorCorrectionLevel_">BarcodeBuilder.ErrorCorrection</a> for level M (default) or H.
+
+```csharp
+public static BarcodeBuilder RectangularMicroQrCode(string value)
 ```
 
 #### Parameters
@@ -14960,6 +15212,30 @@ Aztec Code (ISO/IEC 24778): compact 2D code with a central bullseye that needs n
 <a id="TerraFluent_Barcode_BarcodeType_MaxiCode"></a>`MaxiCode = 13` 
 
 MaxiCode (ISO/IEC 16023): fixed-size 2D code of hexagons around a bullseye, used for parcel sorting.
+
+<a id="TerraFluent_Barcode_BarcodeType_MicroQrCode"></a>`MicroQrCode = 14` 
+
+Micro QR code (ISO/IEC 18004), versions M1 to M4: one finder pattern, 11 to 17 modules square, for small items.
+
+<a id="TerraFluent_Barcode_BarcodeType_RectangularMicroQrCode"></a>`RectangularMicroQrCode = 15` 
+
+Rectangular Micro QR code (rMQR, ISO/IEC 23941): 7 to 17 modules high and up to 139 wide, for narrow print areas.
+
+<a id="TerraFluent_Barcode_BarcodeType_Gs1DataBar"></a>`Gs1DataBar = 16` 
+
+GS1 DataBar Omnidirectional (ISO/IEC 24724): a GTIN-14 in a short symbol, read in any direction at retail checkouts.
+
+<a id="TerraFluent_Barcode_BarcodeType_Gs1DataBarLimited"></a>`Gs1DataBarLimited = 17` 
+
+GS1 DataBar Limited (ISO/IEC 24724): a GTIN-14 starting with 0 or 1 in the narrowest DataBar, for small items.
+
+<a id="TerraFluent_Barcode_BarcodeType_Gs1DataBarExpanded"></a>`Gs1DataBarExpanded = 18` 
+
+GS1 DataBar Expanded (ISO/IEC 24724): GS1 application identifiers and data, such as weight, price and dates, for fresh foods and coupons.
+
+<a id="TerraFluent_Barcode_BarcodeType_IntelligentMail"></a>`IntelligentMail = 19` 
+
+USPS Intelligent Mail barcode (USPS-B-3200): 65 four-state bars carrying a 20-digit tracking code and a ZIP code routing code.
 
 
 ====================================================================
