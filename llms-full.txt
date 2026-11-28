@@ -11227,6 +11227,8 @@ Related: pie, radar, treemap
 
 
 
+
+
 # ---------- TerraFluent.Barcode ----------
 
 
@@ -11372,9 +11374,12 @@ same for a type chosen at run time.
 | [`UpcA`](#upc-a) | Linear | ISO/IEC 15420 | Retail products in North America |
 | [`QrCode`](#qr-code) | 2D | ISO/IEC 18004 | URLs, Wi-Fi, payments, tickets |
 | [`DataMatrix`](#data-matrix) | 2D | ISO/IEC 16022 | Small parts marking, healthcare, electronics |
+| [`Itf`](#interleaved-2-of-5) | Linear | ISO/IEC 16390 | Warehousing, distribution, numeric IDs |
+| [`Itf14`](#itf-14) | Linear | GS1 General Specifications | Outer cartons and cases (GTIN-14) |
+| [`Codabar`](#codabar) | Linear | ANSI/AIM BC3 | Libraries, blood banks, courier forms |
 | [`Pdf417`](#pdf417) | Stacked 2D | ISO/IEC 15438 | ID cards, boarding passes, shipping documents |
-
-Aztec, ITF-14, Codabar and MaxiCode are on the way; see the [Roadmap](/docs/barcode/roadmap/).
+| [`Aztec`](#aztec) | 2D | ISO/IEC 24778 | Transport tickets, boarding passes |
+| [`MaxiCode`](#maxicode) | 2D | ISO/IEC 16023 | Parcel sorting |
 
 ## Code 128
 
@@ -11517,6 +11522,41 @@ Barcodes.DataMatrix("TF-2026").DataMatrixShape(DataMatrixShape.Rectangle);
 
 ![Rectangular Data Matrix code](/assets/img/barcode/datamatrix-rect.svg)
 
+## Interleaved 2 of 5
+
+```csharp
+Barcodes.Itf("12345678").HumanReadableText();
+```
+
+![Interleaved 2 of 5 barcode for 12345678](/assets/img/barcode/itf.svg)
+
+- **Input:** digits only, up to 80 (`Barcodes.MaxItfLength`). Digits are encoded in pairs, so the
+  count must be even, or odd with `WithChecksum()`, which adds a modulo 10 check digit.
+
+## ITF-14
+
+```csharp
+Barcodes.Itf14("1540014128876").HumanReadableText();
+```
+
+![ITF-14 barcode](/assets/img/barcode/itf14.svg)
+
+- **Input:** 13 digits (the check digit is added) or 14 digits (the check digit is validated).
+- Bearer bars are not drawn.
+
+## Codabar
+
+```csharp
+Barcodes.Codabar("A40156B").HumanReadableText();
+```
+
+![Codabar barcode for A40156B](/assets/img/barcode/codabar.svg)
+
+- **Input:** digits and `- $ : / . +`, up to 60 characters (`Barcodes.MaxCodabarLength`), including
+  the start and stop characters.
+- Start and stop characters are `A`, `B`, `C` or `D` (or `T`, `N`, `*`, `E`). When the value has
+  none, `A` is used at both ends.
+
 ## PDF417
 
 ```csharp
@@ -11536,10 +11576,52 @@ Barcodes.Pdf417("TerraFluent.Barcode PDF417 sample").Pdf417Columns(3).Pdf417Erro
 
 ![PDF417 code with 3 columns](/assets/img/barcode/pdf417-columns.svg)
 
+## Aztec
+
+```csharp
+Barcodes.Aztec("TerraFluent.Barcode Aztec sample");
+```
+
+![Aztec code](/assets/img/barcode/aztec.svg)
+
+- **Input:** any text; non-ASCII text is sent as UTF-8 with an ECI. Upper, lower, mixed,
+  punctuation, digit and byte modes are chosen automatically for the shortest symbol.
+- The smallest compact (1-4 layers) or full-range (up to 32 layers) symbol that fits is used.
+- `AztecErrorCorrection(5-90)` sets the share of the symbol used for error correction, plus 3 check
+  words. The default is 23%:
+
+```csharp
+Barcodes.Aztec("TerraFluent.Barcode Aztec sample").AztecErrorCorrection(50);
+```
+
+![Aztec code with 50% error correction](/assets/img/barcode/aztec-ecc-50.svg)
+
+## MaxiCode
+
+```csharp
+Barcodes.MaxiCode("152382802", 840, 1, "TerraFluent.Barcode MaxiCode");
+```
+
+![MaxiCode](/assets/img/barcode/maxicode.svg)
+
+- A fixed-size symbol of 33 rows of hexagons around a bullseye, about 1 inch square at the default
+  module size of 6 px.
+- `MaxiCode(postalCode, countryCode, serviceClass, message)` writes a structured carrier message:
+  mode 2 for a numeric postal code of up to 9 digits, mode 3 for an alphanumeric one of up to 6
+  characters. The country (ISO 3166 numeric) and service class are numbers from 0 to 999.
+- `MaxiCode(value)` uses mode 4 for Latin-1 text of up to 93 characters (138 digits).
+  `MaxiCodeMode(5)` uses enhanced error correction (up to 77 characters) and `MaxiCodeMode(6)` marks
+  a reader programming symbol:
+
+```csharp
+Barcodes.MaxiCode("TerraFluent.Barcode").MaxiCodeMode(5);
+```
+
 ## Not yet supported
 
 QR Kanji mode, structured append, and Data Matrix C40, Text and EDIFACT compaction (Data Matrix
-uses ASCII encodation, which still packs digit pairs). New symbologies are listed in the
+uses ASCII encodation, which still packs digit pairs). ITF-14 bearer bars, Aztec runes and
+structured append, and MaxiCode ECI and structured append. Planned work is listed in the
 [Roadmap](/docs/barcode/roadmap/).
 
 
@@ -11676,7 +11758,7 @@ default that follows the symbology's standard, so set only what you need.
 
 | Option | Default | Applies to | Notes |
 | --- | --- | --- | --- |
-| `ModuleSize(px)` | 2 (linear, PDF417), 4 (QR, Data Matrix) | all | Width of the narrowest bar, or one 2D square. |
+| `ModuleSize(px)` | 2 (linear, PDF417), 4 (QR, Data Matrix, Aztec), 6 (MaxiCode) | all | Width of the narrowest bar, one 2D square, or one MaxiCode hexagon. |
 | `Height(px)` | 80 | linear | Bar height, not counting the text line. |
 | `QuietZone(modules)` | per standard | all | Blank margin, in modules. |
 | `Foreground(color)` | black | all | `BarcodeColor`, `"#RRGGBB"` or `"#RGB"`. |
@@ -11685,10 +11767,12 @@ default that follows the symbology's standard, so set only what you need.
 | `HumanReadableText()` | off | linear | The value printed under the bars. |
 | `TextSize(px)` | 10 modules (EAN/UPC), 9 modules (others) | linear | Long text shrinks to fit. |
 | `ErrorCorrection(level)` | `M` | QR | `L`, `M`, `Q` or `H`. |
-| `WithChecksum()` | off | Code 39 | Modulo 43 check character. |
+| `WithChecksum()` | off | Code 39, Interleaved 2 of 5 | Modulo 43 (Code 39) or modulo 10 (ITF) check character. |
 | `FullAscii()` | off | Code 39 | All 128 ASCII characters. |
 | `AddOn(digits)` | none | EAN-13, UPC-A | 2 or 5 digits. |
 | `DataMatrixShape(shape)` | `Square` | Data Matrix | `Square`, `Rectangle` or `Any`. |
+| `AztecErrorCorrection(percent)` | 23 | Aztec | 5-90% of the symbol, plus 3 check words. |
+| `MaxiCodeMode(mode)` | 4 | MaxiCode | 4 (standard), 5 (enhanced error correction) or 6 (reader programming). |
 | `Pdf417Columns(n)` | automatic | PDF417 | 1 to 30. |
 | `Pdf417ErrorCorrection(n)` | automatic | PDF417 | 0 to 8. |
 | `JpegQuality(1-100)` | 90 | JPEG output | |
@@ -12133,27 +12217,14 @@ URL: https://terrafluent.dev/docs/barcode/roadmap/
 
 # Roadmap
 
-These are planned or in progress. The pages for each will appear here once they ship.
-
-## New symbologies
-
-| Symbology | Kind | Typical use | Status |
-| --- | --- | --- | --- |
-| Aztec | 2D | Transport tickets, boarding passes | In progress |
-| ITF-14 | Linear | Outer cartons and cases (GTIN-14) | In progress |
-| Codabar | Linear | Libraries, blood banks, courier forms | In progress |
-| MaxiCode | 2D | Parcel sorting (UPS) | In progress |
-
-## MCP server
-
-`TerraFluent.Barcode.Mcp`, a separate package, will expose barcode generation as a
-[Model Context Protocol](https://modelcontextprotocol.io) server, so AI assistants and agents can
-create barcodes and QR codes as tools. Planned.
+These are planned. Aztec, ITF-14, Codabar, MaxiCode and the [MCP server](https://github.com/sahebansari/TerraFluent.Barcode/tree/main/src/TerraFluent.Barcode.Mcp) have shipped; see [Barcode types](/docs/barcode/barcode-types/).
 
 ## Smaller items
 
 - QR code Kanji mode and structured append.
 - Data Matrix C40, Text and EDIFACT compaction.
+- ITF-14 bearer bars.
+- Aztec runes and structured append; MaxiCode ECI and structured append.
 
 Changes in each release are listed in the
 [changelog](https://github.com/sahebansari/TerraFluent.Barcode/blob/main/CHANGELOG.md). Ideas and
@@ -12249,6 +12320,18 @@ public const double DefaultLogoScale = 0.2
 #### Field Value
 
  [double](https://learn.microsoft.com/dotnet/api/system.double)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_DefaultMaxiCodeModuleSize"></a> DefaultMaxiCodeModuleSize
+
+Default width of one MaxiCode hexagon, in pixels.
+
+```csharp
+public const int DefaultMaxiCodeModuleSize = 6
+```
+
+#### Field Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)
 
 ### <a id="TerraFluent_Barcode_BarcodeBuilder_DefaultPdf417ModuleSize"></a> DefaultPdf417ModuleSize
 
@@ -12405,6 +12488,25 @@ public BarcodeBuilder AllowLowContrast(bool allow = true)
 #### Parameters
 
 `allow` [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_BarcodeBuilder_AztecErrorCorrection_System_Int32_"></a> AztecErrorCorrection\(int\)
+
+Minimum share of the symbol's codewords used for error correction, in percent,
+5 to 90; three more check words are always added (default 23, as ISO/IEC 24778
+recommends). More error correction makes a bigger symbol that survives more damage.
+Aztec only.
+
+```csharp
+public BarcodeBuilder AztecErrorCorrection(int percent)
+```
+
+#### Parameters
+
+`percent` [int](https://learn.microsoft.com/dotnet/api/system.int32)
 
 #### Returns
 
@@ -12666,7 +12768,8 @@ public BarcodeBuilder Height(int pixels)
 
 Prints the human-readable text under a linear barcode: EAN/UPC digits in
 their standard positions with extended guard bars, or the value centred
-under Code 128, Code 39 and GS1-128 (with AIs in parentheses). The image
+under Code 128, Code 39, GS1-128 (with AIs in parentheses), Interleaved
+2 of 5 and ITF-14 (with the check digit) and Codabar. The image
 grows by about one text line. Linear barcodes only.
 
 ```csharp
@@ -12750,11 +12853,31 @@ public BarcodeBuilder Logo(byte[] png, double scale = 0.2)
 
 <code class="paramref">png</code> is not a readable PNG file.
 
+### <a id="TerraFluent_Barcode_BarcodeBuilder_MaxiCodeMode_System_Int32_"></a> MaxiCodeMode\(int\)
+
+MaxiCode mode: 4 (default, standard error correction, 93 codewords of data),
+5 (enhanced error correction, 77 codewords) or 6 (reader programming). Modes 2
+and 3 are chosen by the <a href="/docs/barcode/api/barcodes/#TerraFluent_Barcode_Barcodes_MaxiCode_System_String_System_Int32_System_Int32_System_String_">Barcodes.MaxiCode</a>
+overload that takes a postal code. MaxiCode only.
+
+```csharp
+public BarcodeBuilder MaxiCodeMode(int mode)
+```
+
+#### Parameters
+
+`mode` [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
 ### <a id="TerraFluent_Barcode_BarcodeBuilder_ModuleSize_System_Int32_"></a> ModuleSize\(int\)
 
 Size of one module in pixels: the narrowest bar of a linear barcode, or
-one square of a 2D code. Defaults to 2 for linear barcodes and PDF417,
-and 4 for QR codes and Data Matrix.
+one square of a 2D code (for MaxiCode, the width of one hexagon). Defaults
+to 2 for linear barcodes and PDF417, 4 for QR codes, Data Matrix and Aztec,
+and 6 for MaxiCode.
 
 ```csharp
 public BarcodeBuilder ModuleSize(int pixels)
@@ -12823,8 +12946,9 @@ public BarcodeBuilder Pdf417ErrorCorrection(int level)
 
 Blank margin in modules on each side (linear barcodes: left and right only).
 Defaults to what the symbology's specification asks for: 10 for Code 128/39,
-11 for EAN-13, 9 for UPC-A, 7 for EAN-8, 4 for QR codes and 2 for Data
-Matrix and PDF417. Scanners may fail with a smaller value.
+Interleaved 2 of 5, ITF-14 and Codabar, 11 for EAN-13, 9 for UPC-A, 7 for
+EAN-8, 4 for QR codes, 2 for Data Matrix, PDF417 and Aztec, and 1 for
+MaxiCode. Scanners may fail with a smaller value.
 
 ```csharp
 public BarcodeBuilder QuietZone(int modules)
@@ -13061,7 +13185,9 @@ public BarcodeBuilder TransparentBackground(bool transparent = true)
 
 ### <a id="TerraFluent_Barcode_BarcodeBuilder_WithChecksum_System_Boolean_"></a> WithChecksum\(bool\)
 
-Adds the optional modulo 43 check character. Code 39 only.
+Adds the optional check character: modulo 43 for Code 39, or the modulo 10
+check digit (weights 3 and 1, as GS1 uses) for Interleaved 2 of 5, which then
+needs an odd number of digits. Code 39 and Interleaved 2 of 5 only.
 
 ```csharp
 public BarcodeBuilder WithChecksum(bool include = true)
@@ -13695,6 +13821,20 @@ public int Height { get; }
 
  [int](https://learn.microsoft.com/dotnet/api/system.int32)
 
+### <a id="TerraFluent_Barcode_BarcodeMatrix_IsHexagonal"></a> IsHexagonal
+
+<code>true</code> for MaxiCode, whose modules are hexagons: odd rows are offset
+half a module to the right, rows are <code>sqrt(3)/2</code> modules apart, and
+the bullseye in the centre is not part of the matrix.
+
+```csharp
+public bool IsHexagonal { get; }
+```
+
+#### Property Value
+
+ [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
 ### <a id="TerraFluent_Barcode_BarcodeMatrix_IsLinear"></a> IsLinear
 
 <code>true</code> for 1D barcodes, whose single row is stretched to the bar height when rendered.
@@ -13785,6 +13925,18 @@ public sealed class BarcodeOptions
 
 ## Properties
 
+### <a id="TerraFluent_Barcode_BarcodeOptions_AztecErrorCorrection"></a> AztecErrorCorrection
+
+Aztec minimum error correction in percent. See <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_AztecErrorCorrection_System_Int32_">BarcodeBuilder.AztecErrorCorrection</a>.
+
+```csharp
+public int? AztecErrorCorrection { get; set; }
+```
+
+#### Property Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)?
+
 ### <a id="TerraFluent_Barcode_BarcodeOptions_Background"></a> Background
 
 Background colour (default white).
@@ -13869,6 +14021,18 @@ public bool HumanReadableText { get; set; }
 
  [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
 
+### <a id="TerraFluent_Barcode_BarcodeOptions_ItfChecksum"></a> ItfChecksum
+
+Appends the Interleaved 2 of 5 check digit. See <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_WithChecksum_System_Boolean_">BarcodeBuilder.WithChecksum</a>.
+
+```csharp
+public bool ItfChecksum { get; set; }
+```
+
+#### Property Value
+
+ [bool](https://learn.microsoft.com/dotnet/api/system.boolean)
+
 ### <a id="TerraFluent_Barcode_BarcodeOptions_JpegQuality"></a> JpegQuality
 
 JPEG quality, 1 to 100. See <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_JpegQuality_System_Int32_">BarcodeBuilder.JpegQuality</a>.
@@ -13892,6 +14056,18 @@ public long? MaxImagePixels { get; set; }
 #### Property Value
 
  [long](https://learn.microsoft.com/dotnet/api/system.int64)?
+
+### <a id="TerraFluent_Barcode_BarcodeOptions_MaxiCodeMode"></a> MaxiCodeMode
+
+MaxiCode mode 4, 5 or 6. See <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_MaxiCodeMode_System_Int32_">BarcodeBuilder.MaxiCodeMode</a>.
+
+```csharp
+public int? MaxiCodeMode { get; set; }
+```
+
+#### Property Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)?
 
 ### <a id="TerraFluent_Barcode_BarcodeOptions_ModuleSize"></a> ModuleSize
 
@@ -14006,6 +14182,18 @@ public static class Barcodes
 
 ## Fields
 
+### <a id="TerraFluent_Barcode_Barcodes_MaxCodabarLength"></a> MaxCodabarLength
+
+Longest value accepted by <a href="/docs/barcode/api/barcodes/#TerraFluent_Barcode_Barcodes_Codabar_System_String_">Barcodes.Codabar</a>, in characters (including start and stop characters).
+
+```csharp
+public const int MaxCodabarLength = 60
+```
+
+#### Field Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
 ### <a id="TerraFluent_Barcode_Barcodes_MaxCode128Length"></a> MaxCode128Length
 
 Longest value accepted by <a href="/docs/barcode/api/barcodes/#TerraFluent_Barcode_Barcodes_Code128_System_String_">Barcodes.Code128</a>, in characters.
@@ -14030,7 +14218,54 @@ public const int MaxCode39Length = 128
 
  [int](https://learn.microsoft.com/dotnet/api/system.int32)
 
+### <a id="TerraFluent_Barcode_Barcodes_MaxItfLength"></a> MaxItfLength
+
+Longest value accepted by <a href="/docs/barcode/api/barcodes/#TerraFluent_Barcode_Barcodes_Itf_System_String_">Barcodes.Itf</a>, in digits (including a check digit added by <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_WithChecksum_System_Boolean_">BarcodeBuilder.WithChecksum</a>).
+
+```csharp
+public const int MaxItfLength = 80
+```
+
+#### Field Value
+
+ [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
 ## Methods
+
+### <a id="TerraFluent_Barcode_Barcodes_Aztec_System_String_"></a> Aztec\(string\)
+
+Aztec code for any text (UTF-8). The smallest compact or full-range symbol
+that fits is picked automatically; see <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_AztecErrorCorrection_System_Int32_">BarcodeBuilder.AztecErrorCorrection</a>.
+
+```csharp
+public static BarcodeBuilder Aztec(string value)
+```
+
+#### Parameters
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_Barcodes_Codabar_System_String_"></a> Codabar\(string\)
+
+Codabar for digits and <code>- $ : / . +</code>, up to <a href="/docs/barcode/api/barcodes/#TerraFluent_Barcode_Barcodes_MaxCodabarLength">Barcodes.MaxCodabarLength</a> characters.
+Start and end the value with A, B, C or D (or T, N, * and E) to choose the start
+and stop characters, for example <code>A40156B</code>; otherwise A is used for both.
+
+```csharp
+public static BarcodeBuilder Codabar(string value)
+```
+
+#### Parameters
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
 
 ### <a id="TerraFluent_Barcode_Barcodes_Code128_System_String_"></a> Code128\(string\)
 
@@ -14172,6 +14407,84 @@ public static BarcodeBuilder Gs1Code128(params (string Ai, string Data)[] elemen
 
  [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
 
+### <a id="TerraFluent_Barcode_Barcodes_Itf_System_String_"></a> Itf\(string\)
+
+Interleaved 2 of 5 (ITF) for an even number of digits, up to <a href="/docs/barcode/api/barcodes/#TerraFluent_Barcode_Barcodes_MaxItfLength">Barcodes.MaxItfLength</a>.
+Call <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_WithChecksum_System_Boolean_">BarcodeBuilder.WithChecksum</a> to append the modulo 10 check digit;
+the value then needs an odd number of digits.
+
+```csharp
+public static BarcodeBuilder Itf(string value)
+```
+
+#### Parameters
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_Barcodes_Itf14_System_String_"></a> Itf14\(string\)
+
+ITF-14 from 13 digits (check digit added) or 14 digits (check digit validated), for GTIN-14 on cartons.
+
+```csharp
+public static BarcodeBuilder Itf14(string value)
+```
+
+#### Parameters
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_Barcodes_MaxiCode_System_String_"></a> MaxiCode\(string\)
+
+MaxiCode in mode 4 for ISO-8859-1 (Latin-1) text of up to 93 characters
+(138 digits). Use <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_MaxiCodeMode_System_Int32_">BarcodeBuilder.MaxiCodeMode</a> for mode 5 or 6.
+
+```csharp
+public static BarcodeBuilder MaxiCode(string value)
+```
+
+#### Parameters
+
+`value` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
+### <a id="TerraFluent_Barcode_Barcodes_MaxiCode_System_String_System_Int32_System_Int32_System_String_"></a> MaxiCode\(string, int, int, string\)
+
+MaxiCode with a structured carrier message, as parcel carriers use: mode 2
+for a numeric postal code of up to 9 digits, or mode 3 for up to 6 letters,
+digits and spaces. <code class="paramref">countryCode</code> (ISO 3166 numeric) and
+<code class="paramref">serviceClass</code> are 0 to 999. <code class="paramref">message</code> is the
+secondary message of up to 84 codewords (Latin-1), for example a
+<code>[)&gt;</code> ISO/IEC 15434 transport message; <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_Value">BarcodeBuilder.Value</a> returns it.
+
+```csharp
+public static BarcodeBuilder MaxiCode(string postalCode, int countryCode, int serviceClass, string message)
+```
+
+#### Parameters
+
+`postalCode` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+`countryCode` [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+`serviceClass` [int](https://learn.microsoft.com/dotnet/api/system.int32)
+
+`message` [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+#### Returns
+
+ [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
+
 ### <a id="TerraFluent_Barcode_Barcodes_Pdf417_System_String_"></a> Pdf417\(string\)
 
 PDF417 for any text (UTF-8). Columns and error correction are chosen automatically unless set.
@@ -14274,6 +14587,26 @@ Data Matrix ECC 200 (ISO/IEC 16022): compact 2D code, square or rectangular.
 <a id="TerraFluent_Barcode_BarcodeType_Pdf417"></a>`Pdf417 = 8` 
 
 PDF417 (ISO/IEC 15438): stacked 2D code used on ID cards, boarding passes and shipping labels.
+
+<a id="TerraFluent_Barcode_BarcodeType_Itf"></a>`Itf = 9` 
+
+Interleaved 2 of 5 (ISO/IEC 16390): an even number of digits, with an optional modulo 10 check digit.
+
+<a id="TerraFluent_Barcode_BarcodeType_Itf14"></a>`Itf14 = 10` 
+
+ITF-14 (GS1): Interleaved 2 of 5 for a 14-digit GTIN on cartons and outer packaging.
+
+<a id="TerraFluent_Barcode_BarcodeType_Codabar"></a>`Codabar = 11` 
+
+Codabar (NW-7): digits and <code>- $ : / . +</code> framed by start/stop characters A to D; used by libraries and blood banks.
+
+<a id="TerraFluent_Barcode_BarcodeType_Aztec"></a>`Aztec = 12` 
+
+Aztec Code (ISO/IEC 24778): compact 2D code with a central bullseye that needs no quiet zone; used on transport tickets.
+
+<a id="TerraFluent_Barcode_BarcodeType_MaxiCode"></a>`MaxiCode = 13` 
+
+MaxiCode (ISO/IEC 16023): fixed-size 2D code of hexagons around a bullseye, used for parcel sorting.
 
 
 ====================================================================

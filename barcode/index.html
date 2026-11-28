@@ -3,8 +3,8 @@ layout: default
 title: C# Barcode & QR Code Generator — PNG, SVG, Zero Dependencies
 nav_title: Barcode
 description: >-
-  Generate Code 128, EAN-13, UPC-A, QR codes, Data Matrix and PDF417 in C# as
-  PNG, JPEG or SVG — bytes, streams, base64 or data URIs. Zero dependencies, MIT.
+  Generate Code 128, EAN-13, QR codes, Data Matrix, PDF417, Aztec, MaxiCode and
+  more in C# as PNG, JPEG or SVG — bytes, streams, base64 or data URIs. Zero dependencies, MIT.
 software:
   name: TerraFluent.Barcode
   key: barcode
@@ -20,8 +20,8 @@ faq:
     a: >-
       Code 128, GS1-128, Code 39 (including Full ASCII), EAN-13, EAN-8 and UPC-A with
       EAN-2 and EAN-5 add-ons, QR codes (versions 1-40, levels L/M/Q/H), Data Matrix
-      (ECC 200, square and rectangular) and PDF417. Aztec, ITF-14, Codabar and MaxiCode
-      are on the roadmap.
+      (ECC 200, square and rectangular), PDF417, Interleaved 2 of 5, ITF-14, Codabar,
+      Aztec (compact and full-range) and MaxiCode (modes 2 to 6, drawn as hexagons).
   - q: Which output formats can I get?
     a: >-
       PNG, JPEG and SVG, returned as a byte array, a string, a Stream, base64, a data:
@@ -38,6 +38,12 @@ faq:
       horizontal, vertical, diagonal and radial gradients, and a centred PNG logo work in
       every output format. Every style keeps each module's centre where scanners read it,
       and colours are checked for scanner contrast.
+  - q: Can AI assistants generate barcodes with it?
+    a: >-
+      Yes. TerraFluent.Barcode.Mcp is a Model Context Protocol server, installed as a .NET
+      tool (terrafluent-barcode-mcp), that gives assistants such as Claude Desktop, VS Code
+      and Cursor tools to generate any supported barcode or a styled QR code as PNG, JPEG,
+      SVG, base64 or a data URI.
   - q: Is TerraFluent.Barcode free for commercial use?
     a: >-
       Yes. It is MIT licensed, free for personal, commercial and open-source projects with
@@ -50,7 +56,7 @@ faq:
     <span class="hero-badge"><span class="dot"></span> TerraFluent.Barcode · v{{ site.data.versions.barcode }}</span>
     <h1>Barcodes and QR codes in C#, <span class="grad">in every format you need</span></h1>
     <p class="hero-lede">
-      A fluent, dependency-free .NET library for nine linear and 2D symbologies —
+      A fluent, dependency-free .NET library for fourteen linear and 2D symbologies —
       returned as PNG, JPEG or SVG, as bytes, streams, base64 or data URIs. No
       System.Drawing, no SkiaSharp, no web service.
     </p>
@@ -76,7 +82,7 @@ faq:
   <section aria-labelledby="barcode-gallery-title" style="padding-bottom: 0">
     <div class="section-head">
       <span class="eyebrow" style="color: var(--accent-barcode)">Symbologies</span>
-      <h2 id="barcode-gallery-title">Nine symbologies, rendered by the library itself</h2>
+      <h2 id="barcode-gallery-title">Fourteen symbologies, rendered by the library itself</h2>
       <p>Every image on this page is the library's own SVG output, generated from the code in the docs.</p>
     </div>
     <div class="barcode-gallery">
@@ -89,6 +95,11 @@ faq:
       <a href="{{ '/docs/barcode/barcode-types/#qr-code' | relative_url }}"><img src="{{ '/assets/img/barcode/qr.svg' | relative_url }}" alt="QR code" loading="lazy"><span>QR code</span></a>
       <a href="{{ '/docs/barcode/barcode-types/#data-matrix' | relative_url }}"><img src="{{ '/assets/img/barcode/datamatrix.svg' | relative_url }}" alt="Data Matrix code" loading="lazy"><span>Data Matrix</span></a>
       <a href="{{ '/docs/barcode/barcode-types/#pdf417' | relative_url }}"><img src="{{ '/assets/img/barcode/pdf417.svg' | relative_url }}" alt="PDF417 code" loading="lazy"><span>PDF417</span></a>
+      <a href="{{ '/docs/barcode/barcode-types/#interleaved-2-of-5' | relative_url }}"><img src="{{ '/assets/img/barcode/itf.svg' | relative_url }}" alt="Interleaved 2 of 5 barcode" loading="lazy"><span>Interleaved 2 of 5</span></a>
+      <a href="{{ '/docs/barcode/barcode-types/#itf-14' | relative_url }}"><img src="{{ '/assets/img/barcode/itf14.svg' | relative_url }}" alt="ITF-14 barcode" loading="lazy"><span>ITF-14</span></a>
+      <a href="{{ '/docs/barcode/barcode-types/#codabar' | relative_url }}"><img src="{{ '/assets/img/barcode/codabar.svg' | relative_url }}" alt="Codabar barcode" loading="lazy"><span>Codabar</span></a>
+      <a href="{{ '/docs/barcode/barcode-types/#aztec' | relative_url }}"><img src="{{ '/assets/img/barcode/aztec.svg' | relative_url }}" alt="Aztec code" loading="lazy"><span>Aztec</span></a>
+      <a href="{{ '/docs/barcode/barcode-types/#maxicode' | relative_url }}"><img src="{{ '/assets/img/barcode/maxicode.svg' | relative_url }}" alt="MaxiCode" loading="lazy"><span>MaxiCode</span></a>
     </div>
   </section>
 
@@ -287,9 +298,10 @@ byte[] png = Barcodes.QrCode(userText)
     <span class="version-chip">v{{ site.data.versions.barcode }}</span>
     <h2>What's inside</h2>
     <ul>
-      <li><strong>Nine symbologies</strong>: Code 128, GS1-128, Code 39, EAN-13, EAN-8, UPC-A with EAN-2/EAN-5 add-ons, QR code, Data Matrix and PDF417.</li>
+      <li><strong>Fourteen symbologies</strong>: Code 128, GS1-128, Code 39, EAN-13, EAN-8, UPC-A with EAN-2/EAN-5 add-ons, Interleaved 2 of 5, ITF-14, Codabar, QR code, Data Matrix, PDF417, Aztec and MaxiCode.</li>
       <li><strong>Every output</strong>: PNG, JPEG and SVG as bytes, strings, streams, base64, data URIs or files.</li>
       <li><strong>Styled codes</strong>: module and eye shapes, gradients, logos and rounded bars in every format.</li>
+      <li><strong>MCP server</strong>: <a href="{{ site.repos.barcode }}/tree/main/src/TerraFluent.Barcode.Mcp" target="_blank" rel="noopener">TerraFluent.Barcode.Mcp</a> lets AI assistants generate barcodes and QR codes as tools.</li>
       <li><strong>Zero dependencies</strong>: netstandard2.0 and net10.0, strong-named, trimming and Native AOT compatible.</li>
     </ul>
     <p style="margin: 12px 0 0; font-size: 0.9rem"><a href="{{ site.repos.barcode }}/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog on GitHub →</a></p>
@@ -304,7 +316,7 @@ byte[] png = Barcodes.QrCode(userText)
     </div>
     <div class="docs-grid">
       <a href="{{ '/docs/barcode/getting-started/' | relative_url }}">Getting Started<span>Your first barcode and QR code</span></a>
-      <a href="{{ '/docs/barcode/barcode-types/' | relative_url }}">Barcode Types<span>All nine symbologies, rules + examples</span></a>
+      <a href="{{ '/docs/barcode/barcode-types/' | relative_url }}">Barcode Types<span>All fourteen symbologies, rules + examples</span></a>
       <a href="{{ '/docs/barcode/output-formats/' | relative_url }}">Output Formats<span>PNG, JPEG, SVG, streams, data URIs</span></a>
       <a href="{{ '/docs/barcode/options/' | relative_url }}">Options<span>Size, quiet zone, colours, text</span></a>
       <a href="{{ '/docs/barcode/styling/' | relative_url }}">Styling<span>Shapes, gradients, logos</span></a>
