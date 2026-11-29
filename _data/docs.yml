@@ -108,6 +108,8 @@ barcode:
     url: /docs/barcode/dependency-injection/
   - title: "ASP.NET Core"
     url: /docs/barcode/aspnetcore/
+  - title: "Reading barcodes"
+    url: /docs/barcode/reading/
   - title: "Custom rendering"
     url: /docs/barcode/custom-rendering/
   - title: "Errors, limits and thread safety"
