@@ -309,6 +309,42 @@ byte[] png = Barcodes.QrCode(userText)
         </div>
       </div>
     </div>
+
+    <!-- Reading -->
+    <div class="feature flip">
+      <div class="feature-text">
+        <span class="eyebrow">Reader</span>
+        <h3>Read every code back from images and photos</h3>
+        <p>
+          <code>TerraFluent.Barcode.Reader</code> decodes every symbology the library writes,
+          from PNG and JPEG files, pixel buffers and camera photos — with error correction,
+          at any angle, and with no dependencies of its own.
+        </p>
+        <ul>
+          <li><code>Read</code> for the first code, <code>ReadAll</code> for every code in an image</li>
+          <li>GS1 data in <code>(AI)</code> form, EAN add-ons, AIM identifiers and corner points</li>
+          <li>Photos in perspective, slightly blurred or unevenly lit; <code>TryHarder</code> for shadows</li>
+        </ul>
+      </div>
+      <div class="feature-code">
+        <div class="code-panel">
+{% highlight csharp %}
+using TerraFluent.Barcode.Reader;
+
+BarcodeResult? result = BarcodeReader.ReadFile("label.png");
+Console.WriteLine($"{result?.Type}: {result?.Text}");
+
+var options = new BarcodeReaderOptions
+{
+    Formats = [BarcodeType.QrCode, BarcodeType.DataMatrix],
+    TryHarder = true,
+};
+foreach (var code in BarcodeReader.ReadAll(photo, options))
+    Console.WriteLine(code.Gs1Text ?? code.Text);
+{% endhighlight %}
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- What's inside -->
@@ -320,8 +356,9 @@ byte[] png = Barcodes.QrCode(userText)
       <li><strong>Every output</strong>: PNG, JPEG and SVG as bytes, strings, streams, base64, data URIs or files.</li>
       <li><strong>Styled codes</strong>: module and eye shapes, gradients, logos and rounded bars in every format.</li>
       <li><strong>QR payloads</strong>: <code>QrPayload</code> builds Wi-Fi, vCard contact, link, email, SMS, phone and GS1 Digital Link text that phone cameras act on.</li>
+      <li><strong>Reading</strong>: <a href="{{ site.repos.barcode }}/tree/main/src/TerraFluent.Barcode.Reader" target="_blank" rel="noopener">TerraFluent.Barcode.Reader</a> reads every symbology back from PNG and JPEG images and camera photos.</li>
       <li><strong>ASP.NET Core</strong>: <a href="{{ site.repos.barcode }}/tree/main/src/TerraFluent.Barcode.AspNetCore" target="_blank" rel="noopener">TerraFluent.Barcode.AspNetCore</a> adds a cached barcode endpoint, <code>IResult</code> helpers and a <code>&lt;barcode&gt;</code> tag helper.</li>
-      <li><strong>MCP server</strong>: <a href="{{ site.repos.barcode }}/tree/main/src/TerraFluent.Barcode.Mcp" target="_blank" rel="noopener">TerraFluent.Barcode.Mcp</a> lets AI assistants generate barcodes and QR codes as tools.</li>
+      <li><strong>MCP server</strong>: <a href="{{ site.repos.barcode }}/tree/main/src/TerraFluent.Barcode.Mcp" target="_blank" rel="noopener">TerraFluent.Barcode.Mcp</a> lets AI assistants generate barcodes and QR codes, and read them from images, as tools.</li>
       <li><strong>Zero dependencies</strong>: netstandard2.0 and net10.0, strong-named, trimming and Native AOT compatible.</li>
     </ul>
     <p style="margin: 12px 0 0; font-size: 0.9rem"><a href="{{ site.repos.barcode }}/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog on GitHub →</a></p>

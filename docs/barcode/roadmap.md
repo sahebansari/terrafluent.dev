@@ -13,6 +13,12 @@ source_url: https://github.com/sahebansari/TerraFluent.Barcode/blob/main/docs/ro
 
 These are planned. Micro QR, rMQR, GS1 DataBar, USPS Intelligent Mail, Aztec, ITF-14, Codabar, MaxiCode and the [MCP server](https://github.com/sahebansari/TerraFluent.Barcode/tree/main/src/TerraFluent.Barcode.Mcp) have shipped; see [Barcode types](/docs/barcode/barcode-types/).
 
+## Reading
+
+`TerraFluent.Barcode.Reader` reads every format the library writes, at any rotation, from PNG and
+JPEG files and camera photos; see [Reading barcodes](/docs/barcode/reading/). Still to come: stacked GS1 DataBar,
+rMQR Kanji segments, MaxiCode ECI character sets, and reassembling structured append.
+
 ## Smaller items
 
 - QR code Kanji mode and structured append.

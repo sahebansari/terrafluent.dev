@@ -11231,6 +11231,7 @@ Related: pie, radar, treemap
 
 
 
+
 # ---------- TerraFluent.Barcode ----------
 
 
@@ -11261,6 +11262,18 @@ Each call has three parts:
 The value is encoded once, the first time you ask for an output, and reused for every later output
 from the same builder, so producing a PNG and an SVG of the same code costs one encode.
 
+## Reading codes back
+
+The companion package `TerraFluent.Barcode.Reader` does the reverse: it finds and decodes every
+format the library writes, in PNG and JPEG files, pixel buffers and camera photos.
+
+```csharp
+string? text = BarcodeReader.Read(png)?.Text;   // "5901234123457"
+```
+
+It is a separate package so that apps that only write codes stay small. See
+[Reading barcodes](/docs/barcode/reading/).
+
 ## Supported platforms
 
 | Target | Runs on |
@@ -11268,7 +11281,8 @@ from the same builder, so producing a PNG and an SVG of the same code costs one 
 | `netstandard2.0` | .NET Framework 4.6.1 and later, .NET Core 2.0 and later, Mono, Xamarin, Unity |
 | `net10.0` | .NET 10 and later, with trimming and Native AOT |
 
-The library has no package dependencies and no native code. The assembly is strong-named, and its
+The library has no package dependencies and no native code, and the reader depends only on the
+library; both target the same platforms. The assembly is strong-named, and its
 `AssemblyVersion` stays at `major.0.0.0`, so upgrading within a major version needs no binding
 redirects.
 
@@ -11276,6 +11290,7 @@ redirects.
 
 - [Getting started](/docs/barcode/getting-started/) installs the package and renders your first codes.
 - [Barcode types](/docs/barcode/barcode-types/) shows every symbology with its rules and an example.
+- [Reading barcodes](/docs/barcode/reading/) decodes codes from images.
 - [API reference](/docs/barcode/api/) lists every public type and member.
 
 
@@ -11349,6 +11364,24 @@ app.MapGet("/qr", async (HttpResponse response, string text) =>
 For a ready-made barcode endpoint with caching and limits, result helpers and a Razor tag helper,
 add the `TerraFluent.Barcode.AspNetCore` package: see [ASP.NET Core](/docs/barcode/aspnetcore/).
 
+## Read a code back
+
+Add the reader package to decode codes from images, such as uploads, scans or camera photos:
+
+```shell
+dotnet add package TerraFluent.Barcode.Reader
+```
+
+```csharp
+using TerraFluent.Barcode.Reader;
+
+BarcodeResult? result = BarcodeReader.ReadFile("label.png");
+Console.WriteLine(result is null ? "No code found" : $"{result.Type}: {result.Text}");
+```
+
+`ReadAll` returns every code in the image, and `BarcodeReaderOptions` narrows the formats to look
+for; see [Reading barcodes](/docs/barcode/reading/).
+
 ## Next steps
 
 - [Barcode types](/docs/barcode/barcode-types/) for the rules of each symbology.
@@ -11357,6 +11390,7 @@ add the `TerraFluent.Barcode.AspNetCore` package: see [ASP.NET Core](/docs/barco
 - [QR payloads](/docs/barcode/qr-payloads/) for Wi-Fi, contact, email, SMS and GS1 Digital Link codes.
 - [Dependency injection](/docs/barcode/dependency-injection/) to inject `IBarcodeGenerator` into your services.
 - [ASP.NET Core](/docs/barcode/aspnetcore/) for the endpoint, result helpers and tag helper.
+- [Reading barcodes](/docs/barcode/reading/) to decode codes from images.
 
 
 ====================================================================
@@ -12522,6 +12556,152 @@ everywhere else in the library. Validate user input first, or use the endpoint, 
 
 
 ====================================================================
+TerraFluent.Barcode — Reading barcodes
+URL: https://terrafluent.dev/docs/barcode/reading/
+====================================================================
+
+# Reading barcodes
+
+`TerraFluent.Barcode.Reader` is a separate package that reads barcodes and QR codes from images. Like
+the library, it has no third-party dependencies, targets .NET Standard 2.0 and .NET 10, and is MIT
+licensed. Its decoders are written from the ISO and AIM specifications.
+
+```shell
+dotnet add package TerraFluent.Barcode.Reader
+```
+
+## Read a file
+
+```csharp
+using TerraFluent.Barcode;
+using TerraFluent.Barcode.Reader;
+
+BarcodeResult? result = BarcodeReader.ReadFile("label.png");
+Console.WriteLine(result is null ? "No code found" : $"{result.Type}: {result.Text}");
+```
+
+`Read` returns the first code it finds, or `null`. `ReadAll` returns every code in the image (an
+empty list if there are none). Both take a PNG or JPEG file as a `byte[]`, a `Stream` or a `BarcodeImage`, and
+`ReadFile` takes a path. All of them are thread-safe.
+
+A round trip with the library:
+
+```csharp
+byte[] png = Barcodes.QrCode("https://terrafluent.dev").ToPng();
+string? text = BarcodeReader.Read(png)?.Text;   // "https://terrafluent.dev"
+```
+
+## Supported formats
+
+| Format | `BarcodeType` | What is read |
+| --- | --- | --- |
+| QR code | `QrCode` | Versions 1-40 at every error-correction level, with Reed-Solomon correction; numeric, alphanumeric, byte and Kanji segments; ECI character sets; GS1 (FNC1); structured append headers are skipped and each symbol is read on its own. Found at any rotation, and mirrored. |
+| Data Matrix | `DataMatrix` | ECC 200, all 24 square and 6 rectangular sizes, with Reed-Solomon correction; ASCII, C40, Text, X12, EDIFACT and Base 256 encodation; ECI; GS1 (FNC1); macros 05 and 06; structured append headers are skipped. Found at any rotation, and mirrored. |
+| PDF417 | `Pdf417` | 1-30 columns, 3-90 rows, error-correction levels 0-8, with Reed-Solomon correction (missing codewords count as erasures); text, byte and numeric compaction; ECI. A Macro PDF417 control block is not part of the text. Found at any rotation; `ReadAll` finds several side by side or one above another. |
+| Micro QR | `MicroQrCode` | M1 to M4 at every level, with Reed-Solomon correction; numeric, alphanumeric, byte and Kanji segments. Found at any rotation, and mirrored. |
+| rMQR | `RectangularMicroQrCode` | All 32 sizes (R7x43 to R17x139), levels M and H, with Reed-Solomon correction; numeric, alphanumeric and byte segments (Kanji segments are not read). Found at any rotation, and mirrored. |
+| MaxiCode | `MaxiCode` | Modes 2 to 6, with Reed-Solomon correction of the primary and secondary messages; code sets A to E, numeric shift; the structured carrier message of modes 2 and 3 (postal code, country and service class) leads the text, after the ISO/IEC 15434 header when there is one. An ECI is noted in the identifier but its character set is not applied. Found at any rotation, and mirrored. |
+| Aztec | `Aztec` | Compact (1-4 layers) and full-range (up to 32 layers), with Reed-Solomon correction of the data and the mode message; all character modes, Binary Shift, ECI and GS1 (FNC1). Found at any rotation, and mirrored. |
+| Code 128 | `Code128`, `Gs1Code128` | Code sets A, B and C, shift, FNC1 and FNC4 (extended ASCII). A leading FNC1 makes it GS1-128. |
+| Code 39 | `Code39` | The 43-character set; optional mod 43 check character and Full ASCII (see options). |
+| EAN-13, UPC-A | `Ean13`, `UpcA` | 13 digits, check digit verified. An EAN-13 starting with 0 is reported as a 12-digit UPC-A. EAN-2 and EAN-5 add-ons are read into `AddOn`. |
+| EAN-8 | `Ean8` | 8 digits, check digit verified. |
+| ITF | `Itf`, `Itf14` | 6 or more digits. 14 digits with a valid GS1 check digit are reported as ITF-14. |
+| Codabar | `Codabar` | Digits and `- $ : / . +`; the start and stop characters are removed unless you keep them. |
+| GS1 DataBar | `Gs1DataBar`, `Gs1DataBarLimited`, `Gs1DataBarExpanded` | Omnidirectional and Limited: the GTIN as `01` and 14 digits. Expanded: any GS1 element string, every encodation method (including the compressed weight and date methods). Check characters verified. The stacked variants are not read. |
+| USPS Intelligent Mail | `IntelligentMail` | The 65 four-state bars, CRC verified: the 20-digit tracking code followed by the 0, 5, 9 or 11 digit routing code. Found at any angle. |
+
+Linear barcodes are scanned along rows and columns in both directions first. If that finds nothing,
+the reader works out which directions cross the bars in the image and scans along those, so a
+barcode at any angle is found; `TryHarder` adds a fan of angles 10 degrees apart.
+
+## Images
+
+PNG and JPEG files are decoded by the package itself. PNG: every colour type and bit depth, interlaced
+or not, with transparent pixels treated as white. JPEG: baseline and progressive, greyscale, YCbCr,
+RGB, CMYK and YCCK, any chroma subsampling, with restart markers (lossless and arithmetic-coded JPEG,
+which are rare, are not supported). For other formats, decode the image with the library you already
+use and pass the pixels:
+
+```csharp
+// For example, from SkiaSharp:
+using SKBitmap bitmap = SKBitmap.Decode("photo.webp");
+var image = BarcodeImage.FromPixels(bitmap.Bytes, bitmap.Width, bitmap.Height,
+    BarcodePixelFormat.Bgra32, bitmap.RowBytes);
+BarcodeResult? result = BarcodeReader.Read(image);
+```
+
+`BarcodePixelFormat` covers `Gray8`, `Rgb24`, `Bgr24`, `Rgba32` and `Bgra32`, with any row stride.
+GIF, BMP, TIFF and WebP files passed to `Read(byte[])` throw `NotSupportedException` with a pointer to
+`FromPixels`; other data throws `ArgumentException`.
+
+## Options
+
+```csharp
+var options = new BarcodeReaderOptions
+{
+    Formats = new[] { BarcodeType.QrCode },  // only look for these
+    TryHarder = true,
+};
+BarcodeResult? result = BarcodeReader.Read(png, options);
+```
+
+| Option | Default | Effect |
+| --- | --- | --- |
+| `Formats` | all supported | The formats to look for. Fewer is faster and rules out misreads. `Code128` also finds `Gs1Code128`, `Itf` also finds `Itf14`, and `Ean13` also finds `UpcA` (then reported as a 13-digit EAN-13). |
+| `TryHarder` | `false` | Scans every row and column and more angles, adds a thresholding pass that copes with shadows and gradients, and looks for inverted codes. Slower on large images. |
+| `TryInverted` | `false` | Also looks for light-on-dark codes. |
+| `Code39Checksum` | `false` | Requires a mod 43 check character, verifies it and removes it from the text. |
+| `Code39FullAscii` | `false` | Reads Code 39 as Full ASCII (`+A` as `a`, `/A` as `!`). Off by default because plain Code 39 such as `A+B` would change. |
+| `CodabarStartStop` | `false` | Keeps the Codabar start and stop characters (`A1234B` instead of `1234`). |
+| `MaxImagePixels` | 64 MP | Larger images throw `ArgumentException`. |
+
+## Results
+
+| Property | Meaning |
+| --- | --- |
+| `Type` | The format. |
+| `Text` | The decoded text. In GS1 data the separator between variable-length fields is U+001D (GS). |
+| `Bytes` | The payload before character-set decoding; use it for binary QR content. |
+| `SymbologyIdentifier` | The AIM identifier a scanner would prefix (ISO/IEC 15424), such as `]Q1` (QR), `]Q3` (GS1 QR), `]d2` (GS1 Data Matrix), `]L2` (PDF417), `]z0` (Aztec), `]U0` (MaxiCode), `]e0` (GS1 DataBar), `]C1` (GS1-128), `]E0` (EAN-13) or `]E3` (EAN-13 with an add-on). |
+| `IsGs1` | Whether the data is a GS1 element string. |
+| `Gs1Text` | GS1 data in human-readable form, such as `(01)09506000134352(10)ABC123`; `null` for other data. |
+| `AddOn` | The digits of an EAN-2 or EAN-5 add-on after an EAN-13 or UPC-A, or `null`. `Text` holds the main code. |
+| `Corners` | The four corners in image pixels, clockwise from the symbol's own top-left corner. For linear barcodes, the corners of the scanned part of the bars. |
+| `QrVersion`, `QrErrorCorrection` | QR code version (1-40) or Micro QR version (1-4 for M1-M4), and the error-correction level (also for rMQR). |
+| `ErrorsCorrected` | Codewords repaired by error correction; 0 for a clean read. |
+
+QR, Data Matrix, PDF417 and Aztec byte data without an ECI are read as UTF-8 when they are valid UTF-8, and as ISO-8859-1
+otherwise. ECI character sets other than UTF-8, UTF-16, ASCII and ISO-8859-1, and QR Kanji mode,
+need the runtime's code pages: they are built into .NET Framework; on .NET, call
+`Encoding.RegisterProvider(CodePagesEncodingProvider.Instance)` once at startup.
+
+## Photos
+
+Every format is also read from camera photos: seen at an angle (in perspective), slightly out of
+focus, unevenly lit and noisy. The 2D readers fit the symbol's outline or finder patterns as a
+quadrilateral rather than a square, PDF417 rows are read at several angles to the guard bars,
+MaxiCode allows for elliptical rings and a tilted grid, and Intelligent Mail bars are followed as
+they lean. With default options a photo needs fairly even light; `TryHarder` adds a local threshold
+for shadows and gradients.
+
+## Scope
+
+The tests read every QR version and level, every Data Matrix size and Aztec layer count, every
+Micro QR and rMQR size, codes drawn by an independent encoder (ZXing.Net), styled QR codes from this
+library, damaged codes, JPEG files, noisy and unevenly lit images, and simulated camera photos of
+every format. `ReadAll` finds every code in an image, including several PDF417 symbols.
+
+Not read: GS1 DataBar Stacked, Stacked Omnidirectional and Expanded Stacked; rMQR Kanji segments;
+MaxiCode ECI character sets (the text is read as ISO-8859-1); structured append is not reassembled.
+
+## MCP server
+
+The [MCP server](https://github.com/sahebansari/TerraFluent.Barcode/tree/main/src/TerraFluent.Barcode.Mcp)
+has a `read_barcode` tool, so an AI assistant can read the codes in an image you give it.
+
+
+====================================================================
 TerraFluent.Barcode — Custom rendering
 URL: https://terrafluent.dev/docs/barcode/custom-rendering/
 ====================================================================
@@ -12620,6 +12800,33 @@ Foreground, gradient and eye colours need a WCAG contrast ratio of at least 3:1 
 background. Light-on-dark codes are allowed. Call `AllowLowContrast()` to turn the check off for
 codes you have tested.
 
+## Reading
+
+`TerraFluent.Barcode.Reader` reports a missing code as a result, not an exception: `Read` and
+`ReadFile` return `null`, and `ReadAll` returns an empty list. It throws only for input it cannot
+use:
+
+- **A file that is not an image it decodes** throws `ArgumentException`, for example
+  `The data is not a PNG or JPEG image.` or `The JPEG file is truncated or corrupt.` GIF, BMP, TIFF
+  and WebP files throw `NotSupportedException`; decode them yourself and pass the pixels to
+  `BarcodeImage.FromPixels`.
+- **An image over the size limit** throws `ArgumentException`. The limit is 64 megapixels; lower
+  `BarcodeReaderOptions.MaxImagePixels` when images come from untrusted uploads, so a small file
+  that claims huge dimensions is refused before its pixels are allocated.
+- **Pixel buffers** passed to `FromPixels` throw `ArgumentOutOfRangeException` for a width, height or
+  stride that does not fit the buffer.
+
+```csharp
+try
+{
+    BarcodeResult? result = BarcodeReader.Read(upload, new BarcodeReaderOptions { MaxImagePixels = 16_000_000 });
+}
+catch (Exception ex) when (ex is ArgumentException or NotSupportedException)
+{
+    ModelState.AddModelError(nameof(upload), ex.Message);
+}
+```
+
 ## Thread safety
 
 - The static `Barcodes` methods and `BarcodeGenerator` are thread-safe.
@@ -12627,6 +12834,8 @@ codes you have tested.
   concurrently.
 - `WriteToAsync` and `SaveAsync` encode on the calling thread and then write asynchronously; their
   cancellation token is also checked while encoding.
+- `BarcodeReader` methods are thread-safe, and one `BarcodeReaderOptions` can be shared by every
+  thread as long as nothing changes it.
 
 
 ====================================================================
@@ -12635,6 +12844,8 @@ URL: https://terrafluent.dev/docs/barcode/performance/
 ====================================================================
 
 # Performance
+
+## Writing
 
 Typical timings on one core (.NET 10, 2.3 GHz Xeon), per call, from a new builder:
 
@@ -12654,11 +12865,41 @@ Tips:
 - **Plain codes are cheapest.** Styles and text add anti-aliased drawing; a plain code is written as
   a 1-bit PNG.
 
+## Reading
+
+Typical timings for `TerraFluent.Barcode.Reader` reading one PNG written by the library (.NET 10,
+Release build, 2.1 GHz Xeon), including decoding the image:
+
+| Code | All formats (default) | `Formats` set to the one type |
+| --- | --- | --- |
+| QR code (URL) | about 0.5 ms | about 0.5 ms |
+| EAN-13 | about 4.5 ms | about 0.5 ms |
+| Code 128 | about 6 ms | about 2 ms |
+| Data Matrix (200 characters) | about 6.5 ms | about 6.5 ms |
+| Aztec (200 characters) | about 10 ms | about 2.5 ms |
+| PDF417 (200 characters) | about 26 ms | about 4 ms |
+
+A JPEG of the same code takes about as long as the PNG.
+
+Tips:
+
+- **Set `Formats` to the types you expect.** With every format enabled, the reader also runs the
+  searches for the other formats, which is most of the time for linear codes, Aztec and PDF417.
+  A QR code costs the same either way.
+- **Leave `TryHarder` off** unless images are photos with shadows, strong tilt or light-on-dark codes;
+  it scans many more lines and angles.
+- **Crop and shrink large photos** if you can. Time grows with the image area.
+
+## Measuring
+
 The repository's `benchmarks/` project measures these numbers with BenchmarkDotNet:
 
 ```shell
 dotnet run -c Release --project benchmarks/TerraFluent.Barcode.Benchmarks -- --filter '*'
+dotnet run -c Release --project benchmarks/TerraFluent.Barcode.Benchmarks -- --filter '*Reader*'
 ```
+
+Always measure a Release build: Debug builds of the reader are several times slower.
 
 
 ====================================================================
@@ -12669,6 +12910,12 @@ URL: https://terrafluent.dev/docs/barcode/roadmap/
 # Roadmap
 
 These are planned. Micro QR, rMQR, GS1 DataBar, USPS Intelligent Mail, Aztec, ITF-14, Codabar, MaxiCode and the [MCP server](https://github.com/sahebansari/TerraFluent.Barcode/tree/main/src/TerraFluent.Barcode.Mcp) have shipped; see [Barcode types](/docs/barcode/barcode-types/).
+
+## Reading
+
+`TerraFluent.Barcode.Reader` reads every format the library writes, at any rotation, from PNG and
+JPEG files and camera photos; see [Reading barcodes](/docs/barcode/reading/). Still to come: stacked GS1 DataBar,
+rMQR Kanji segments, MaxiCode ECI character sets, and reassembling structured append.
 
 ## Smaller items
 
