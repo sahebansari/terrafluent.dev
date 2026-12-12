@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: "Getting Started — HTML Report Docs"
-description: "TerraFluent.Html.Reporting targets both netstandard2.0 and net10.0 and has zero third-party dependencies. Add the package to your project:"
+description: "This writes one HTML file per scenario ( e.g. 01-getting-started.html, 04-table-styling.html, 10-sales-invoice.html,"
 permalink: /docs/html/getting-started/
 doc_section: HTML Reporting docs
 doc_section_url: /docs/
@@ -93,7 +93,7 @@ The fastest way to see the library in action is the bundled sample project:
 dotnet run --project samples/TerraFluent.Html.Reporting.Sample
 ```
 
-This writes thirteen HTML files (one per scenario, e.g.
+This writes one HTML file per scenario (e.g.
 `01-getting-started.html`, `04-table-styling.html`,
 `10-sales-invoice.html`, `12-invoice-with-barcode.html`,
 `13-table-spans.html`) to the build output directory and prints how many

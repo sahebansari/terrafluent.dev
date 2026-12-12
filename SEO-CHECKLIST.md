@@ -9,8 +9,8 @@ or access that live outside the repo, roughly in order of impact:
 1. **Google Search Console** — <https://search.google.com/search-console>
    - Add property `terrafluent.dev` (Domain property, DNS TXT verification).
    - Submit `https://terrafluent.dev/sitemap.xml`.
-   - Use "URL Inspection → Request indexing" on the home page and all four solution
-     pages (`/pdf/`, `/html/`, `/docx/`, `/chart/`), plus `/solutions/`, `/compare/`
+   - Use "URL Inspection → Request indexing" on the home page and all five solution
+     pages (`/pdf/`, `/html/`, `/docx/`, `/chart/`, `/barcode/`), plus `/solutions/`, `/compare/`
      and `/docs/pdf/getting-started/` after the 2026-07-13 PDF launch, and
      `/docs/chart/getting-started/` after the 2026-09-14 Chart launch.
 
@@ -26,16 +26,11 @@ or access that live outside the repo, roughly in order of impact:
    `https://terrafluent.dev/chart/` (verified 2026-09-14) — confirm the README
    links the site near the top too.
 
-4. **NuGet backlinks** — in all four `.csproj`/`.nuspec` files set
-   `<PackageProjectUrl>` to the package's page on this site
-   (`https://terrafluent.dev/pdf/`, `/html/`, `/docx/`, `/chart/`) and mention the
-   query phrases in `<Description>` ("free C# PDF library, zero dependencies",
-   "create Word documents in C# without interop", "paginated HTML reports without a
-   PDF engine", "C# SVG chart library, zero JavaScript").
-   Takes effect on the next package publish; no need to push a release just for this.
-   Status 2026-07-13: TerraFluent.Pdf.Reporting's Project website still points to the
-   GitHub repo, not the site. Status 2026-09-14: TerraFluent.Chart.Reporting 2.0.0's
-   `<projectUrl>` also still points to the GitHub repo, not `/chart/`.
+4. **NuGet backlinks** — ✅ DONE for Pdf, Html, Docx and Barcode (verified
+   2026-12-13: `projectUrl` points at each product page). Still open for
+   TerraFluent.Chart.Reporting 2.1.0, which points at GitHub: set
+   `<PackageProjectUrl>https://terrafluent.dev/chart/</PackageProjectUrl>` before the
+   next publish.
 
 ## Ongoing (what actually moves rankings)
 
@@ -62,15 +57,13 @@ or access that live outside the repo, roughly in order of impact:
 - Rich results test on `/`, `/compare/`, and `/pdf/`:
   <https://search.google.com/test/rich-results> should show FAQ + Breadcrumb +
   SoftwareApplication.
-- Share the home page in Slack/X and confirm the og-card shows the current headline
-  (True PDF · HTML · DOCX · Charts), not a stale card — the og-card image itself
-  (`assets/img/og-card.png`) still needs regenerating to mention Charts.
-- `site:terrafluent.dev` in Google after a few days — expect 95 pages per
-  `sitemap.xml` (59 before 2026-09-21; the chart showcase split added 27
-  `/chart/types/*`, 8 `/chart/features/*` and `/chart/cookbook/`).
+- Share the home page in Slack/X and confirm the og-card shows the current card
+  (five packages), not a cached older one.
+- `site:terrafluent.dev` in Google after a few days — expect as many pages as
+  `sitemap.xml` lists.
 - The chart showcase is now a hub-and-spoke set, not one page. `/chart/showcase/`
   is a ~27 KB index carrying the site layout, a self-canonical and a meta
-  description; the 102 SVG specimens moved out to the 36 spoke pages, each
+  description; the 104 SVG specimens moved out to the 36 spoke pages, each
   specimen at exactly one URL. `scripts/split_showcase.py` generates all of it
   from `_showcase-source/showcase.html` — never hand-edit the generated pages.
 - Check the type pages are ranking for their own query rather than the hub:

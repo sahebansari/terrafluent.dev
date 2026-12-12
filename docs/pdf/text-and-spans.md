@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: "Text & Spans — C# PDF Docs"
-description: "The simplest form — one string, block-level style:"
+description: "Bold() and Italic() always stay within the selected family — bold Helvetica renders Helvetica-Bold, not a serif face. Common aliases are accepted"
 permalink: /docs/pdf/text-and-spans/
 doc_section: PDF Reporting docs
 doc_section_url: /docs/

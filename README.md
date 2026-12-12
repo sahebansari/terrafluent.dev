@@ -28,7 +28,7 @@ _includes/           header.html, footer.html, install-row.html, logo-mark.svg
 assets/css/main.css  Design tokens (light/dark) + all components
 assets/js/main.js    Theme toggle, copy buttons, mobile nav
 index.html           Home page
-solutions/           Solutions overview (all four packages)
+solutions/           Solutions overview (all five packages)
 pdf/ html/ docx/ chart/ barcode/   Per-solution product pages
 getting-started/ compare/ samples/ docs/   Section pages
 enterprise/ support/ security/ releases/ privacy/   Trust & company pages

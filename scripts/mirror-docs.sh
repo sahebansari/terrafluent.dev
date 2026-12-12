@@ -12,6 +12,10 @@ CHART_REPO="https://github.com/sahebansari/TerraFluent.Chart.Reporting"
 
 mkdir -p "$SITE/docs/html" "$SITE/docs/docx" "$SITE/docs/pdf" "$SITE/docs/chart"
 
+# Some upstream files start with a UTF-8 BOM, which hides the first "# " heading
+# from extract_title and stops the run. Strip it from every download.
+find "$SCRATCH" -name '*.md' -exec sed -i '1s/^\xef\xbb\xbf//' {} +
+
 DATA_YML="$SITE/_data/docs.yml"
 LLMS_FULL="$SITE/llms-full.txt"
 
@@ -20,9 +24,11 @@ echo "html:" >> "$DATA_YML"
 
 cat > "$LLMS_FULL" <<'EOF'
 # TerraFluent — Full Documentation
-# Fluent report generation for .NET: print-ready paginated HTML (TerraFluent.Html.Reporting),
-# native Word .docx documents (TerraFluent.Docx.Reporting), and true PDF files
-# (TerraFluent.Pdf.Reporting). MIT licensed.
+# Reports, charts and barcodes for .NET: print-ready paginated HTML
+# (TerraFluent.Html.Reporting), native Word .docx documents (TerraFluent.Docx.Reporting),
+# true PDF files (TerraFluent.Pdf.Reporting), server-side SVG charts
+# (TerraFluent.Chart.Reporting), and barcodes and QR codes (TerraFluent.Barcode).
+# MIT licensed.
 # Site: https://terrafluent.dev/
 
 EOF
@@ -54,13 +60,14 @@ extract_desc () { # first usable prose paragraph, joined to one line
     /^\|/             { if (inpara) { check() } ; next }
     /^\[Documentation Home\]/ { next }
     /^>/              { if (inpara) { check() } ; next }
-    /^[-*] /          { if (inpara) { check() } ; next }
+    /^([-*]|[0-9]+\.) / { if (inpara) { check() } ; next }
+    !inpara && /^[ \t]/ { next }   # continuation line of a skipped list item
     { inpara = 1; para = para $0 " "; next }
     function check() {
       sub(/ +$/, "", para)
       # Reject a paragraph that only introduces what follows, and anything too
       # short to say something useful in a search result.
-      if (length(para) >= 60 && para !~ /:$/) { print para; exit }
+      if (length(para) >= 60 && para !~ /:$/) { print para; inpara = 0; exit }
       para = ""; inpara = 0
     }
     END { if (inpara) { sub(/ +$/, "", para); if (length(para) >= 60 && para !~ /:$/) print para } }
@@ -91,9 +98,11 @@ for f in "${HTML_ORDER[@]}"; do
   out="$SITE/docs/html/$slug.md"
   title="$(extract_title "$src")"
   desc="$(extract_desc "$src")"
+  desc="${desc/This writes thirteen HTML files (one per scenario, /This writes one HTML file per scenario (}"
 
   body="$(sed -E \
     -e 's|\]\(([0-9]{2})-([a-z0-9-]+)\.md(#[^)]*)?\)|](/docs/html/\2/\3)|g' \
+    -e 's|This writes thirteen HTML files \(one per scenario, e\.g\.|This writes one HTML file per scenario (e.g.|' \
     -e "s|\]\(\.\./|]($HTML_REPO/blob/master/|g" \
     "$src")"
 
@@ -196,9 +205,11 @@ for slug in "${PDF_ORDER[@]}"; do
   title="${title% with TerraFluent.Pdf.Reporting}"
   title="${title% in TerraFluent.Pdf.Reporting}"
   desc="$(extract_desc "$src")"
+  desc="${desc/TerraFluent.Pdf.Reporting 1.4.0 brings/TerraFluent.Pdf.Reporting brings}"
 
   body="$(sed -E \
     -e 's|\]\(([a-z0-9-]+)\.md(#[^)]*)?\)|](/docs/pdf/\1/\2)|g' \
+    -e 's|^TerraFluent\.Pdf\.Reporting 1\.4\.0 brings|TerraFluent.Pdf.Reporting brings|' \
     -e "s|\]\(\.\./|]($PDF_REPO/blob/main/|g" \
     "$src")"
 
@@ -243,6 +254,7 @@ for slug in "${CHART_ORDER[@]}"; do
   body="$(sed -E \
     -e 's|\]\(([a-z0-9-]+)\.md(#[^)]*)?\)|](/docs/chart/\1/\2)|g' \
     -e 's|\]\(showcase\.html\)|](/chart/showcase/)|g' \
+    -e 's|a single browsable page with all charts rendered inline|every chart rendered inline, grouped by type and feature|' \
     -e "s|\]\(\.\./|]($CHART_REPO/blob/master/|g" \
     "$src")"
 

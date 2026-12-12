@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: "Page Sizes & Units — C# PDF Docs"
-description: "---"
+description: "All constants live in TerraFluent.Pdf.Reporting.Helpers.PageSize and are expressed as (double Width, double Height) tuples in PDF points (1 pt = 1/72"
 permalink: /docs/pdf/page-sizes-and-units/
 doc_section: PDF Reporting docs
 doc_section_url: /docs/

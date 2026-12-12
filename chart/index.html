@@ -26,8 +26,8 @@ faq:
     a: >-
       Yes. Render a chart with AsStatic() to get a self-contained SVG, then draw it as
       vector graphics in TerraFluent.Pdf.Reporting, place it as an image in
-      TerraFluent.Html.Reporting, or embed it in TerraFluent.Docx.Reporting — all four
-      libraries are independent NuGet packages with no shared dependency.
+      TerraFluent.Html.Reporting, or embed it in TerraFluent.Docx.Reporting — each is
+      an independent NuGet package with no shared dependency.
   - q: Does it have any third-party dependencies?
     a: >-
       No. TerraFluent.Chart.Reporting uses only the .NET base class library — nothing
@@ -59,7 +59,7 @@ faq:
       <a class="btn btn-ghost" href="{{ site.nuget.chart }}" target="_blank" rel="noopener">NuGet</a>
     </div>
     <div class="badge-row">
-      <a href="{{ site.nuget.chart }}" target="_blank" rel="noopener"><img src="https://img.shields.io/nuget/v/TerraFluent.Chart.Reporting?label=nuget&color=2563eb" alt="NuGet version" width="106" height="20"></a>
+      <a href="{{ site.nuget.chart }}" target="_blank" rel="noopener"><img src="https://img.shields.io/nuget/v/TerraFluent.Chart.Reporting?label=nuget&color=1f52d4" alt="NuGet version" width="106" height="20"></a>
       <a href="{{ site.nuget.chart }}" target="_blank" rel="noopener"><img src="https://img.shields.io/nuget/dt/TerraFluent.Chart.Reporting?label=downloads&color=2f4858" alt="NuGet downloads" width="120" height="20"></a>
       <a href="{{ site.repos.chart }}/blob/master/LICENSE" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/license-MIT-2f4858" alt="MIT license" width="82" height="20"></a>
     </div>
@@ -311,7 +311,7 @@ public class ReportService(IChartBuilder chart)
     </div>
     <div class="docs-grid">
       <a href="{{ '/docs/chart/getting-started/' | relative_url }}">Getting Started<span>Your first SVG chart</span></a>
-      <a href="{{ '/chart/showcase/' | relative_url }}">Chart Showcase<span>102 live examples across 36 pages</span></a>
+      <a href="{{ '/chart/showcase/' | relative_url }}">Chart Showcase<span>{{ site.data.chart_spokes.specimen_count }} live examples across 36 pages</span></a>
       <a href="{{ '/docs/chart/chart-types/' | relative_url }}">Chart Types<span>All 26 types, full code + output</span></a>
       <a href="{{ '/docs/chart/themes-and-styling/' | relative_url }}">Themes &amp; Styling<span>Built-in themes, custom palettes</span></a>
       <a href="{{ '/docs/chart/advanced/' | relative_url }}">Advanced Features<span>Render modes, axes, stacking, DI</span></a>
@@ -343,7 +343,7 @@ public class ReportService(IChartBuilder chart)
 
   <!-- Showcase -->
   <section class="cta-band" aria-labelledby="chart-showcase-cta">
-    <h2 id="chart-showcase-cta">102 live chart examples, hosted right here</h2>
+    <h2 id="chart-showcase-cta">{{ site.data.chart_spokes.specimen_count }} live chart examples, hosted right here</h2>
     <p>
       Every chart type, theme, and feature rendered as real SVG — no build step,
       no sample project to clone first.

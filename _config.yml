@@ -2,8 +2,8 @@ title: TerraFluent
 tagline: Fluent .NET solutions for reporting and data visualization
 description: >-
   TerraFluent builds open-source, MIT-licensed .NET libraries for reports and
-  charts — true PDF files, print-ready HTML, native Word documents, and
-  server-side SVG charts — one fluent API family, zero heavyweight
+  charts — true PDF files, print-ready HTML, native Word documents,
+  server-side SVG charts, and barcodes — one fluent API family, zero heavyweight
   dependencies.
 url: "https://terrafluent.dev"
 baseurl: ""

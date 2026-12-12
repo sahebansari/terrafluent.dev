@@ -115,3 +115,6 @@
 /docs/barcode/roadmap/: >-
   What is next for TerraFluent.Barcode: QR Kanji and structured append, Data
   Matrix C40/Text/EDIFACT, ITF-14 bearer bars, Aztec runes and stacked DataBar.
+/docs/html/getting-started/: "Install TerraFluent.Html.Reporting and build your first paginated, print-ready HTML report in C#, with headers, footers, page numbers and tables."
+/docs/pdf/decorators/: "Padding, borders, backgrounds and alignment in TerraFluent.Pdf.Reporting: how C# PDF decorators chain and compose from the outside in."
+/docs/docx/troubleshooting/: "Fix common TerraFluent.Docx.Reporting problems: input validation errors, file output, images, tables and compatibility when generating Word in C#."

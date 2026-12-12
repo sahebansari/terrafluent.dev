@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: "Getting Started — SVG Chart Docs"
-description: "Project reference (before NuGet publishing):"
+description: "All methods are null-safe and throw ArgumentException / ArgumentNullException on invalid input. Every double?[] parameter supports null gaps (the line or"
 permalink: /docs/chart/getting-started/
 doc_section: Chart Reporting docs
 doc_section_url: /docs/

@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: "Components & Templates — C# PDF Docs"
-description: "TerraFluent.Pdf.Reporting provides two interfaces for structuring and reusing document content:"
+description: "Both live in the TerraFluent.Pdf.Reporting.Infra namespace."
 permalink: /docs/pdf/components-and-templates/
 doc_section: PDF Reporting docs
 doc_section_url: /docs/

@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: "Getting Started — C# PDF Docs"
-description: "dotnet add package TerraFluent.Pdf.Reporting"
+description: "TerraFluent.Pdf.Reporting brings a few notable upgrades for document authorship: AES-256 encryption is now the default, images can be supplied from"
 permalink: /docs/pdf/getting-started/
 doc_section: PDF Reporting docs
 doc_section_url: /docs/
@@ -27,7 +27,7 @@ dotnet add package TerraFluent.Pdf.Reporting
 
 ---
 
-TerraFluent.Pdf.Reporting 1.4.0 brings a few notable upgrades for document authorship: AES-256 encryption is now the default, images can be supplied from bytes or streams, anchor-based bookmarks track rendered content automatically, and the multi-span text API uses immutable `TextStyle` callbacks.
+TerraFluent.Pdf.Reporting brings a few notable upgrades for document authorship: AES-256 encryption is now the default, images can be supplied from bytes or streams, anchor-based bookmarks track rendered content automatically, and the multi-span text API uses immutable `TextStyle` callbacks.
 
 ## Minimal Example
 

@@ -1,7 +1,9 @@
 # TerraFluent — Full Documentation
-# Fluent report generation for .NET: print-ready paginated HTML (TerraFluent.Html.Reporting),
-# native Word .docx documents (TerraFluent.Docx.Reporting), and true PDF files
-# (TerraFluent.Pdf.Reporting). MIT licensed.
+# Reports, charts and barcodes for .NET: print-ready paginated HTML
+# (TerraFluent.Html.Reporting), native Word .docx documents (TerraFluent.Docx.Reporting),
+# true PDF files (TerraFluent.Pdf.Reporting), server-side SVG charts
+# (TerraFluent.Chart.Reporting), and barcodes and QR codes (TerraFluent.Barcode).
+# MIT licensed.
 # Site: https://terrafluent.dev/
 
 
@@ -95,7 +97,7 @@ The fastest way to see the library in action is the bundled sample project:
 dotnet run --project samples/TerraFluent.Html.Reporting.Sample
 ```
 
-This writes thirteen HTML files (one per scenario, e.g.
+This writes one HTML file per scenario (e.g.
 `01-getting-started.html`, `04-table-styling.html`,
 `10-sales-invoice.html`, `12-invoice-with-barcode.html`,
 `13-table-spans.html`) to the build output directory and prints how many
@@ -3991,7 +3993,7 @@ dotnet add package TerraFluent.Pdf.Reporting
 
 ---
 
-TerraFluent.Pdf.Reporting 1.4.0 brings a few notable upgrades for document authorship: AES-256 encryption is now the default, images can be supplied from bytes or streams, anchor-based bookmarks track rendered content automatically, and the multi-span text API uses immutable `TextStyle` callbacks.
+TerraFluent.Pdf.Reporting brings a few notable upgrades for document authorship: AES-256 encryption is now the default, images can be supplied from bytes or streams, anchor-based bookmarks track rendered content automatically, and the multi-span text API uses immutable `TextStyle` callbacks.
 
 ## Minimal Example
 
@@ -7802,11 +7804,11 @@ URL: https://terrafluent.dev/docs/chart/showcase/
 
 A live visual catalogue of every chart type and feature in TerraFluent.Chart.Reporting — each entry is a self-contained SVG rendered entirely server-side, with zero JavaScript dependency.
 
-> **[▶ Open the interactive showcase (showcase.html)](/chart/showcase/)** — a single browsable page with all charts rendered inline. Best viewed in a browser.
+> **[▶ Open the interactive showcase (showcase.html)](/chart/showcase/)** — every chart rendered inline, grouped by type and feature. Best viewed in a browser.
 
 For copy-paste code behind each chart type, see **[Chart Types](/docs/chart/chart-types/)**.
 
-_Catalogue of 102 charts · generated 2026-09-06 UTC._
+_Catalogue of 104 charts · generated 2026-10-10 UTC._
 
 | # | Chart | What it demonstrates |
 |---|---|---|
@@ -7912,6 +7914,8 @@ _Catalogue of 102 charts · generated 2026-09-06 UTC._
 | 100 | Synchronized Tooltips | SyncGroup() — two charts share the same hover group so tooltips mirror each other. |
 | 101 | Drill-Down Chart | WithDrilldown() — click a column to open a child detail chart; Back returns to overview. |
 | 102 | Grid Lines Toggle | GridLines(false) / HideGridLines() — show or hide the background plot grid. |
+| 103 | Daily Sales (10–31 Oct 2026) | XAxisDateTime(dates, "dd-MMM-yyyy") — 22 days of daily revenue and orders. |
+| 104 | Multi-Colour Bars (ColorByPoint) | ColorByPoint() — every column or bar in its own colour, from the theme palette or a custom list. |
 
 
 ====================================================================
@@ -8128,6 +8132,29 @@ string svg = ChartBuilder.Create()
 
 **Rendered output:** Each column fills the full chart height (100 %). Three colour segments per column show the proportional contribution of each product. Data labels show percentages inside each segment.
 
+```csharp
+// Multi-coloured columns — every column in its own colour
+string svg = ChartBuilder.Create()
+    .Title("Sales by Region")
+    .Size(560, 380)
+    .HideLegend()
+    .XAxis("Region", "North","South","East","West","Central","Online")
+    .YAxis("Sales ($k)", min: 0)
+    .Series(s => s
+        .AddColumn("Sales", new double[] { 42, 58, 35, 64, 47, 71 },
+            cfg => cfg.ColorByPoint()))          // or ColorByPoint("#0EA5E9", "#22C55E", …)
+    .RenderToSvg();
+```
+
+**Rendered output:** Six columns, each in the next theme-palette colour (or the custom colours, cycled). See [Multi-Colour Bars](/docs/chart/themes-and-styling/#multi-colour-bars).
+
+**Layout notes:**
+
+- **Width.** Columns are at most **64px** wide and centred in their category slot, so a chart with few categories doesn't get slab-like columns.
+- **Rounding.** Under `ModernStyle`, only the free end of each column is rounded; in a stack, only the top segment.
+- **Stacked axis.** The Y-axis covers the stack totals.
+- **Secondary axis.** A series on the secondary axis (`OnSecondaryAxis()`) doesn't affect the left axis's range.
+
 ---
 
 ## 5. Bar (Horizontal)
@@ -8150,6 +8177,8 @@ string svg = ChartBuilder.Create()
 ```
 
 **Rendered output:** Six horizontal blue bars grow left-to-right from the Y-axis. Tokyo's bar is the longest. City names appear on the vertical axis.
+
+Bars follow the same rules as columns: at most **64px** thick, rounded only at their free (right/left) end, and `ColorByPoint(...)` gives each bar its own colour.
 
 ---
 
@@ -8919,7 +8948,7 @@ string svg = ChartBuilder.Create()
 
 Every built-in theme — including `Default` — has `ChartTheme.ModernStyle` set to `true`. It applies a consistent set of refinements uniformly across **Static**, **Animated**, and **Interactive** render modes:
 
-- Softly rounded corners on column/bar rectangles.
+- Softly rounded corners (3px) on the free end of each column/bar — the top of a positive column, the right end of a positive bar. The base stays square, and in a stack only the outermost segment is rounded.
 - A subtle top-lighter fill gradient with soft elevation shadow on columns, bars, and areas.
 - Hollow-ring line/scatter markers instead of solid dots.
 - Crisper separators between pie/donut slices.
@@ -9194,6 +9223,78 @@ string svg = ChartBuilder.Create()
 
 **Output:** Three grouped column series. Revenue has rounded tops with a blue border; Cost has a dark orange border with subtle corners; Profit has a dark green thick border and sharp square corners.
 
+**How the radius is applied:**
+
+- **Free end only.** Only the bar's free (outer) end is rounded. That's the top of a positive column and the bottom of a negative one; the right end of a positive bar and the left end of a negative one. The base that sits on the axis stays square.
+- **Stacks.** Only the outermost segment of each stack is rounded, so inner segments join cleanly.
+- **Short bars.** The radius is capped at half the bar's thickness and at its length.
+
+**Bar thickness:** each column or bar is at most **64px** thick. When a category slot is wider than that, as in a chart with few categories, the bar is centred in its slot. In grouped charts, the cap applies to each bar of the group.
+
+---
+
+## Multi-Colour Bars
+
+Give every bar of a Column or Bar series its own colour with `ColorByPoint()`:
+
+```csharp
+// Theme palette: bar i gets palette colour i
+s.AddColumn("Sales", data, cfg => cfg.ColorByPoint());
+
+// Custom colours, used in order and cycled when there are more bars than colours
+s.AddBar("Sales", data, cfg => cfg.ColorByPoint("#0EA5E9", "#22C55E", "#F59E0B", "#EF4444"));
+```
+
+**Example:**
+
+```csharp
+string svg = ChartBuilder.Create()
+    .Title("Sales by Region")
+    .Size(560, 380)
+    .HideLegend()                 // one series → a single legend swatch would be misleading
+    .XAxis(x => x.Categories.AddRange(new[] { "North", "South", "East", "West", "Central", "Online" }))
+    .YAxis("Sales ($k)", min: 0)
+    .ShowDataLabels()
+    .Series(s => s.AddColumn("Sales", new double[] { 42, 58, 35, 64, 47, 71 },
+        cfg => cfg.ColorByPoint()))
+    .RenderToSvg();
+```
+
+**Output:** Six columns, each in the next theme colour. Under `ModernStyle` each one gets its own sheen gradient, and Interactive tooltips use the bar's own colour.
+
+**Notes:**
+
+- **Precedence.** `Fill(...)` (gradient or pattern) wins over `Zones(...)`, which wins over per-bar colours.
+- **Stacked charts.** Per-bar colours don't apply, because segments are already coloured by series.
+- **Legend.** It shows the series colour, so hide it for a single multi-coloured series.
+
+---
+
+## Text Sizes & Readability
+
+Default text sizes, before `ChartTheme.FontScale` is applied:
+
+| Text | Default |
+|---|---|
+| Chart title / subtitle | 16px bold / 12px |
+| Axis tick labels | 12px |
+| Axis titles | 13px |
+| Data labels | 11px bold |
+| Legend items | 12px (`Legend(l => l.ItemFontSize(…))`) |
+
+`FontScale` multiplies all of these, for example `1.25` for presentation slides. Axis labels, axis titles and data labels are never drawn smaller than **10px**:
+
+- **Small `FontScale`.** A value below 1 can shrink them, but only down to the floor.
+- **Label auto-scaling.** It stops at 10px, and any remaining overlap is resolved by rotating or skipping labels.
+- **Explicit sizes.** An explicit `DataLabel.FontSize(…)` below 10 is drawn at 10px.
+
+```csharp
+var large = ChartTheme.Default.Clone();
+large.FontScale = 1.25;   // 15px axis labels, 16px axis titles, …
+```
+
+> **Tip:** text that looks small in a browser is often a display-scaling effect, not the font size. A chart rendered at `Size(900, …)` but shown in a 450px-wide container is drawn at half size, text included. Render at roughly the width it will be displayed at.
+
 ---
 
 ## Scatter Marker Styling
@@ -9238,7 +9339,7 @@ ChartBuilder.Create()
 | `.Format("{value}%")` | `38%` | Value with suffix |
 | `.Format("${value}k")` | `$320k` | Currency format |
 | `.Color(ChartColor.White)` | — | White text on coloured background |
-| `.FontSize(11)` | — | Smaller text for dense charts |
+| `.FontSize(11)` | — | Text size in px (default 11; minimum 10) |
 | `.Background(ChartColor.ChartBlue)` | — | Solid pill background |
 | `.Background("rgba(…,0.25)")` | — | Tinted transparent pill |
 | `.Radius(1.25)` | — | Pie: label outside with connector |
@@ -9280,6 +9381,16 @@ string svg = ChartBuilder.Create()
 
 **Output:** Revenue labels appear as solid blue pills. Expense column labels float above each bar with a light orange tint. Profit spline labels use a green-tinted background with larger text.
 
+### Automatic label placement
+
+On cartesian charts, data labels are positioned so they stay readable. They avoid each other, the lines of line/spline series, and point markers:
+
+- **Stacked column and bar labels** stay inside their own segment but slide along it to get clear of a line crossing the segment.
+- **Labels above a column** can step up one tier, or drop just inside the column top.
+- **Line and spline labels** try, in order: above the marker, below it, a second tier above or below, then the right or left side.
+
+Bar labels are placed first because they have the least room to move; point labels follow. If every position collides, as on a very dense chart where each label is wider than its column, the label takes the least-overlapping spot. For charts like that, consider labelling only one series or relying on tooltips.
+
 ---
 
 ## Pie / Donut Label Placement
@@ -9290,7 +9401,7 @@ Use `DataLabel.Radius(fraction)` to position slice labels:
 |---|---|---|
 | `0.6` | Inside the slice | No |
 | `1.0` | At the slice edge | No |
-| `> 1.0` e.g. `1.25` | Outside the pie | Yes — spline connector |
+| `> 1.0` e.g. `1.25` | Outside the pie | Yes — leader line with a short horizontal bend |
 
 ```csharp
 string svg = ChartBuilder.Create()
@@ -9311,7 +9422,7 @@ string svg = ChartBuilder.Create()
     .RenderToSvg();
 ```
 
-**Output:** Each slice has a label outside the pie arc, connected to its slice by a thin curved spline line. Labels show "38%", "24%", etc. on a semi-transparent white pill.
+**Output:** Each slice has a label outside the pie arc, connected to its slice by a thin leader line that ends in a short horizontal run into the label. Labels show "38%", "24%", etc. on a semi-transparent white pill.
 
 ---
 
@@ -9645,6 +9756,8 @@ string svg = ChartBuilder.Create()
 
 **Output:** Columns scaled against the left axis (0–510+). The margin line floats independently scaled against the right axis (0–50 %). Both axis labels are visible.
 
+Each axis is sized only from its own series. The left axis ignores series bound with `OnSecondaryAxis()`, and with stacking it spans the stack totals. Axis ticks, bars, lines, plot bands and annotations all share the same range.
+
 ---
 
 ## Plot Bands & Reference Lines
@@ -9888,6 +10001,20 @@ A `null` in a data array is treated as a missing value — the chart skips that 
 
 ---
 
+## Performance Tips
+
+Rendering is fast for typical charts: a small column chart takes well under 1 ms. For large or dense data:
+
+- **Prefer `Static` mode for big series.** In Animated and Interactive modes every data point carries its own hover tooltip markup, about 1.8 KB per point, so a 5,000-point interactive line produces about 9 MB of SVG. Static output is several times smaller and faster to render and to display.
+- **Data labels scale linearly.** Collision-aware placement uses a spatial index: a 2,000-point labelled line renders in about 150 ms. Labels on thousands of points are rarely readable, though; label a single series or rely on tooltips.
+- **Stream large output.** `RenderToStream` / `RenderToStreamAsync` encode through a small buffer instead of allocating one byte array the size of the SVG.
+- **Thin the data before charting.** 50,000 points in a 700px-wide plot can't be told apart. Downsample on the server first.
+- **Faster on modern runtimes.** On `netstandard2.1` and later, coordinate formatting is allocation-free. `netstandard2.0` falls back to string formatting.
+
+Benchmarks for typical and large charts live in [`tests/TerraFluent.Chart.Reporting.Benchmarks`](https://github.com/sahebansari/TerraFluent.Chart.Reporting/blob/master/tests/TerraFluent.Chart.Reporting.Benchmarks/README.md).
+
+---
+
 ## Custom SVG Renderer
 
 Implement `ISvgRenderer` to replace the rendering engine entirely (for testing, custom styling engines, etc.):
@@ -10015,7 +10142,7 @@ These set the fallback type used by the generic `Series(s => s.Add(...))` method
 | `XAxis(string title, params string[] categories)` | Sets X-axis title + category labels. |
 | `XAxisFormat(string format)` | X-axis tick-label format string, e.g. `"{value} kg"`. |
 | `XAxisTickInterval(double interval)` | X-axis tick interval in data units (> 0). |
-| `XAxisDateTime(IEnumerable<DateTime> values, string? format = null)` | Uses a datetime X-axis with auto tick thinning. |
+| `XAxisDateTime(IEnumerable<DateTime> values, string? format = null)` | Uses a datetime X-axis. Labels are thinned by their rendered width (so long formats such as `"dd-MMM-yyyy"` never overlap), and the axis always ends on the final date. |
 | `YAxis(Action<Axis> configure)` | Configures the primary Y-axis. |
 | `YAxis(string title, double? min = null, double? max = null)` | Sets Y-axis title + optional bounds. |
 | `YAxisFormat(string format)` | Y-axis tick-label format string. |
@@ -10225,7 +10352,16 @@ Passed to the `configure` lambda of every `Add*` method to style that one series
 | Method | Description |
 |---|---|
 | `Border(string color, int width = 1, int radius = 0)` | Sets border colour, width, and corner radius together. |
-| `BorderColor(string color)` · `BorderWidth(int px)` · `BorderRadius(int px)` | Individual border properties. |
+| `BorderColor(string color)` · `BorderWidth(int px)` · `BorderRadius(int px)` | Individual border properties. The radius rounds only the bar's free (outer) end; in a stack, only the outermost segment. |
+
+### Multi-colour bars
+
+| Method | Description |
+|---|---|
+| `ColorByPoint(params string[] colors)` | Paints every bar of a non-stacked Column/Bar series in its own colour. With no arguments it cycles the theme palette; with colours it uses them in order, cycling when there are more bars than colours. |
+| `ColorByPoint(bool enabled)` | Turns per-bar colouring on/off without changing a custom palette. |
+
+`Fill(...)` and `Zones(...)` take precedence over per-bar colours. Tooltips use each bar's own colour. The legend still shows a single series swatch, so consider `HideLegend()` for a single multi-coloured series.
 
 ### Markers
 
@@ -10364,7 +10500,7 @@ Renders in **all** modes (including `Static`), is script/CSS-free, and survives 
 | Rotation | `Rotation(int degrees)`, `AutoRotate(int maxDegrees = 90)`, `NoRotation()` |
 | Wrapping | `Wrap(int maxCharsPerLine = 12)`, `NoWrap()` |
 | Skipping | `Skip(int n)`, `AutoSkip(bool enabled = true)` |
-| Font scaling | `FontSizeRange(int min, int max)`, `NoAutoScale()` |
+| Font scaling | `FontSizeRange(int min, int max)` (defaults 8–12), `NoAutoScale()`. Labels are never drawn below **10px**: a smaller minimum acts as 10, and remaining overlap is resolved by rotation or skipping. |
 | Collision | `EnableCollisionDetection()`, `DisableCollisionDetection()` |
 | Positioning | `Stagger(int offsetPx = 10)`, `NoStagger()`, `HorizontalPadding(int px)` |
 
@@ -10379,10 +10515,17 @@ Accessed via `cfg.DataLabel` or `cfg.Label(dl => …)`.
 | `Show()` / `Hide()` | Enable/disable labels. |
 | `Format(string fmt)` | Format string, e.g. `"{value}%"`, `"${value}k"`. |
 | `Color(string color)` | Text colour. |
-| `FontSize(int px)` | Text size. |
+| `FontSize(int px)` | Text size (default 11px; values below **10px** are drawn at 10px). |
 | `Background(string color)` | Pill background colour. |
 | `Radius(double fraction)` | Pie/donut: label radius (`> 1` places labels outside with a connector). |
 | `OffsetY(double pixels)` | Vertical nudge. |
+
+**Automatic placement.** On cartesian charts, labels are placed so they don't overlap each other, line series or point markers:
+
+- **Column and bar labels** slide along their own segment, staying inside it, to get clear of a line passing through.
+- **Line and spline labels** try, in order: above the marker, below it, a second tier above or below, then the right or left side.
+
+If no free position exists, a label takes the least-overlapping one. Labels emitted by pie, heatmap and similar charts keep their fixed positions.
 
 ---
 
@@ -10607,6 +10750,25 @@ Use `LabelLayout` to rotate, wrap, skip, or shrink dense labels:
 ```
 
 Long horizontal **Bar** category labels widen the left gutter automatically; very long labels can still be wrapped with `.LabelLayout(l => l.Wrap(14))`.
+
+Date axes (`XAxisDateTime`) thin their labels by rendered width automatically, so long formats such as `"dd-MMM-yyyy"` over many days stay legible and the axis always ends on the last date.
+
+### Chart text looks too small
+Axis labels default to 12px, axis titles to 13px and data labels to 11px. Axis and data-label text is never drawn below 10px. If text still looks small, check these in order:
+
+1. **Display scaling.** An SVG rendered with `Size(900, …)` but shown in a 450px-wide container is drawn at half size, text included. Render at roughly the width it will be displayed at.
+2. **`ChartTheme.FontScale`.** Raise it on a cloned theme, for example `theme.FontScale = 1.25`, to enlarge all text uniformly.
+3. **Per-element sizes.** For example `DataLabel.FontSize(…)` or `Legend(l => l.ItemFontSize(…))`.
+
+### Data labels overlap each other or a line
+Labels are placed automatically to avoid other labels, line series and markers. Bar and column labels slide within their segment, and line labels move above, below or beside their marker. Overlap can only remain when there is no free space at all, typically when every label is wider than its column on a very dense chart. In that case:
+
+- **Label less.** Show labels on fewer series: enable them per series with `cfg.DataLabel.Show()` instead of `ShowDataLabels()`.
+- **Thin the data.** Widen the chart or show fewer categories.
+- **Use tooltips.** Turn labels off and rely on tooltips in Animated/Interactive modes.
+
+### Left Y-axis numbers don't match the bars
+Fixed in 2.1.0. Earlier versions sized the left axis from all series, including series on the secondary axis and the individual values of stacked series, so its tick labels could disagree with the bars. Upgrade to 2.1.0 or later.
 
 ---
 
@@ -11224,14 +11386,6 @@ Related: pie, radar, treemap
 
 <!-- END chart-type-guidance -->
 
-
-
-
-
-
-
-
-
 # ---------- TerraFluent.Barcode ----------
 
 
@@ -11310,7 +11464,7 @@ dotnet add package TerraFluent.Barcode
 Or add the package reference to your project file:
 
 ```xml
-<PackageReference Include="TerraFluent.Barcode" Version="1.4.0" />
+<PackageReference Include="TerraFluent.Barcode" Version="1.5.0" />
 ```
 
 ## Your first barcode
@@ -14407,8 +14561,8 @@ public enum BarcodeImageFormat
 
 #### Extension Methods
 
-[BarcodeImageFormatExtensions.ToFileExtension\(BarcodeImageFormat\)](TerraFluent.Barcode.BarcodeImageFormatExtensions.md\#TerraFluent\_Barcode\_BarcodeImageFormatExtensions\_ToFileExtension\_TerraFluent\_Barcode\_BarcodeImageFormat\_), 
-[BarcodeImageFormatExtensions.ToMimeType\(BarcodeImageFormat\)](TerraFluent.Barcode.BarcodeImageFormatExtensions.md\#TerraFluent\_Barcode\_BarcodeImageFormatExtensions\_ToMimeType\_TerraFluent\_Barcode\_BarcodeImageFormat\_)
+[BarcodeImageFormatExtensions.ToFileExtension\(BarcodeImageFormat\)](/docs/barcode/api/barcodeimageformatextensions/#TerraFluent_Barcode_BarcodeImageFormatExtensions_ToFileExtension_TerraFluent_Barcode_BarcodeImageFormat_), 
+[BarcodeImageFormatExtensions.ToMimeType\(BarcodeImageFormat\)](/docs/barcode/api/barcodeimageformatextensions/#TerraFluent_Barcode_BarcodeImageFormatExtensions_ToMimeType_TerraFluent_Barcode_BarcodeImageFormat_)
 
 ## Fields
 
@@ -16188,7 +16342,7 @@ public static class QrPayload
 
 ### <a id="TerraFluent_Barcode_QrPayload_Gs1ResolverDomain"></a> Gs1ResolverDomain
 
-The resolver GS1 runs, used by <a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_ValueTuple_7bSystem_String_System_String_7d_5b_5d_">QrPayload.Gs1DigitalLink</a> when no domain is given.
+The resolver GS1 runs, used by <a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_ValueTuple_System_String_System_String____">QrPayload.Gs1DigitalLink</a> when no domain is given.
 
 ```csharp
 public const string Gs1ResolverDomain = "https://id.gs1.org"
@@ -16261,7 +16415,7 @@ The address is not a single email address.
 A GS1 Digital Link URI on GS1's resolver (<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1ResolverDomain">QrPayload.Gs1ResolverDomain</a>)
 from an element string with AIs in parentheses, for example
 <code>(01)09501101530003(10)ABC123(17)251231</code>. See
-<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_Uri_System_ValueTuple_7bSystem_String_System_String_7d_5b_5d_">QrPayload.Gs1DigitalLink</a> for the rules.
+<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_Uri_System_ValueTuple_System_String_System_String____">QrPayload.Gs1DigitalLink</a> for the rules.
 
 ```csharp
 public static string Gs1DigitalLink(string elementString)
@@ -16279,7 +16433,7 @@ public static string Gs1DigitalLink(string elementString)
 
 A GS1 Digital Link URI on GS1's resolver (<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1ResolverDomain">QrPayload.Gs1ResolverDomain</a>)
 from application identifier and data pairs. See
-<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_Uri_System_ValueTuple_7bSystem_String_System_String_7d_5b_5d_">QrPayload.Gs1DigitalLink</a> for the rules.
+<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_Uri_System_ValueTuple_System_String_System_String____">QrPayload.Gs1DigitalLink</a> for the rules.
 
 ```csharp
 public static string Gs1DigitalLink(params (string Ai, string Data)[] elements)
@@ -16297,7 +16451,7 @@ public static string Gs1DigitalLink(params (string Ai, string Data)[] elements)
 
 A GS1 Digital Link URI on your own <code class="paramref">domain</code>, from an
 element string with AIs in parentheses. See
-<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_Uri_System_ValueTuple_7bSystem_String_System_String_7d_5b_5d_">QrPayload.Gs1DigitalLink</a> for the rules.
+<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_Uri_System_ValueTuple_System_String_System_String____">QrPayload.Gs1DigitalLink</a> for the rules.
 
 ```csharp
 public static string Gs1DigitalLink(Uri domain, string elementString)
