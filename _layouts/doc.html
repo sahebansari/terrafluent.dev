@@ -5,44 +5,22 @@ layout: default
   <aside class="doc-sidebar" aria-label="Documentation navigation">
     <a class="doc-back" href="{{ '/docs/' | relative_url }}">← All docs</a>
 
-    <h2>PDF Reporting</h2>
-    <ul>
-      {% for item in site.data.docs.pdf %}
-      <li><a href="{{ item.url | relative_url }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.title }}</a></li>
-      {% endfor %}
-    </ul>
-
-    <h2>HTML Reporting</h2>
-    <ul>
-      {% for item in site.data.docs.html %}
-      <li><a href="{{ item.url | relative_url }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.title }}</a></li>
-      {% endfor %}
-    </ul>
-
-    <h2>DOCX Reporting</h2>
-    <ul>
-      {% for item in site.data.docs.docx %}
-      <li><a href="{{ item.url | relative_url }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.title }}</a></li>
-      {% endfor %}
-    </ul>
-
-    <h2>Chart Reporting</h2>
-    <ul>
-      {% for item in site.data.docs.chart %}
-      <li><a href="{{ item.url | relative_url }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.title }}</a></li>
-      {% endfor %}
-    </ul>
-
-    <h2>Barcode</h2>
-    <ul>
-      {% for item in site.data.docs.barcode %}
-      {%- comment -%} API type pages sit under the API Reference entry, so mark it current on them too. {%- endcomment -%}
-      {%- assign current = false -%}
-      {%- if page.url == item.url -%}{%- assign current = true -%}
-      {%- elsif item.url == '/docs/barcode/api/' and page.url contains '/docs/barcode/api/' -%}{%- assign current = true -%}{%- endif %}
-      <li><a href="{{ item.url | relative_url }}" {% if current %}aria-current="page"{% endif %}>{{ item.title }}</a></li>
-      {% endfor %}
-    </ul>
+    {%- comment -%} One collapsible group per package; only the one being read starts open. {%- endcomment -%}
+    {% for group in site.data.nav %}{% for p in group.children %}
+    {%- assign section = '/docs/' | append: p.accent | append: '/' %}
+    <details class="doc-group accent-{{ p.accent }}" {% if page.url contains section %}open{% endif %}>
+      <summary>{% include product-icon.html key=p.accent %} {{ p.title }}</summary>
+      <ul>
+        {% for item in site.data.docs[p.accent] %}
+        {%- comment -%} Barcode API type pages sit under the API Reference entry, so mark it current on them too. {%- endcomment -%}
+        {%- assign current = false -%}
+        {%- if page.url == item.url -%}{%- assign current = true -%}
+        {%- elsif item.url == '/docs/barcode/api/' and page.url contains '/docs/barcode/api/' -%}{%- assign current = true -%}{%- endif %}
+        <li><a href="{{ item.url | relative_url }}" {% if current %}aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% endfor %}{% endfor %}
   </aside>
 
   <article class="prose doc-content">

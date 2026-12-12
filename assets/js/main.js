@@ -50,6 +50,14 @@
     });
   });
 
+  // On narrow screens the docs navigation sits above the page, so start it
+  // collapsed and let the reader reach the content first.
+  if (window.matchMedia("(max-width: 900px)").matches) {
+    document.querySelectorAll(".doc-group[open]").forEach(function (group) {
+      group.removeAttribute("open");
+    });
+  }
+
   // --- Mobile nav ---
   var navToggle = document.querySelector(".nav-toggle");
   if (navToggle) {

@@ -8,8 +8,8 @@ faq:
   - q: Is TerraFluent free for commercial use?
     a: >-
       Yes. TerraFluent.Pdf.Reporting, TerraFluent.Html.Reporting,
-      TerraFluent.Docx.Reporting, and TerraFluent.Chart.Reporting are all MIT
-      licensed — free for personal, commercial, and open-source projects with no
+      TerraFluent.Docx.Reporting, TerraFluent.Chart.Reporting, and TerraFluent.Barcode
+      are all MIT licensed — free for personal, commercial, and open-source projects with no
       page limits, watermarks, or paid tiers.
   - q: Can TerraFluent generate PDF files?
     a: >-
@@ -54,134 +54,32 @@ faq:
 ---
 
 <!-- ============ Hero ============ -->
-<section class="hero">
+<section class="hero home-hero on-ink" aria-labelledby="hero-headline">
   <div class="container hero-layout">
-   <div class="hero-copy">
-    <span class="hero-badge"><span class="dot"></span> Open source · MIT licensed · Five solutions</span>
-    <h1 id="hero-headline">Five .NET libraries. <span class="grad">One fluent API.</span></h1>
-    <script>
-      (function () {
-        var lines = [
-          'Five .NET libraries. <span class="grad">One fluent API.</span>',
-          '<span class="grad">PDF, HTML, DOCX</span> and charts, generated in C#.',
-          'Reports and charts for .NET, <span class="grad">without the heavy engines.</span>',
-          'One fluent API for <span class="grad">every .NET report.</span>',
-          'C# report generation, <span class="grad">zero dependencies.</span>',
-          'Documents and charts, <span class="grad">written in fluent C#.</span>',
-          'Generate <span class="grad">PDF, Word and SVG</span> from .NET.',
-          'The .NET reporting stack, <span class="grad">MIT licensed.</span>'
-        ];
-        document.getElementById('hero-headline').innerHTML =
-          lines[Math.floor(Math.random() * lines.length)];
-      })();
-    </script>
-    <p class="hero-lede">
-      One fluent API family, five professional solutions. Real PDF files with zero
-      dependencies, paginated printable HTML without a browser engine, real Word
-      documents without Word automation, server-side SVG charts without a
-      JavaScript charting library — and barcodes and QR codes.
-    </p>
-    <div class="hero-ctas">
-      <a class="btn btn-primary" href="{{ '/getting-started/' | relative_url }}">Get started</a>
-      <a class="btn btn-ghost" href="{{ '/solutions/' | relative_url }}">Explore solutions</a>
+    <div class="hero-copy">
+      <span class="hero-badge"><span class="dot"></span> Open source · MIT licensed · Five .NET libraries</span>
+      <h1 id="hero-headline">Reports, charts and barcodes, <span class="grad">written in C#.</span></h1>
+      <p class="hero-lede">
+        Real PDF files, paginated printable HTML, native Word documents, server-side
+        SVG charts, and barcodes and QR codes — from one fluent API family, with no
+        headless browser and no Office install.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="{{ '/getting-started/' | relative_url }}">Get started</a>
+        <a class="btn btn-ghost" href="{{ '/solutions/' | relative_url }}">Explore solutions</a>
+      </div>
+      <ul class="hero-packages" aria-label="Choose a library">
+        {% for group in site.data.nav %}{% for p in group.children %}
+        <li><a class="accent-{{ p.accent }}" href="{{ p.url | relative_url }}">{% include product-icon.html key=p.accent %} {{ p.title }}</a></li>
+        {% endfor %}{% endfor %}
+      </ul>
     </div>
-    <ul class="trust-chips">
-      {% assign chips = "MIT license|Zero-dependency core|netstandard2.0 → .NET 10|Windows · Linux · macOS" | split: "|" %}
-      {% for chip in chips %}
-      <li>{{ chip }}</li>
-      {% endfor %}
-    </ul>
-   </div>
 
-   {%- comment -%}
-     The four report and chart packages as one figure (Barcode sits below it): solid panels split by a hairline gutter,
-     a hexagon where they meet, and each panel's icon pinned to the outer edge
-     so it straddles it. Panel colours are the same four accents the rest of
-     the site uses for these packages, deepened so white text clears 6:1.
-
-     Each panel is a real link, so this is also four contextual routes out of
-     the home page — the audit found it had only the nav and footer.
-   {%- endcomment -%}
-   <div class="hero-visual">
-     <figure class="quad" aria-labelledby="quad-caption">
-       <figcaption id="quad-caption" class="visually-hidden">
-         TerraFluent report and chart packages: PDF, HTML, DOCX and Chart reporting.
-       </figcaption>
-
-       <a class="quad-cell cell-pdf" href="{{ '/pdf/' | relative_url }}">
-         <span class="quad-badge" aria-hidden="true">
-           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-             <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
-             <path d="M14 3v5h5"/>
-             <path d="M9 13h2.2a1.4 1.4 0 0 1 0 2.8H9V13v5"/>
-             <path d="M14.5 13v5h1a2 2 0 0 0 2-2v-1a2 2 0 0 0-2-2z"/>
-           </svg>
-         </span>
-         <span class="quad-name">PDF</span>
-         <span class="quad-note">True PDF 1.7 bytes, no native binaries</span>
-       </a>
-
-       <a class="quad-cell cell-html" href="{{ '/html/' | relative_url }}">
-         <span class="quad-badge" aria-hidden="true">
-           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-             <path d="M8.5 8.5 4.5 12l4 3.5"/>
-             <path d="m15.5 8.5 4 3.5-4 3.5"/>
-             <path d="m13.4 5.5-2.8 13"/>
-           </svg>
-         </span>
-         <span class="quad-name">HTML</span>
-         <span class="quad-note">Paginated print-ready pages, no engine</span>
-       </a>
-
-       <a class="quad-cell cell-docx" href="{{ '/docx/' | relative_url }}">
-         <span class="quad-badge" aria-hidden="true">
-           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-             <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
-             <path d="M14 3v5h5"/>
-             <path d="M8.5 12.5h7M8.5 16h7M8.5 9h2.5"/>
-           </svg>
-         </span>
-         <span class="quad-name">DOCX</span>
-         <span class="quad-note">Real Open XML Word, no Office interop</span>
-       </a>
-
-       <a class="quad-cell cell-chart" href="{{ '/chart/' | relative_url }}">
-         <span class="quad-badge" aria-hidden="true">
-           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-             <path d="M4 19.5V4"/>
-             <path d="M4 19.5h16"/>
-             <rect x="7.4" y="11" width="3" height="5.6" rx="1"/>
-             <rect x="12.4" y="7.6" width="3" height="9" rx="1"/>
-             <path d="m7.9 8.4 3.9-3.3 3.6 2.2 3.8-3"/>
-           </svg>
-         </span>
-         <span class="quad-name">SVG charts</span>
-         <span class="quad-note">26 types server-side, no JavaScript</span>
-       </a>
-
-       <span class="quad-core" aria-hidden="true">
-         <span class="quad-core-inner">
-           {% include logo-mark.svg %}
-           <span class="quad-core-label">One fluent API</span>
-         </span>
-       </span>
-     </figure>
-     <a class="quad-extra" href="{{ '/barcode/' | relative_url }}">
-       <span class="quad-name">Barcode &amp; QR</span>
-       <span class="quad-note">PNG, JPEG and SVG, zero dependencies</span>
-     </a>
-   </div>
-  </div>
-</section>
-
-<!-- ============ Code → output showcase ============ -->
-<section class="showcase" aria-label="Code example">
-  <div class="container">
-    <div class="showcase-panel">
-      <div class="showcase-code">
+    <div class="hero-visual">
+      <div class="hero-code">
         <div class="code-titlebar">
           <span class="dots"><span></span><span></span><span></span></span>
-          SalesReport.cs
+          SalesReport.cs — Html.Reporting
         </div>
 {% highlight csharp %}
 var report = ReportDocument.Create(PageSize.A4, PageOrientation.Portrait)
@@ -204,10 +102,8 @@ var report = ReportDocument.Create(PageSize.A4, PageOrientation.Portrait)
 report.RenderHtmlDocument("monthly-sales.html");
 {% endhighlight %}
       </div>
-      <div class="showcase-output">
-        <div class="page-mock-stack">
-          <div class="page-mock behind" aria-hidden="true"></div>
-          <div class="page-mock" aria-hidden="true">
+      <div class="hero-page">
+        <div class="page-mock" aria-hidden="true">
             <div class="pm-header">Monthly Sales Report</div>
             <div class="pm-h1">Sales Summary</div>
             <table class="pm-table">
@@ -219,11 +115,20 @@ report.RenderHtmlDocument("monthly-sales.html");
             <div class="pm-barcode-label">INV-2026-0042</div>
             <div class="pm-footer">Page 1 of 3</div>
           </div>
-        </div>
       </div>
     </div>
   </div>
 </section>
+
+<!-- ============ At a glance ============ -->
+<div class="stats-band">
+  <dl class="container stats">
+    <div><dt>Libraries on NuGet</dt><dd>5</dd></div>
+    <div><dt>Third-party dependencies in the core packages</dt><dd>0</dd></div>
+    <div><dt>SVG chart types</dt><dd>26</dd></div>
+    <div><dt>Barcode &amp; 2D symbologies</dt><dd>20</dd></div>
+  </dl>
+</div>
 
 <!-- ============ Products ============ -->
 <section aria-labelledby="products-title">
@@ -237,7 +142,9 @@ report.RenderHtmlDocument("monthly-sales.html");
     <div class="product-grid">
       <article class="product-card accent-pdf">
         <div class="product-head">
+          <span class="product-mark">{% include product-icon.html key="pdf" %}</span>
           <span class="product-kicker">True PDF</span>
+          <span class="product-version">v{{ site.data.versions.pdf }}</span>
         </div>
         <h3>TerraFluent.Pdf.<wbr>Reporting</h3>
         <p>Real PDF 1.7 files written by a pure managed C# engine — invoices, reports,
@@ -258,7 +165,9 @@ report.RenderHtmlDocument("monthly-sales.html");
 
       <article class="product-card accent-html">
         <div class="product-head">
+          <span class="product-mark">{% include product-icon.html key="html" %}</span>
           <span class="product-kicker">Print-ready HTML</span>
+          <span class="product-version">v{{ site.data.versions.html }}</span>
         </div>
         <h3>TerraFluent.Html.<wbr>Reporting</h3>
         <p>Paginated, fixed-page HTML reports that view in any browser and print to PDF —
@@ -279,7 +188,9 @@ report.RenderHtmlDocument("monthly-sales.html");
 
       <article class="product-card accent-docx">
         <div class="product-head">
+          <span class="product-mark">{% include product-icon.html key="docx" %}</span>
           <span class="product-kicker">Native Word</span>
+          <span class="product-version">v{{ site.data.versions.docx }}</span>
         </div>
         <h3>TerraFluent.Docx.<wbr>Reporting</h3>
         <p>Real <code>.docx</code> files written directly as Open XML — no Word installation,
@@ -300,7 +211,9 @@ report.RenderHtmlDocument("monthly-sales.html");
 
       <article class="product-card accent-chart">
         <div class="product-head">
+          <span class="product-mark">{% include product-icon.html key="chart" %}</span>
           <span class="product-kicker">SVG charts</span>
+          <span class="product-version">v{{ site.data.versions.chart }}</span>
         </div>
         <h3>TerraFluent.Chart.<wbr>Reporting</h3>
         <p>26 chart types rendered as self-contained SVG, entirely server-side —
@@ -321,7 +234,9 @@ report.RenderHtmlDocument("monthly-sales.html");
 
       <article class="product-card accent-barcode product-card-wide">
         <div class="product-head">
+          <span class="product-mark">{% include product-icon.html key="barcode" %}</span>
           <span class="product-kicker">Barcodes &amp; QR codes</span>
+          <span class="product-version">v{{ site.data.versions.barcode }}</span>
         </div>
         <h3>TerraFluent.<wbr>Barcode</h3>
         <p>Twenty barcode, 2D and postal symbologies generated in pure C# and returned as PNG, JPEG or
