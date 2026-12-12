@@ -17,7 +17,7 @@ TerraFluent.Barcode turns a value into a barcode image with one fluent chain:
 byte[] png = Barcodes.Ean13("590123412345").HumanReadableText().ToPng();
 ```
 
-![EAN-13 barcode for 5901234123457](/assets/img/barcode/ean13.svg)
+![EAN-13 barcode for 5901234123457](/assets/img/barcode/ean13.svg){: width="234" height="101"}
 
 Each call has three parts:
 

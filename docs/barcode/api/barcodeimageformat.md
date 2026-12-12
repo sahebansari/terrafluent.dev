@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: "BarcodeImageFormat enum — TerraFluent.Barcode API"
-description: "Output image formats."
+description: "Output image formats. Part of the TerraFluent.Barcode API reference for .NET."
 permalink: /docs/barcode/api/barcodeimageformat/
 doc_section: Barcode docs
 doc_section_url: /docs/
@@ -20,7 +20,7 @@ Output image formats.
 public enum BarcodeImageFormat
 ```
 
-#### Extension Methods
+## Extension Methods
 
 [BarcodeImageFormatExtensions.ToFileExtension\(BarcodeImageFormat\)](/docs/barcode/api/barcodeimageformatextensions/#TerraFluent_Barcode_BarcodeImageFormatExtensions_ToFileExtension_TerraFluent_Barcode_BarcodeImageFormat_), 
 [BarcodeImageFormatExtensions.ToMimeType\(BarcodeImageFormat\)](/docs/barcode/api/barcodeimageformatextensions/#TerraFluent_Barcode_BarcodeImageFormatExtensions_ToMimeType_TerraFluent_Barcode_BarcodeImageFormat_)

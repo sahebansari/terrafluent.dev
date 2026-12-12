@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: "QrModuleStyle enum — TerraFluent.Barcode API"
-description: "How the data modules (the small squares) of a QR code are drawn."
+description: "How the data modules (the small squares) of a QR code are drawn. Part of the TerraFluent.Barcode API reference for .NET."
 permalink: /docs/barcode/api/qrmodulestyle/
 doc_section: Barcode docs
 doc_section_url: /docs/

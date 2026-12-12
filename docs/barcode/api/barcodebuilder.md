@@ -22,7 +22,7 @@ return the same builder; output methods (<code>To...</code>, <a href="/docs/barc
 public sealed class BarcodeBuilder
 ```
 
-#### Inheritance
+## Inheritance
 
 [object](https://learn.microsoft.com/dotnet/api/system.object) ← 
 [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
@@ -478,7 +478,7 @@ public (int Width, int Height) GetImageSize()
 
 #### Returns
 
- \([int](https://learn.microsoft.com/dotnet/api/system.int32) [Width](https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32-.width), [int](https://learn.microsoft.com/dotnet/api/system.int32) [Height](https://learn.microsoft.com/dotnet/api/system.valuetuple\-system.int32,system.int32\-.height)\)
+ \([int](https://learn.microsoft.com/dotnet/api/system.int32) Width, [int](https://learn.microsoft.com/dotnet/api/system.int32) Height\)
 
 ### <a id="TerraFluent_Barcode_BarcodeBuilder_Gradient_TerraFluent_Barcode_BarcodeColor_TerraFluent_Barcode_BarcodeColor_TerraFluent_Barcode_GradientDirection_"></a> Gradient\(BarcodeColor, BarcodeColor, GradientDirection\)
 

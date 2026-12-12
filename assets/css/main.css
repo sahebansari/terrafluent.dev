@@ -1503,6 +1503,7 @@ div.highlighter-rouge {
   border-spacing: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
+  margin-bottom: 1.4em;
   width: fit-content;
   max-width: 100%;
 }
@@ -1899,6 +1900,7 @@ div.highlighter-rouge {
   max-width: 100%;
   max-height: 110px;
   height: auto;
+  object-fit: contain;
   background: #fff;
   border-radius: 6px;
 }

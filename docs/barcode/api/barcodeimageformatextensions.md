@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: "BarcodeImageFormatExtensions class — TerraFluent.Barcode API"
-description: "Helpers for BarcodeImageFormat."
+description: "Helpers for BarcodeImageFormat. Part of the TerraFluent.Barcode API reference for .NET."
 permalink: /docs/barcode/api/barcodeimageformatextensions/
 doc_section: Barcode docs
 doc_section_url: /docs/
@@ -20,7 +20,7 @@ Helpers for <a href="/docs/barcode/api/barcodeimageformat/">BarcodeImageFormat</
 public static class BarcodeImageFormatExtensions
 ```
 
-#### Inheritance
+## Inheritance
 
 [object](https://learn.microsoft.com/dotnet/api/system.object) ← 
 [BarcodeImageFormatExtensions](/docs/barcode/api/barcodeimageformatextensions/)

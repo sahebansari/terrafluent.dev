@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: "BarcodeColor struct — TerraFluent.Barcode API"
-description: "An opaque RGB colour used for bars/modules and the background."
+description: "An opaque RGB colour used for bars/modules and the background. Part of the TerraFluent.Barcode API reference for .NET."
 permalink: /docs/barcode/api/barcodecolor/
 doc_section: Barcode docs
 doc_section_url: /docs/
@@ -20,7 +20,7 @@ An opaque RGB colour used for bars/modules and the background.
 public readonly struct BarcodeColor : IEquatable<BarcodeColor>
 ```
 
-#### Implements
+## Implements
 
 [IEquatable<BarcodeColor\>](https://learn.microsoft.com/dotnet/api/system.iequatable-1)
 
