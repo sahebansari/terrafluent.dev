@@ -40,49 +40,75 @@ faq:
   <div class="container">
     <span class="hero-badge"><span class="dot"></span> Decision guide</span>
     <h1>Which package <span class="grad">do you need?</span></h1>
-    <p class="hero-lede">
-      Short answer: pick by what your users open. A final, portable file — PDF Reporting.
-      A browser or an HTML pipeline — HTML Reporting. Microsoft Word — DOCX Reporting.
-      All three share the same fluent mental model, and many teams ship more than one.
-      Need a chart rather than a document? See
-      <a href="{{ '/chart/' | relative_url }}">Chart Reporting</a> — its SVG output drops
-      into any of the three below. Only need a barcode or QR code image? See
-      <a href="{{ '/barcode/' | relative_url }}">TerraFluent.Barcode</a>.
-    </p>
+    <p class="hero-lede">Pick by what your users open. All three share the same fluent mental model, and many teams ship more than one.</p>
   </div>
 </section>
 
-<div class="container prose">
-  <h2>By requirement</h2>
-  <div class="table-scroll">
+<section class="compare-section" aria-label="Choose by output">
+  <div class="container">
+    <div class="choice-grid">
+    <article class="choice accent-pdf">
+      <span class="product-mark">{% include product-icon.html key="pdf" %}</span>
+      <p class="choice-when">Your users open</p>
+      <h2>A finished file</h2>
+      <p>Invoices, statements and certificates that must look the same everywhere.</p>
+      <ul><li>A true PDF, written server-side</li><li>Encryption, bookmarks, table of contents</li></ul>
+      <a class="choice-link" href="{{ '/pdf/' | relative_url }}">PDF Reporting →</a>
+      {% include install-row.html package="TerraFluent.Pdf.Reporting" %}
+    </article>
+    <article class="choice accent-html">
+      <span class="product-mark">{% include product-icon.html key="html" %}</span>
+      <p class="choice-when">Your users open</p>
+      <h2>A web page</h2>
+      <p>Reports read in the browser that also print cleanly, page by page.</p>
+      <ul><li>Print or save to PDF from any browser</li><li>Runs back to .NET Framework 4.6.1</li></ul>
+      <a class="choice-link" href="{{ '/html/' | relative_url }}">HTML Reporting →</a>
+      {% include install-row.html package="TerraFluent.Html.Reporting" %}
+    </article>
+    <article class="choice accent-docx">
+      <span class="product-mark">{% include product-icon.html key="docx" %}</span>
+      <p class="choice-when">Your users open</p>
+      <h2>A Word document</h2>
+      <p>Proposals and contracts that people will revise and sign off in Word.</p>
+      <ul><li>Real .docx, with no Office install</li><li>Fills your own branded templates</li></ul>
+      <a class="choice-link" href="{{ '/docx/' | relative_url }}">DOCX Reporting →</a>
+      {% include install-row.html package="TerraFluent.Docx.Reporting" %}
+    </article>
+    </div>
+    <p class="choice-aside">Need a chart rather than a document? See <a href="{{ '/chart/' | relative_url }}">Chart Reporting</a> — its SVG output drops
+      into any of the three. Only need a barcode or QR code image? See <a href="{{ '/barcode/' | relative_url }}">TerraFluent.Barcode</a>.</p>
+  </div>
+</section>
+
+<section class="compare-section" aria-labelledby="req-title">
+  <div class="container">
+    <div class="section-head"><h2 id="req-title">By requirement</h2></div>
+    <div class="compare-wrap">
     <table class="compare-table">
       <thead>
-        <tr>
-          <th>You need…</th>
-          <th class="col-pdf">Pdf.Reporting</th>
-          <th class="col-html">Html.Reporting</th>
-          <th class="col-docx">Docx.Reporting</th>
-        </tr>
+        <tr><th scope="col">You need…</th><th class="col-pdf" scope="col">{% include product-icon.html key="pdf" %} Pdf.Reporting</th><th class="col-html" scope="col">{% include product-icon.html key="html" %} Html.Reporting</th><th class="col-docx" scope="col">{% include product-icon.html key="docx" %} Docx.Reporting</th></tr>
       </thead>
       <tbody>
+        <tr class="compare-group"><th colspan="4" scope="colgroup">What you get</th></tr>
         <tr>
           <td>A true PDF file, server-side</td>
-          <td><span class="yes-pdf">✓ Best fit</span><small>Real PDF 1.7 bytes, no browser or converter</small></td>
+          <td class="best"><span class="yes-pdf">✓ Best fit</span><small>Real PDF 1.7 bytes, no browser or converter</small></td>
           <td>—<small>Needs a browser or HTML-to-PDF step</small></td>
           <td>—<small>Word can export, but that needs Word</small></td>
         </tr>
         <tr>
           <td>A printable, PDF-style page in the browser</td>
           <td>—<small>PDFs need a viewer, not a web page</small></td>
-          <td><span class="yes">✓ Best fit</span><small>Fixed pages; print/save to PDF from any browser</small></td>
+          <td class="best"><span class="yes">✓ Best fit</span><small>Fixed pages; print/save to PDF from any browser</small></td>
           <td>—<small>Word can print, but layout lives in Word's engine</small></td>
         </tr>
         <tr>
           <td>An editable deliverable</td>
           <td>—<small>Output is final-form PDF</small></td>
           <td>—<small>Output is final-form HTML</small></td>
-          <td><span class="yes-docx">✓ Best fit</span><small>Real .docx users can revise and track changes in</small></td>
+          <td class="best"><span class="yes-docx">✓ Best fit</span><small>Real .docx users can revise and track changes in</small></td>
         </tr>
+        <tr class="compare-group"><th colspan="4" scope="colgroup">Content</th></tr>
         <tr>
           <td>Charts</td>
           <td><span class="yes-pdf">✓ Vector canvas</span><small>Draw bars, lines, shapes with the Canvas API</small></td>
@@ -102,6 +128,7 @@ faq:
           <td><span class="yes">✓ Code 128 + QR PNG</span><small>Generated in-library</small></td>
           <td><span class="yes-docx">✓ Code 128 + QR vector</span><small>Crisp at any zoom and print resolution</small></td>
         </tr>
+        <tr class="compare-group"><th colspan="4" scope="colgroup">Document features</th></tr>
         <tr>
           <td>Branded page templates</td>
           <td><span class="yes-pdf">✓ 5 predefined</span><small>Corporate, Modern, Minimal, Elegant, Cover — one call</small></td>
@@ -132,6 +159,7 @@ faq:
           <td><span class="yes">✓</span><small>Line-level splits, atomic row groups, layout warnings</small></td>
           <td>—<small>Word paginates when the document opens</small></td>
         </tr>
+        <tr class="compare-group"><th colspan="4" scope="colgroup">Running it</th></tr>
         <tr>
           <td>Very large reports</td>
           <td><span class="yes-pdf">✓</span><small>Deterministic code-first rendering, no browser engine</small></td>
@@ -152,21 +180,23 @@ faq:
         </tr>
       </tbody>
     </table>
+    </div>
   </div>
+</section>
 
-  <h2>The same mental model</h2>
-  <p>
-    Whichever you choose, the skills transfer: create a document, describe pages and
-    content with fluent builders, publish. Here is the same header-content-footer
-    shape in all three:
-  </p>
-</div>
-
-<div class="container">
-  <div class="compare-pair">
-    <div>
-      <h3>TerraFluent.Pdf.Reporting</h3>
-      <div class="code-panel">
+<section class="compare-section" aria-labelledby="model-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="model-title">The same mental model</h2>
+      <p>Whichever you choose, the skills transfer: create a document, describe pages and content with fluent builders, publish. Here is the same header-content-footer shape in all three.</p>
+    </div>
+    <div class="hero-window compare-code" data-tabs>
+      <div class="hero-tabs" role="tablist" aria-label="Same report in three libraries">
+      <button type="button" role="tab" id="cmp-tab-pdf" aria-controls="cmp-pdf" aria-selected="true" tabindex="0">Pdf.Reporting</button>
+      <button type="button" role="tab" id="cmp-tab-html" aria-controls="cmp-html" aria-selected="false" tabindex="-1">Html.Reporting</button>
+      <button type="button" role="tab" id="cmp-tab-docx" aria-controls="cmp-docx" aria-selected="false" tabindex="-1">Docx.Reporting</button>
+      </div>
+    <div role="tabpanel" id="cmp-pdf" aria-labelledby="cmp-tab-pdf" tabindex="0">
 {% highlight csharp %}
 PdfDocument.Create(container =>
 {
@@ -187,11 +217,8 @@ PdfDocument.Create(container =>
     });
 }).PublishPdf("report.pdf");
 {% endhighlight %}
-      </div>
     </div>
-    <div>
-      <h3>TerraFluent.Html.Reporting</h3>
-      <div class="code-panel">
+    <div role="tabpanel" id="cmp-html" aria-labelledby="cmp-tab-html" hidden tabindex="0">
 {% highlight csharp %}
 var report = ReportDocument.Create(PageSize.A4)
     .Header(h => h.AddText("Quarterly Report").Bold())
@@ -205,11 +232,8 @@ var report = ReportDocument.Create(PageSize.A4)
 
 report.RenderHtmlDocument("report.html");
 {% endhighlight %}
-      </div>
     </div>
-    <div>
-      <h3>TerraFluent.Docx.Reporting</h3>
-      <div class="code-panel">
+    <div role="tabpanel" id="cmp-docx" aria-labelledby="cmp-tab-docx" hidden tabindex="0">
 {% highlight csharp %}
 Document.Create(doc =>
 {
@@ -227,21 +251,23 @@ Document.Create(doc =>
     });
 }).PublishDocx("report.docx");
 {% endhighlight %}
-      </div>
+    </div>
     </div>
   </div>
-</div>
+</section>
 
-<div class="container prose" style="padding-top: 8px">
-  <h2>Honest counter-signals</h2>
-  <ul>
+<section class="compare-section" aria-labelledby="signals-title">
+  <div class="container">
+    <div class="section-head"><h2 id="signals-title">Honest counter-signals</h2></div>
+    <ul class="signal-grid">
     <li><strong>Pick Html.Reporting even for PDF asks</strong> if your report must also live on a web page or in an email — one HTML output serves the browser, and printing covers the occasional PDF.</li>
     <li><strong>Pick Docx.Reporting even for print</strong> if your organization's workflow reviews and signs documents in Word — fidelity to Word's own pagination matters more than pixel control.</li>
     <li><strong>Pick Html.Reporting even for "editable" asks</strong> if edits are really data changes — regenerate the report instead of letting people hand-edit output.</li>
     <li><strong>Converting existing HTML to PDF?</strong> Pdf.Reporting is code-first, not an HTML-to-PDF converter — if your source content is already HTML, an HTML-to-PDF converter is a better fit.</li>
     <li><strong>Still on .NET Framework?</strong> Pdf.Reporting needs .NET 8+; Html.Reporting and Docx.Reporting run all the way back to .NET Framework 4.6.1 via netstandard2.0.</li>
     <li><strong>Using more than one?</strong> They're independent packages with no shared dependency — adding another costs nothing but the package reference.</li>
-  </ul>
-</div>
+    </ul>
+  </div>
+</section>
 
 {% include faq.html title="Common questions" %}
