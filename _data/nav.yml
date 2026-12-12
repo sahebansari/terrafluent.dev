@@ -7,22 +7,27 @@
     - title: PDF Reporting
       url: /pdf/
       tagline: True PDF files, zero dependencies
+      summary: True PDF files from C#, with tables, custom fonts, bookmarks and encryption.
       accent: pdf
     - title: HTML Reporting
       url: /html/
       tagline: Print-ready HTML, no PDF engine
+      summary: Paginated, print-ready HTML reports with no PDF engine.
       accent: html
     - title: DOCX Reporting
       url: /docx/
       tagline: Native Word documents
+      summary: Native Word .docx documents without Office or COM automation.
       accent: docx
     - title: Chart Reporting
       url: /chart/
       tagline: Server-side SVG charts
+      summary: 26 chart types rendered as self-contained SVG on the server.
       accent: chart
     - title: Barcode
       url: /barcode/
       tagline: Barcodes and QR codes, PNG/SVG/JPEG
+      summary: 20 barcode and 2D symbologies as PNG, JPEG or SVG.
       accent: barcode
 - title: Docs
   url: /docs/

@@ -54,34 +54,66 @@ faq:
 ---
 
 <!-- ============ Hero ============ -->
-<section class="hero home-hero on-ink" aria-labelledby="hero-headline">
-  <div class="container hero-layout">
-    <div class="hero-copy">
-      <span class="hero-badge"><span class="dot"></span> Open source · MIT licensed · Five .NET libraries</span>
-      <h1 id="hero-headline">Reports, charts and barcodes, <span class="grad">written in C#.</span></h1>
-      <p class="hero-lede">
-        Real PDF files, paginated printable HTML, native Word documents, server-side
-        SVG charts, and barcodes and QR codes — from one fluent API family, with no
-        headless browser and no Office install.
-      </p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary" href="{{ '/getting-started/' | relative_url }}">Get started</a>
-        <a class="btn btn-ghost" href="{{ '/solutions/' | relative_url }}">Explore solutions</a>
-      </div>
-      <ul class="hero-packages" aria-label="Choose a library">
-        {% for group in site.data.nav %}{% for p in group.children %}
-        <li><a class="accent-{{ p.accent }}" href="{{ p.url | relative_url }}">{% include product-icon.html key=p.accent %} {{ p.title }}</a></li>
-        {% endfor %}{% endfor %}
-      </ul>
+<section class="hero home-hero" aria-labelledby="hero-headline">
+  <div class="container">
+    <h1 id="hero-headline">Reporting for .NET,<br>without the heavy engines.</h1>
+    <p class="hero-lede">PDF, HTML, Word, charts and barcodes from five small MIT-licensed C# libraries.
+      No headless browser, no Office install.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="{{ '/getting-started/' | relative_url }}">Get started</a>
+      <a class="btn btn-ghost" href="{{ '/solutions/' | relative_url }}">Explore solutions</a>
     </div>
 
-    <div class="hero-visual">
-      <div class="hero-code">
-        <div class="code-titlebar">
-          <span class="dots"><span></span><span></span><span></span></span>
-          SalesReport.cs — Html.Reporting
-        </div>
+    <div class="hero-window" data-tabs>
+      <div class="hero-tabs" role="tablist" aria-label="Quick start by library">
+          <button type="button" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="true" tabindex="0">PDF</button>
+          <button type="button" role="tab" id="tab-html" aria-controls="panel-html" aria-selected="false" tabindex="-1">HTML</button>
+          <button type="button" role="tab" id="tab-docx" aria-controls="panel-docx" aria-selected="false" tabindex="-1">Word</button>
+          <button type="button" role="tab" id="tab-chart" aria-controls="panel-chart" aria-selected="false" tabindex="-1">Charts</button>
+          <button type="button" role="tab" id="tab-barcode" aria-controls="panel-barcode" aria-selected="false" tabindex="-1">Barcode</button>
+      </div>
+        <div class="code-panel-tab" role="tabpanel" id="panel-pdf" aria-labelledby="tab-pdf" tabindex="0">
 {% highlight csharp %}
+using TerraFluent.Pdf.Reporting.Core;
+using TerraFluent.Pdf.Reporting.Helpers;
+
+PdfDocument.Create(container =>
+{
+    container.Page(page =>
+    {
+        page.Size(PageSize.A4);
+        page.Margin(2, Unit.Centimetre);
+        page.DefaultTextStyle(s => s.FontSize(11));
+
+        page.Header()
+            .Text("My Report").Bold().FontSize(24)
+            .FontColor(Color.Blue.Darken2);
+
+        page.Content().Column(col =>
+        {
+            col.Spacing(8);
+            col.Item().Text("Hello, TerraFluent.Pdf.Reporting!");
+            col.Item()
+               .Margin(6).Background(Color.Grey.Lighten4).Padding(10)
+               .Text("Indented callout box").Bold();
+        });
+
+        page.Footer().AlignCenter().Text(t =>
+        {
+            t.Span("Page ");
+            t.CurrentPageNumber().FontSize(9);
+            t.Span(" / ");
+            t.TotalPages().FontSize(9);
+        });
+    });
+})
+.PublishPdf("output.pdf");
+{% endhighlight %}
+        </div>
+        <div class="code-panel-tab" role="tabpanel" id="panel-html" aria-labelledby="tab-html" hidden tabindex="0">
+{% highlight csharp %}
+using TerraFluent.Html.Reporting.Model;
+
 var report = ReportDocument.Create(PageSize.A4, PageOrientation.Portrait)
     .SetMargins(40, 40, 60, 60)
     .Header(h => h.AddText("Monthly Sales Report").AlignCenter().Bold())
@@ -89,170 +121,104 @@ var report = ReportDocument.Create(PageSize.A4, PageOrientation.Portrait)
     .Content(c =>
     {
         c.AddHeading("Sales Summary", HeadingLevel.H1);
+        c.AddParagraph("This report summarizes sales activity for the period.");
         c.AddTable(t =>
         {
             t.AddColumns("Product", "Qty", "Revenue");
             t.AddRow("Widget A", "120", "$2,400");
-            t.AddRow("Widget B", "85",  "$1,700");
+            t.AddRow("Widget B", "85", "$1,700");
         });
-        c.AddBarcode("INV-2026-0042");
     })
     .Build();
 
 report.RenderHtmlDocument("monthly-sales.html");
 {% endhighlight %}
-      </div>
-      <div class="hero-page">
-        <div class="page-mock" aria-hidden="true">
-            <div class="pm-header">Monthly Sales Report</div>
-            <div class="pm-h1">Sales Summary</div>
-            <table class="pm-table">
-              <tr><th>Product</th><th>Qty</th><th>Revenue</th></tr>
-              <tr><td>Widget A</td><td>120</td><td>$2,400</td></tr>
-              <tr><td>Widget B</td><td>85</td><td>$1,700</td></tr>
-            </table>
-            <div class="pm-barcode"></div>
-            <div class="pm-barcode-label">INV-2026-0042</div>
-            <div class="pm-footer">Page 1 of 3</div>
-          </div>
-      </div>
+        </div>
+        <div class="code-panel-tab" role="tabpanel" id="panel-docx" aria-labelledby="tab-docx" hidden tabindex="0">
+{% highlight csharp %}
+using TerraFluent.Docx.Reporting;
+
+Document.Create(doc =>
+{
+    doc.MetadataTitle("Quarterly Report")
+       .MetadataAuthor("Northwind Consulting");
+
+    doc.Page(page =>
+    {
+        page.Size(PageSize.A4);
+        page.Margin(Unit.Centimetre(2));
+        page.Header().Text("Quarterly Report", t => t.Bold().AlignCenter());
+        page.Footer().Text(t =>
+        {
+            t.Span("Page ");
+            t.CurrentPageNumber();
+            t.Span(" of ");
+            t.TotalPages();
+            t.AlignCenter();
+        });
+
+        page.Content().H1("Executive Summary");
+        page.Content().Text("Revenue improved across every practice.");
+    });
+}).PublishDocx("quarterly-report.docx");
+{% endhighlight %}
+        </div>
+        <div class="code-panel-tab" role="tabpanel" id="panel-chart" aria-labelledby="tab-chart" hidden tabindex="0">
+{% highlight csharp %}
+using TerraFluent.Chart.Reporting.Builder;
+
+string svg = ChartBuilder.Create()
+    .Title("Monthly Website Visitors")
+    .Subtitle("Jan – Jun 2025")
+    .Size(700, 400)
+    .XAxis("Month", "Jan", "Feb", "Mar", "Apr", "May", "Jun")
+    .YAxis("Visitors", min: 0)
+    .AsAnimated()
+    .Series(s => s
+        .AddLine("Visitors", new double[]
+            { 12400, 14800, 16200, 18500, 21000, 19800 }))
+    .RenderToSvg();
+{% endhighlight %}
+        </div>
+        <div class="code-panel-tab" role="tabpanel" id="panel-barcode" aria-labelledby="tab-barcode" hidden tabindex="0">
+{% highlight csharp %}
+using TerraFluent.Barcode;
+
+byte[] png = Barcodes.Code128("ABC-12345")
+    .HumanReadableText()
+    .ToPng();
+
+string svg = Barcodes.QrCode("https://terrafluent.dev")
+    .ErrorCorrection(QrErrorCorrectionLevel.H)
+    .ModuleSize(6)
+    .ToSvg();
+
+Barcodes.Ean13("590123412345").Save("ean13.svg");
+{% endhighlight %}
+        </div>
     </div>
   </div>
 </section>
-
-<!-- ============ At a glance ============ -->
-<div class="stats-band">
-  <dl class="container stats">
-    <div><dt>Libraries on NuGet</dt><dd>5</dd></div>
-    <div><dt>Third-party dependencies in the core packages</dt><dd>0</dd></div>
-    <div><dt>SVG chart types</dt><dd>26</dd></div>
-    <div><dt>Barcode &amp; 2D symbologies</dt><dd>20</dd></div>
-  </dl>
-</div>
 
 <!-- ============ Products ============ -->
 <section aria-labelledby="products-title">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">Five solutions, one mental model</span>
-      <h2 id="products-title">Pick your output. Keep your API.</h2>
-      <p>All five libraries share the same fluent design, so a team that learns one already knows the others.</p>
+      <h2 id="products-title">Pick your output</h2>
+      <p>Five libraries with one style of code, so a team that learns one already knows the others.</p>
     </div>
 
     <div class="product-grid">
-      <article class="product-card accent-pdf">
-        <div class="product-head">
-          <span class="product-mark">{% include product-icon.html key="pdf" %}</span>
-          <span class="product-kicker">True PDF</span>
-          <span class="product-version">v{{ site.data.versions.pdf }}</span>
-        </div>
-        <h3>TerraFluent.Pdf.<wbr>Reporting</h3>
-        <p>Real PDF 1.7 files written by a pure managed C# engine — invoices, reports,
-           and labels with zero dependencies and no native binaries.</p>
-        <ul class="product-points">
-          <li>Branded page templates, custom fonts, full Unicode</li>
-          <li>Code 128 barcodes, QR codes, vector graphics canvas</li>
-          <li>Automatic table of contents, bookmarks, hyperlinks</li>
-          <li>AES-256 encryption with permission flags, by default</li>
-        </ul>
-        {% include install-row.html package="TerraFluent.Pdf.Reporting" %}
+      {% for group in site.data.nav %}{% for p in group.children %}
+      <article class="product-card accent-{{ p.accent }}">
+        <span class="product-mark">{% include product-icon.html key=p.accent %}</span>
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.summary }}</p>
         <div class="product-links">
-          <a href="{{ '/pdf/' | relative_url }}">Learn more →</a>
-          <a href="{{ site.repos.pdf }}" target="_blank" rel="noopener">GitHub</a>
-          <a href="{{ site.nuget.pdf }}" target="_blank" rel="noopener">NuGet</a>
+          <a href="{{ p.url | relative_url }}" aria-label="Learn more about {{ p.title }}">Learn more →</a>
         </div>
       </article>
-
-      <article class="product-card accent-html">
-        <div class="product-head">
-          <span class="product-mark">{% include product-icon.html key="html" %}</span>
-          <span class="product-kicker">Print-ready HTML</span>
-          <span class="product-version">v{{ site.data.versions.html }}</span>
-        </div>
-        <h3>TerraFluent.Html.<wbr>Reporting</h3>
-        <p>Paginated, fixed-page HTML reports that view in any browser and print to PDF —
-           PDF-style layout with no PDF engine dependency.</p>
-        <ul class="product-points">
-          <li>Fixed page geometry: A4, Letter, Legal, landscape, custom sizes</li>
-          <li>Multi-column layouts, right-to-left text, custom font embedding</li>
-          <li>Line-level pagination, table row splitting, list continuation</li>
-          <li>Native Code 128 barcodes, QR codes, merged cells, streaming APIs</li>
-        </ul>
-        {% include install-row.html package="TerraFluent.Html.Reporting" %}
-        <div class="product-links">
-          <a href="{{ '/html/' | relative_url }}">Learn more →</a>
-          <a href="{{ site.repos.html }}" target="_blank" rel="noopener">GitHub</a>
-          <a href="{{ site.nuget.html }}" target="_blank" rel="noopener">NuGet</a>
-        </div>
-      </article>
-
-      <article class="product-card accent-docx">
-        <div class="product-head">
-          <span class="product-mark">{% include product-icon.html key="docx" %}</span>
-          <span class="product-kicker">Native Word</span>
-          <span class="product-version">v{{ site.data.versions.docx }}</span>
-        </div>
-        <h3>TerraFluent.Docx.<wbr>Reporting</h3>
-        <p>Real <code>.docx</code> files written directly as Open XML — no Word installation,
-           no COM automation, validated against the Open XML SDK.</p>
-        <ul class="product-points">
-          <li>Invoices, proposals, policy docs, company-branded templates</li>
-          <li>Charts with legends, axis titles, data labels, stacked bars</li>
-          <li>Template placeholder replacement &amp; document protection</li>
-          <li>Vector barcodes &amp; QR codes, captions, table of figures</li>
-        </ul>
-        {% include install-row.html package="TerraFluent.Docx.Reporting" %}
-        <div class="product-links">
-          <a href="{{ '/docx/' | relative_url }}">Learn more →</a>
-          <a href="{{ site.repos.docx }}" target="_blank" rel="noopener">GitHub</a>
-          <a href="{{ site.nuget.docx }}" target="_blank" rel="noopener">NuGet</a>
-        </div>
-      </article>
-
-      <article class="product-card accent-chart">
-        <div class="product-head">
-          <span class="product-mark">{% include product-icon.html key="chart" %}</span>
-          <span class="product-kicker">SVG charts</span>
-          <span class="product-version">v{{ site.data.versions.chart }}</span>
-        </div>
-        <h3>TerraFluent.Chart.<wbr>Reporting</h3>
-        <p>26 chart types rendered as self-contained SVG, entirely server-side —
-           zero JavaScript dependency, zero external NuGet packages.</p>
-        <ul class="product-points">
-          <li>Line, bar, pie, financial, flow, and statistical chart types</li>
-          <li>18 built-in themes, plus a fully custom theme factory</li>
-          <li>Static, Animated, and Interactive render modes</li>
-          <li>Drops straight into PDF, HTML, and DOCX output</li>
-        </ul>
-        {% include install-row.html package="TerraFluent.Chart.Reporting" %}
-        <div class="product-links">
-          <a href="{{ '/chart/' | relative_url }}">Learn more →</a>
-          <a href="{{ site.repos.chart }}" target="_blank" rel="noopener">GitHub</a>
-          <a href="{{ site.nuget.chart }}" target="_blank" rel="noopener">NuGet</a>
-        </div>
-      </article>
-
-      <article class="product-card accent-barcode product-card-wide">
-        <div class="product-head">
-          <span class="product-mark">{% include product-icon.html key="barcode" %}</span>
-          <span class="product-kicker">Barcodes &amp; QR codes</span>
-          <span class="product-version">v{{ site.data.versions.barcode }}</span>
-        </div>
-        <h3>TerraFluent.<wbr>Barcode</h3>
-        <p>Twenty barcode, 2D and postal symbologies generated in pure C# and returned as PNG, JPEG or
-           SVG — bytes, streams, base64 or data URIs, with zero dependencies.</p>
-        <ul class="product-points">
-          <li>Code 128, GS1-128, Code 39, EAN-13/8, UPC-A, ITF-14, Codabar, GS1 DataBar, USPS IMb, QR code, Micro QR, rMQR, Data Matrix, PDF417, Aztec, MaxiCode</li>
-          <li>Styled QR codes: rounded and dotted modules, gradients, logos</li>
-          <li>Injectable, thread-safe <code>IBarcodeGenerator</code></li>
-        </ul>
-        {% include install-row.html package="TerraFluent.Barcode" %}
-        <div class="product-links">
-          <a href="{{ '/barcode/' | relative_url }}">Learn more →</a>
-          <a href="{{ site.repos.barcode }}" target="_blank" rel="noopener">GitHub</a>
-          <a href="{{ site.nuget.barcode }}" target="_blank" rel="noopener">NuGet</a>
-        </div>
-      </article>
+      {% endfor %}{% endfor %}
     </div>
   </div>
 </section>
@@ -350,15 +316,3 @@ report.RenderHtmlDocument("monthly-sales.html");
 
 <!-- ============ FAQ ============ -->
 {% include faq.html %}
-
-<!-- ============ CTA ============ -->
-<section class="cta-band" aria-labelledby="cta-title">
-  <div class="container">
-    <h2 id="cta-title">Start generating reports in minutes</h2>
-    <p>Add a package, write a fluent builder, ship a professional document.</p>
-    <div class="hero-ctas">
-      <a class="btn btn-primary" href="{{ '/getting-started/' | relative_url }}">Get started</a>
-      <a class="btn btn-ghost" href="https://sahebansari.github.io/TerraFluent.Html.Reporting/SampleReports/index.html" target="_blank" rel="noopener">See live sample reports</a>
-    </div>
-  </div>
-</section>
