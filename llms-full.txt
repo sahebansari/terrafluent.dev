@@ -13558,7 +13558,7 @@ public (int Width, int Height) GetImageSize()
 
 #### Returns
 
- \([int](https://learn.microsoft.com/dotnet/api/system.int32) [Width](https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32-.width), [int](https://learn.microsoft.com/dotnet/api/system.int32) [Height](https://learn.microsoft.com/dotnet/api/system.valuetuple\-system.int32,system.int32\-.height)\)
+ \([int](https://learn.microsoft.com/dotnet/api/system.int32) Width, [int](https://learn.microsoft.com/dotnet/api/system.int32) Height\)
 
 ### <a id="TerraFluent_Barcode_BarcodeBuilder_Gradient_TerraFluent_Barcode_BarcodeColor_TerraFluent_Barcode_BarcodeColor_TerraFluent_Barcode_GradientDirection_"></a> Gradient\(BarcodeColor, BarcodeColor, GradientDirection\)
 
@@ -15275,7 +15275,7 @@ public static BarcodeBuilder Gs1Code128(params (string Ai, string Data)[] elemen
 
 #### Parameters
 
-`elements` \([string](https://learn.microsoft.com/dotnet/api/system.string) [Ai](https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.string-.ai), [string](https://learn.microsoft.com/dotnet/api/system.string) [Data](https://learn.microsoft.com/dotnet/api/system.valuetuple\-system.string,system.string\-.data)\)\[\]
+`elements` \([string](https://learn.microsoft.com/dotnet/api/system.string) Ai, [string](https://learn.microsoft.com/dotnet/api/system.string) Data\)\[\]
 
 #### Returns
 
@@ -15330,7 +15330,7 @@ public static BarcodeBuilder Gs1DataBarExpanded(params (string Ai, string Data)[
 
 #### Parameters
 
-`elements` \([string](https://learn.microsoft.com/dotnet/api/system.string) [Ai](https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.string-.ai), [string](https://learn.microsoft.com/dotnet/api/system.string) [Data](https://learn.microsoft.com/dotnet/api/system.valuetuple\-system.string,system.string\-.data)\)\[\]
+`elements` \([string](https://learn.microsoft.com/dotnet/api/system.string) Ai, [string](https://learn.microsoft.com/dotnet/api/system.string) Data\)\[\]
 
 #### Returns
 
@@ -16441,7 +16441,7 @@ public static string Gs1DigitalLink(params (string Ai, string Data)[] elements)
 
 #### Parameters
 
-`elements` \([string](https://learn.microsoft.com/dotnet/api/system.string) [Ai](https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.string-.ai), [string](https://learn.microsoft.com/dotnet/api/system.string) [Data](https://learn.microsoft.com/dotnet/api/system.valuetuple\-system.string,system.string\-.data)\)\[\]
+`elements` \([string](https://learn.microsoft.com/dotnet/api/system.string) Ai, [string](https://learn.microsoft.com/dotnet/api/system.string) Data\)\[\]
 
 #### Returns
 
@@ -16481,7 +16481,7 @@ public static string Gs1DigitalLink(Uri domain, params (string Ai, string Data)[
 
 `domain` [Uri](https://learn.microsoft.com/dotnet/api/system.uri)
 
-`elements` \([string](https://learn.microsoft.com/dotnet/api/system.string) [Ai](https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.string-.ai), [string](https://learn.microsoft.com/dotnet/api/system.string) [Data](https://learn.microsoft.com/dotnet/api/system.valuetuple\-system.string,system.string\-.data)\)\[\]
+`elements` \([string](https://learn.microsoft.com/dotnet/api/system.string) Ai, [string](https://learn.microsoft.com/dotnet/api/system.string) Data\)\[\]
 
 #### Returns
 

@@ -29,7 +29,7 @@
             <div class="nav-dropdown-grid">
               {% for child in item.children %}
               <a class="nav-dropdown-item" href="{{ child.url | relative_url }}">
-                <span class="nav-dropdown-dot accent-{{ child.accent }}" aria-hidden="true"></span>
+                <span class="nav-dropdown-icon accent-{{ child.accent }}">{% include product-icon.html key=child.accent %}</span>
                 <span class="nav-dropdown-text">
                   <strong>{{ child.title }}</strong>
                   <small>{{ child.tagline }}</small>

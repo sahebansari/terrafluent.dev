@@ -50,3 +50,10 @@ exclude:
   - scripts
   - vendor
   - .jekyll-cache
+
+# The person behind the libraries, and their separate TerraPDF project; both are
+# linked from the footer.
+author:
+  name: Saheb Ansari
+  url: https://sahebansari.com/
+terrapdf_url: https://terrapdf.com/

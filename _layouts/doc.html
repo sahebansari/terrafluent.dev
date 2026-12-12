@@ -1,54 +1,68 @@
 ---
 layout: default
 ---
-<div class="container doc-shell">
+{%- comment -%} Which package and page is this? Barcode API type pages sit under the API Reference entry. {%- endcomment -%}
+{%- for group in site.data.nav -%}{%- for p in group.children -%}
+  {%- assign section = '/docs/' | append: p.accent | append: '/' -%}
+  {%- if page.url contains section -%}{%- assign package = p -%}{%- endif -%}
+{%- endfor -%}{%- endfor -%}
+{%- assign items = site.data.docs[package.accent] -%}
+{%- assign index = -1 -%}
+{%- for item in items -%}
+  {%- if page.url == item.url -%}{%- assign index = forloop.index0 -%}
+  {%- elsif item.url == '/docs/barcode/api/' and page.url contains '/docs/barcode/api/' -%}{%- assign index = forloop.index0 -%}{%- endif -%}
+{%- endfor -%}
+
+<div class="doc-shell accent-{{ package.accent }}">
+  <nav class="doc-tabs" aria-label="Package documentation">
+    <ul>
+      {% for group in site.data.nav %}{% for p in group.children %}
+      <li><a class="accent-{{ p.accent }}" href="{{ '/docs/' | append: p.accent | append: '/getting-started/' | relative_url }}" {% if p.accent == package.accent %}aria-current="true"{% endif %}>{% include product-icon.html key=p.accent %} {{ p.title }}</a></li>
+      {% endfor %}{% endfor %}
+    </ul>
+    <a class="doc-all" href="{{ '/docs/' | relative_url }}">All documentation →</a>
+  </nav>
+
   <aside class="doc-sidebar" aria-label="Documentation navigation">
-    <a class="doc-back" href="{{ '/docs/' | relative_url }}">← All docs</a>
-
-    <h2>PDF Reporting</h2>
-    <ul>
-      {% for item in site.data.docs.pdf %}
-      <li><a href="{{ item.url | relative_url }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.title }}</a></li>
-      {% endfor %}
-    </ul>
-
-    <h2>HTML Reporting</h2>
-    <ul>
-      {% for item in site.data.docs.html %}
-      <li><a href="{{ item.url | relative_url }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.title }}</a></li>
-      {% endfor %}
-    </ul>
-
-    <h2>DOCX Reporting</h2>
-    <ul>
-      {% for item in site.data.docs.docx %}
-      <li><a href="{{ item.url | relative_url }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.title }}</a></li>
-      {% endfor %}
-    </ul>
-
-    <h2>Chart Reporting</h2>
-    <ul>
-      {% for item in site.data.docs.chart %}
-      <li><a href="{{ item.url | relative_url }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.title }}</a></li>
-      {% endfor %}
-    </ul>
-
-    <h2>Barcode</h2>
-    <ul>
-      {% for item in site.data.docs.barcode %}
-      {%- comment -%} API type pages sit under the API Reference entry, so mark it current on them too. {%- endcomment -%}
-      {%- assign current = false -%}
-      {%- if page.url == item.url -%}{%- assign current = true -%}
-      {%- elsif item.url == '/docs/barcode/api/' and page.url contains '/docs/barcode/api/' -%}{%- assign current = true -%}{%- endif %}
-      <li><a href="{{ item.url | relative_url }}" {% if current %}aria-current="page"{% endif %}>{{ item.title }}</a></li>
-      {% endfor %}
-    </ul>
+    <details class="doc-pages" open>
+      <summary>Pages in this section</summary>
+      <ul>
+        {% for item in items %}
+        <li><a href="{{ item.url | relative_url }}" {% if forloop.index0 == index %}aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </details>
   </aside>
 
-  <article class="prose doc-content">
-    {{ content }}
+  <div class="doc-main">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="{{ '/docs/' | relative_url }}">Docs</a></li>
+        <li><a href="{{ package.url | relative_url }}">{{ package.title }}</a></li>
+        <li aria-current="page">{% if index >= 0 and page.url == items[index].url %}{{ items[index].title }}{% else %}{{ page.title | split: ' — ' | first }}{% endif %}</li>
+      </ol>
+    </nav>
+
+    <article class="prose doc-content">
+      {{ content }}
+    </article>
+
+    {% if index >= 0 %}
+    {%- assign prev_i = index | minus: 1 -%}
+    {%- assign next_i = index | plus: 1 -%}
+    <nav class="doc-pager" aria-label="Previous and next page">
+      {% if prev_i >= 0 %}<a class="doc-prev" href="{{ items[prev_i].url | relative_url }}"><small>← Previous</small>{{ items[prev_i].title }}</a>{% endif %}
+      {% if next_i < items.size %}<a class="doc-next" href="{{ items[next_i].url | relative_url }}"><small>Next →</small>{{ items[next_i].title }}</a>{% endif %}
+    </nav>
+    {% endif %}
+
     <p class="doc-source">
       <a href="{{ page.source_url }}" target="_blank" rel="noopener">View this page's source on GitHub →</a>
     </p>
-  </article>
+  </div>
+
+  <aside class="doc-toc" aria-label="On this page" hidden>
+    <h2>On this page</h2>
+    <ul></ul>
+  </aside>
 </div>

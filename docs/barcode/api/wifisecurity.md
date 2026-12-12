@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: "WifiSecurity enum — TerraFluent.Barcode API"
-description: "How a Wi-Fi network is secured, for QrPayload.Wifi."
+description: "How a Wi-Fi network is secured, for QrPayload.Wifi. Part of the TerraFluent.Barcode API reference for .NET."
 permalink: /docs/barcode/api/wifisecurity/
 doc_section: Barcode docs
 doc_section_url: /docs/

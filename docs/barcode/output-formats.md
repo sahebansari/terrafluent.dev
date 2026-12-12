@@ -15,7 +15,7 @@ Every builder can produce every format. Pick the one that fits where the barcode
 
 | PNG | JPEG | SVG |
 | --- | --- | --- |
-| ![PNG output](/assets/img/barcode/format-sample.png) | ![JPEG output](/assets/img/barcode/format-sample.jpg) | ![SVG output](/assets/img/barcode/format-sample.svg) |
+| ![PNG output](/assets/img/barcode/format-sample.png){: width="185" height="185"} | ![JPEG output](/assets/img/barcode/format-sample.jpg){: width="185" height="185"} | ![SVG output](/assets/img/barcode/format-sample.svg){: width="185" height="185"} |
 | Lossless, small, everywhere | Lossy; softens edges | Vector; scales to any size |
 
 ```csharp

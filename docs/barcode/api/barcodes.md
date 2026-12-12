@@ -25,7 +25,7 @@ string uri = Barcodes.Ean13("590123412345").ToDataUri(BarcodeImageFormat.Png);</
 public static class Barcodes
 ```
 
-#### Inheritance
+## Inheritance
 
 [object](https://learn.microsoft.com/dotnet/api/system.object) ← 
 [Barcodes](/docs/barcode/api/barcodes/)
@@ -251,7 +251,7 @@ public static BarcodeBuilder Gs1Code128(params (string Ai, string Data)[] elemen
 
 #### Parameters
 
-`elements` \([string](https://learn.microsoft.com/dotnet/api/system.string) [Ai](https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.string-.ai), [string](https://learn.microsoft.com/dotnet/api/system.string) [Data](https://learn.microsoft.com/dotnet/api/system.valuetuple\-system.string,system.string\-.data)\)\[\]
+`elements` \([string](https://learn.microsoft.com/dotnet/api/system.string) Ai, [string](https://learn.microsoft.com/dotnet/api/system.string) Data\)\[\]
 
 #### Returns
 
@@ -306,7 +306,7 @@ public static BarcodeBuilder Gs1DataBarExpanded(params (string Ai, string Data)[
 
 #### Parameters
 
-`elements` \([string](https://learn.microsoft.com/dotnet/api/system.string) [Ai](https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.string-.ai), [string](https://learn.microsoft.com/dotnet/api/system.string) [Data](https://learn.microsoft.com/dotnet/api/system.valuetuple\-system.string,system.string\-.data)\)\[\]
+`elements` \([string](https://learn.microsoft.com/dotnet/api/system.string) Ai, [string](https://learn.microsoft.com/dotnet/api/system.string) Data\)\[\]
 
 #### Returns
 

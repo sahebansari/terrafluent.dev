@@ -32,7 +32,7 @@
   {%- else -%}
     {%- assign head_title = site.title | append: " — " | append: site.tagline -%}
   {%- endif -%}
-  <title>{{ head_title }}</title>
+  <title>{{ head_title | escape_once }}</title>
   {%- comment -%}
     _data/seo_descriptions.yml overrides a page's own description by URL. It
     exists because docs/*.md front matter is regenerated from the library repos
@@ -42,14 +42,14 @@
     here so re-mirroring cannot overwrite them.
   {%- endcomment -%}
   {%- assign seo_desc = site.data.seo_descriptions[page.url] -%}
-  {%- assign meta_desc = seo_desc | default: page.description | default: site.description | strip_newlines | strip -%}
+  {%- assign meta_desc = seo_desc | default: page.description | default: site.description | strip_newlines | strip | escape_once -%}
   <meta name="description" content="{{ meta_desc }}">
   {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
   <link rel="canonical" href="{{ page.url | absolute_url }}">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.title }}">
-  <meta property="og:title" content="{{ page.title | default: site.tagline }}">
+  <meta property="og:title" content="{{ page.title | default: site.tagline | escape_once }}">
   <meta property="og:description" content="{{ meta_desc }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:image" content="{{ '/assets/img/og-card.png' | absolute_url }}">
@@ -57,8 +57,8 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-  <meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070c1f" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
   {%- comment -%}
