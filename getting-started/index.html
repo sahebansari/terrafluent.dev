@@ -4,7 +4,7 @@ title: Getting Started — First C# Report or Chart in 5 Minutes
 nav_title: Getting Started
 description: >-
   Install TerraFluent from NuGet and generate your first PDF, paginated HTML
-  report, Word document or SVG chart in five minutes of fluent C#.
+  report, Word document, SVG chart or barcode in five minutes of fluent C#.
 ---
 
 <section class="hero page-hero">
@@ -12,7 +12,7 @@ description: >-
     <span class="hero-badge"><span class="dot"></span> Five-minute quickstart</span>
     <h1>Your first report in <span class="grad">five minutes</span></h1>
     <p class="hero-lede">
-      Pick an output, add one package, write one fluent builder. All four libraries share
+      Pick an output, add one package, write one fluent builder. All five libraries share
       the same mental model, so everything you learn transfers.
     </p>
   </div>
@@ -25,7 +25,8 @@ description: >-
     <li><strong>Need a printable page / PDF-style report from an HTML pipeline?</strong> Use <a href="{{ '/html/' | relative_url }}">TerraFluent.Html.Reporting</a> — paginated HTML that opens in any browser and prints or saves to PDF.</li>
     <li><strong>Need an editable Word deliverable?</strong> Use <a href="{{ '/docx/' | relative_url }}">TerraFluent.Docx.Reporting</a> — real <code>.docx</code> written as Open XML.</li>
     <li><strong>Need a chart, not a document?</strong> Use <a href="{{ '/chart/' | relative_url }}">TerraFluent.Chart.Reporting</a> — 26 chart types as self-contained SVG, no JavaScript required.</li>
-    <li><strong>Not sure?</strong> All four share the fluent-builder mental model; start with the output your users open most.</li>
+    <li><strong>Need a barcode or QR code image?</strong> Use <a href="{{ '/barcode/' | relative_url }}">TerraFluent.Barcode</a> — PNG, JPEG or SVG, no document required.</li>
+    <li><strong>Not sure?</strong> All five share the fluent-builder mental model; start with the output your users open most.</li>
   </ul>
 
   <h2>2. Install</h2>
@@ -36,11 +37,13 @@ description: >-
   {% include install-row.html package="TerraFluent.Docx.Reporting" %}
   <div style="height: 10px"></div>
   {% include install-row.html package="TerraFluent.Chart.Reporting" %}
+  <div style="height: 10px"></div>
+  {% include install-row.html package="TerraFluent.Barcode" %}
   <p style="margin-top: 20px">
-    <code>Html.Reporting</code>, <code>Docx.Reporting</code>, and
-    <code>Chart.Reporting</code> target <code>netstandard2.0</code> and up, so they run
+    <code>Html.Reporting</code>, <code>Docx.Reporting</code>,
+    <code>Chart.Reporting</code>, and <code>Barcode</code> target <code>netstandard2.0</code> and up, so they run
     on .NET Framework 4.6.1+, .NET Core 2.0+, and the latest .NET.
-    <code>Pdf.Reporting</code> targets .NET 8, 9, and 10 — all four run on Windows,
+    <code>Pdf.Reporting</code> targets .NET 8, 9, and 10 — all five run on Windows,
     Linux, and macOS.
   </p>
 
@@ -192,13 +195,28 @@ string svg = ChartBuilder.Create()
     <a href="{{ '/docx/' | relative_url }}">DOCX</a> report.
   </p>
 
+  <h3>Barcode or QR code</h3>
+{% highlight csharp %}
+using TerraFluent.Barcode;
+
+Barcodes.Code128("ABC-12345").HumanReadableText().Save("label.png");
+
+string svg = Barcodes.QrCode("https://terrafluent.dev/barcode/")
+    .ModuleSize(6)
+    .ToSvg();
+{% endhighlight %}
+  <p>
+    <code>Save</code> picks PNG, JPEG or SVG from the file extension — more in the
+    <a href="{{ '/docs/barcode/getting-started/' | relative_url }}">Barcode docs</a>.
+  </p>
+
   <h2>4. Run the samples</h2>
-  <p>Each repository ships a runnable sample project — the fastest way to see every feature:</p>
+  <p>Each reporting and chart repository ships a runnable sample project — the fastest way to see every feature:</p>
 {% highlight shell %}
-# Thirteen PDFs: invoices, brochures, TOC, encryption, barcodes & QR …
+# PDFs: invoices, brochures, TOC, encryption, barcodes & QR …
 dotnet run --project samples/TerraFluent.Pdf.Reporting.Sample
 
-# Thirteen HTML reports: invoices, certificates, barcodes, span tables …
+# HTML reports: invoices, certificates, barcodes, span tables …
 dotnet run --project samples/TerraFluent.Html.Reporting.Sample
 
 # Word documents: invoices, an annual report, template output, layout showcase
@@ -218,6 +236,7 @@ dotnet run --project samples/TerraFluent.Chart.Reporting.Samples
     <li><a href="{{ '/docs/html/getting-started/' | relative_url }}">HTML Reporting documentation</a> — core concepts, styling, tables, pagination, a cookbook of recipes.</li>
     <li><a href="{{ '/docs/docx/getting-started/' | relative_url }}">DOCX Reporting documentation</a> — feature guide, API reference, troubleshooting.</li>
     <li><a href="{{ '/docs/chart/getting-started/' | relative_url }}">Chart Reporting documentation</a> — chart types, themes, render modes, API reference.</li>
-    <li>Solution pages on this site: <a href="{{ '/pdf/' | relative_url }}">PDF Reporting</a> · <a href="{{ '/html/' | relative_url }}">HTML Reporting</a> · <a href="{{ '/docx/' | relative_url }}">DOCX Reporting</a> · <a href="{{ '/chart/' | relative_url }}">Chart Reporting</a>.</li>
+    <li><a href="{{ '/docs/barcode/getting-started/' | relative_url }}">Barcode documentation</a> — barcode types, output formats, styling, reading, API reference.</li>
+    <li>Solution pages on this site: <a href="{{ '/pdf/' | relative_url }}">PDF Reporting</a> · <a href="{{ '/html/' | relative_url }}">HTML Reporting</a> · <a href="{{ '/docx/' | relative_url }}">DOCX Reporting</a> · <a href="{{ '/chart/' | relative_url }}">Chart Reporting</a> · <a href="{{ '/barcode/' | relative_url }}">Barcode</a>.</li>
   </ul>
 </div>

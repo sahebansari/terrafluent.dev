@@ -2028,6 +2028,28 @@ div.highlighter-rouge {
   text-align: center;
 }
 .quad-core-inner .logo-mark { width: 27px; height: 27px; }
+
+/* The fifth package sits under the figure: the quad is for documents and charts. */
+.quad-extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 12px;
+  max-width: 500px;
+  margin: 8px auto 0;
+  padding: 14px 22px;
+  border-radius: 14px;
+  background: #9a3412;
+  color: #fff;
+  transition: filter 0.18s ease;
+}
+.quad-extra:hover,
+.quad-extra:focus-visible {
+  text-decoration: none;
+  filter: brightness(1.12);
+}
+.quad-extra .quad-note { max-width: none; }
 .quad-core-label {
   font-family: var(--font-mono);
   font-size: 0.68rem;
@@ -2046,7 +2068,8 @@ div.highlighter-rouge {
     padding-bottom: 56px;
   }
   .hero-layout .hero-copy { max-width: 72ch; }
-  .quad { max-width: 460px; }
+  .quad,
+  .quad-extra { max-width: 460px; }
 }
 
 @media (max-width: 480px) {
@@ -2067,6 +2090,7 @@ div.highlighter-rouge {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .quad-extra,
   .quad-cell,
   .quad-cell:hover,
   .quad-cell:focus-visible { transition: none; }
