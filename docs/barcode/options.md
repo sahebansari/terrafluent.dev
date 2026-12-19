@@ -55,9 +55,9 @@ Barcodes.Code128("ABC-12345").ModuleSize(2).Height(50);
 Barcodes.Code128("ABC-12345").ModuleSize(4).Height(50);
 ```
 
-![Code 128 with module size 2](/assets/img/barcode/option-module-size-2.svg)
+![Code 128 with module size 2](/assets/img/barcode/option-module-size-2.svg){: width="286" height="50"}
 
-![Code 128 with module size 4](/assets/img/barcode/option-module-size-4.svg)
+![Code 128 with module size 4](/assets/img/barcode/option-module-size-4.svg){: width="572" height="50"}
 
 ## Quiet zone
 
@@ -72,7 +72,7 @@ Barcodes.QrCode("TF").ModuleSize(6);              // 4 modules, the standard
 
 | `QuietZone(0)` | Default |
 | --- | --- |
-| ![QR code without quiet zone](/assets/img/barcode/option-quiet-zone-0.svg) | ![QR code with the standard quiet zone](/assets/img/barcode/option-quiet-zone-4.svg) |
+| ![QR code without quiet zone](/assets/img/barcode/option-quiet-zone-0.svg){: width="126" height="126"} | ![QR code with the standard quiet zone](/assets/img/barcode/option-quiet-zone-4.svg){: width="174" height="174"} |
 
 Only remove the quiet zone when the surrounding layout provides the margin.
 
@@ -97,7 +97,7 @@ Barcodes.Ean13("590123412345").HumanReadableText();
 Barcodes.Code128("TerraFluent-2026").HumanReadableText().TextSize(14);
 ```
 
-![EAN-13 with human-readable text](/assets/img/barcode/ean13.svg)
+![EAN-13 with human-readable text](/assets/img/barcode/ean13.svg){: width="234" height="101"}
 
 EAN and UPC codes print their digits in the standard positions, with the extended guard bars.
 Code 128, Code 39 and GS1-128 centre the value under the bars (GS1-128 shows the AIs in

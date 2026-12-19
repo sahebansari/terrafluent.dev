@@ -31,7 +31,7 @@ using TerraFluent.Barcode;
 Barcodes.Code128("ABC-12345").HumanReadableText().Save("label.png");
 ```
 
-![Code 128 barcode for ABC-12345](/assets/img/barcode/quick-code128.svg)
+![Code 128 barcode for ABC-12345](/assets/img/barcode/quick-code128.svg){: width="286" height="99"}
 
 `Save` picks the format from the file extension (`.png`, `.jpg`/`.jpeg` or `.svg`).
 
@@ -43,7 +43,7 @@ string svg = Barcodes.QrCode("https://terrafluent.dev/barcode/")
     .ToSvg();
 ```
 
-![QR code for https://terrafluent.dev/barcode/](/assets/img/barcode/quick-qr.svg)
+![QR code for https://terrafluent.dev/barcode/](/assets/img/barcode/quick-qr.svg){: width="222" height="222"}
 
 ## Show a barcode in a web page
 

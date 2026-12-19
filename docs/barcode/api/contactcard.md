@@ -23,7 +23,7 @@ contact. Set at least <a href="/docs/barcode/api/contactcard/#TerraFluent_Barcod
 public sealed class ContactCard
 ```
 
-#### Inheritance
+## Inheritance
 
 [object](https://learn.microsoft.com/dotnet/api/system.object) ← 
 [ContactCard](/docs/barcode/api/contactcard/)

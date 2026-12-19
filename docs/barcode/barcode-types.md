@@ -45,7 +45,7 @@ same for a type chosen at run time.
 Barcodes.Code128("TerraFluent-2026").HumanReadableText().ToSvg();
 ```
 
-![Code 128 barcode for TerraFluent-2026](/assets/img/barcode/code128.svg)
+![Code 128 barcode for TerraFluent-2026](/assets/img/barcode/code128.svg){: width="440" height="99"}
 
 - **Input:** ASCII 0-127, up to 256 characters (`Barcodes.MaxCode128Length`).
 - Code sets A, B and C are chosen automatically for the shortest symbol. Runs of digits are packed
@@ -55,7 +55,7 @@ Barcodes.Code128("TerraFluent-2026").HumanReadableText().ToSvg();
 Barcodes.Code128("00123456789012").HumanReadableText();
 ```
 
-![Code 128 barcode for 00123456789012](/assets/img/barcode/code128-digits.svg)
+![Code 128 barcode for 00123456789012](/assets/img/barcode/code128-digits.svg){: width="264" height="99"}
 
 ## GS1-128
 
@@ -63,7 +63,7 @@ Barcodes.Code128("00123456789012").HumanReadableText();
 Barcodes.Gs1Code128("(01)09501101530003(17)250101(10)ABC123").HumanReadableText();
 ```
 
-![GS1-128 barcode](/assets/img/barcode/gs1-128.svg)
+![GS1-128 barcode](/assets/img/barcode/gs1-128.svg){: width="572" height="99"}
 
 - **Input:** a GS1 element string, each application identifier (AI) in parentheses.
 - FNC1 is inserted at the start and after every variable-length field that is not last.
@@ -81,7 +81,7 @@ Barcodes.Gs1Code128(("01", "09501101530003"), ("10", "LOT(A)"));
 Barcodes.Code39("TERRAFLUENT").WithChecksum().HumanReadableText();
 ```
 
-![Code 39 barcode for TERRAFLUENT](/assets/img/barcode/code39.svg)
+![Code 39 barcode for TERRAFLUENT](/assets/img/barcode/code39.svg){: width="486" height="99"}
 
 - **Input:** `0-9`, `A-Z`, space and `- . $ / + %`, up to 128 characters (`Barcodes.MaxCode39Length`).
 - `WithChecksum()` appends the optional modulo 43 check character.
@@ -92,7 +92,7 @@ Barcodes.Code39("TERRAFLUENT").WithChecksum().HumanReadableText();
 Barcodes.Code39("Mixed Case").FullAscii().HumanReadableText();
 ```
 
-![Code 39 Full ASCII barcode for Mixed Case](/assets/img/barcode/code39-full-ascii.svg)
+![Code 39 Full ASCII barcode for Mixed Case](/assets/img/barcode/code39-full-ascii.svg){: width="646" height="99"}
 
 ## EAN-13
 
@@ -100,7 +100,7 @@ Barcodes.Code39("Mixed Case").FullAscii().HumanReadableText();
 Barcodes.Ean13("590123412345").HumanReadableText();
 ```
 
-![EAN-13 barcode](/assets/img/barcode/ean13.svg)
+![EAN-13 barcode](/assets/img/barcode/ean13.svg){: width="234" height="101"}
 
 - **Input:** 12 digits (the check digit is added) or 13 digits (the check digit is validated).
 - `AddOn("52")` or `AddOn("52495")` adds an EAN-2 or EAN-5 supplement, used for periodicals and book
@@ -110,7 +110,7 @@ Barcodes.Ean13("590123412345").HumanReadableText();
 Barcodes.Ean13("978123456789").AddOn("52495").HumanReadableText();
 ```
 
-![EAN-13 barcode with an EAN-5 add-on](/assets/img/barcode/ean13-addon.svg)
+![EAN-13 barcode with an EAN-5 add-on](/assets/img/barcode/ean13-addon.svg){: width="346" height="101"}
 
 ## EAN-8
 
@@ -118,7 +118,7 @@ Barcodes.Ean13("978123456789").AddOn("52495").HumanReadableText();
 Barcodes.Ean8("9638507").HumanReadableText();
 ```
 
-![EAN-8 barcode](/assets/img/barcode/ean8.svg)
+![EAN-8 barcode](/assets/img/barcode/ean8.svg){: width="162" height="101"}
 
 - **Input:** 7 digits (the check digit is added) or 8 digits (the check digit is validated).
 
@@ -128,7 +128,7 @@ Barcodes.Ean8("9638507").HumanReadableText();
 Barcodes.UpcA("03600029145").HumanReadableText();
 ```
 
-![UPC-A barcode](/assets/img/barcode/upca.svg)
+![UPC-A barcode](/assets/img/barcode/upca.svg){: width="226" height="101"}
 
 - **Input:** 11 digits (the check digit is added) or 12 digits (the check digit is validated).
 - Takes an EAN-2 or EAN-5 add-on with `AddOn(...)`, like EAN-13.
@@ -139,7 +139,7 @@ Barcodes.UpcA("03600029145").HumanReadableText();
 Barcodes.QrCode("https://terrafluent.dev/barcode/");
 ```
 
-![QR code](/assets/img/barcode/qr.svg)
+![QR code](/assets/img/barcode/qr.svg){: width="148" height="148"}
 
 - **Input:** any text. It is split into numeric, alphanumeric and byte segments to give the smallest
   code. Versions 1 to 40 are chosen automatically.
@@ -149,7 +149,7 @@ Barcodes.QrCode("https://terrafluent.dev/barcode/");
 Barcodes.QrCode("Grüße — こんにちは");
 ```
 
-![QR code with Unicode text](/assets/img/barcode/qr-unicode.svg)
+![QR code with Unicode text](/assets/img/barcode/qr-unicode.svg){: width="148" height="148"}
 
 - `ErrorCorrection(level)` picks how much of the code can be damaged and still read: `L` (about 7%),
   `M` (15%, the default), `Q` (25%) or `H` (30%). Higher levels make larger codes:
@@ -158,7 +158,7 @@ Barcodes.QrCode("Grüße — こんにちは");
 Barcodes.QrCode("WIFI:T:WPA;S:Guest;P:welcome123;;").ErrorCorrection(QrErrorCorrectionLevel.H);
 ```
 
-![QR code with error correction level H](/assets/img/barcode/qr-ecc-h.svg)
+![QR code with error correction level H](/assets/img/barcode/qr-ecc-h.svg){: width="164" height="164"}
 
 QR codes can also be styled with rounded modules, shaped eyes, gradients and a logo; see
 [Styling](/docs/barcode/styling/).
@@ -169,7 +169,7 @@ QR codes can also be styled with rounded modules, shaped eyes, gradients and a l
 Barcodes.DataMatrix("TerraFluent.Barcode Data Matrix");
 ```
 
-![Data Matrix code](/assets/img/barcode/datamatrix.svg)
+![Data Matrix code](/assets/img/barcode/datamatrix.svg){: width="112" height="112"}
 
 - **Input:** any text, UTF-8 via ECI when needed. ECC 200, in all 30 square and rectangular sizes.
 - `DataMatrixShape(...)` chooses `Square` (the default), `Rectangle` or `Any` (the smallest of either):
@@ -178,7 +178,7 @@ Barcodes.DataMatrix("TerraFluent.Barcode Data Matrix");
 Barcodes.DataMatrix("TF-2026").DataMatrixShape(DataMatrixShape.Rectangle);
 ```
 
-![Rectangular Data Matrix code](/assets/img/barcode/datamatrix-rect.svg)
+![Rectangular Data Matrix code](/assets/img/barcode/datamatrix-rect.svg){: width="88" height="48"}
 
 ## Interleaved 2 of 5
 
@@ -186,7 +186,7 @@ Barcodes.DataMatrix("TF-2026").DataMatrixShape(DataMatrixShape.Rectangle);
 Barcodes.Itf("12345678").HumanReadableText();
 ```
 
-![Interleaved 2 of 5 barcode for 12345678](/assets/img/barcode/itf.svg)
+![Interleaved 2 of 5 barcode for 12345678](/assets/img/barcode/itf.svg){: width="202" height="99"}
 
 - **Input:** digits only, up to 80 (`Barcodes.MaxItfLength`). Digits are encoded in pairs, so the
   count must be even, or odd with `WithChecksum()`, which adds a modulo 10 check digit.
@@ -197,7 +197,7 @@ Barcodes.Itf("12345678").HumanReadableText();
 Barcodes.Itf14("1540014128876").HumanReadableText();
 ```
 
-![ITF-14 barcode](/assets/img/barcode/itf14.svg)
+![ITF-14 barcode](/assets/img/barcode/itf14.svg){: width="310" height="99"}
 
 - **Input:** 13 digits (the check digit is added) or 14 digits (the check digit is validated).
 - Bearer bars are not drawn.
@@ -208,7 +208,7 @@ Barcodes.Itf14("1540014128876").HumanReadableText();
 Barcodes.Codabar("A40156B").HumanReadableText();
 ```
 
-![Codabar barcode for A40156B](/assets/img/barcode/codabar.svg)
+![Codabar barcode for A40156B](/assets/img/barcode/codabar.svg){: width="214" height="99"}
 
 - **Input:** digits and `- $ : / . +`, up to 60 characters (`Barcodes.MaxCodabarLength`), including
   the start and stop characters.
@@ -221,7 +221,7 @@ Barcodes.Codabar("A40156B").HumanReadableText();
 Barcodes.Pdf417("TerraFluent.Barcode PDF417 sample");
 ```
 
-![PDF417 code](/assets/img/barcode/pdf417.svg)
+![PDF417 code](/assets/img/barcode/pdf417.svg){: width="248" height="74"}
 
 - **Input:** any text, UTF-8 via ECI when needed. Text, numeric and byte compaction are chosen
   automatically.
@@ -232,7 +232,7 @@ Barcodes.Pdf417("TerraFluent.Barcode PDF417 sample");
 Barcodes.Pdf417("TerraFluent.Barcode PDF417 sample").Pdf417Columns(3).Pdf417ErrorCorrection(4);
 ```
 
-![PDF417 code with 3 columns](/assets/img/barcode/pdf417-columns.svg)
+![PDF417 code with 3 columns](/assets/img/barcode/pdf417-columns.svg){: width="248" height="122"}
 
 ## Aztec
 
@@ -240,7 +240,7 @@ Barcodes.Pdf417("TerraFluent.Barcode PDF417 sample").Pdf417Columns(3).Pdf417Erro
 Barcodes.Aztec("TerraFluent.Barcode Aztec sample");
 ```
 
-![Aztec code](/assets/img/barcode/aztec.svg)
+![Aztec code](/assets/img/barcode/aztec.svg){: width="108" height="108"}
 
 - **Input:** any text; non-ASCII text is sent as UTF-8 with an ECI. Upper, lower, mixed,
   punctuation, digit and byte modes are chosen automatically for the shortest symbol.
@@ -252,7 +252,7 @@ Barcodes.Aztec("TerraFluent.Barcode Aztec sample");
 Barcodes.Aztec("TerraFluent.Barcode Aztec sample").AztecErrorCorrection(50);
 ```
 
-![Aztec code with 50% error correction](/assets/img/barcode/aztec-ecc-50.svg)
+![Aztec code with 50% error correction](/assets/img/barcode/aztec-ecc-50.svg){: width="124" height="124"}
 
 ## MaxiCode
 
@@ -260,7 +260,7 @@ Barcodes.Aztec("TerraFluent.Barcode Aztec sample").AztecErrorCorrection(50);
 Barcodes.MaxiCode("152382802", 840, 1, "TerraFluent.Barcode MaxiCode");
 ```
 
-![MaxiCode](/assets/img/barcode/maxicode.svg)
+![MaxiCode](/assets/img/barcode/maxicode.svg){: width="192" height="186"}
 
 - A fixed-size symbol of 33 rows of hexagons around a bullseye, about 1 inch square at the default
   module size of 6 px.
@@ -281,7 +281,7 @@ Barcodes.MaxiCode("TerraFluent.Barcode").MaxiCodeMode(5);
 Barcodes.MicroQrCode("TF-2026");
 ```
 
-![Micro QR code](/assets/img/barcode/micro-qr.svg)
+![Micro QR code](/assets/img/barcode/micro-qr.svg){: width="76" height="76"}
 
 - **Input:** up to 35 digits, 21 alphanumeric characters (`0-9 A-Z`, space, `$ % * + - . / :`) or
   15 ISO-8859-1 (Latin-1) characters at level L. Micro QR has no ECI, so characters outside Latin-1
@@ -297,7 +297,7 @@ Barcodes.MicroQrCode("TF-2026");
 Barcodes.RectangularMicroQrCode("https://terrafluent.dev/barcode/");
 ```
 
-![rMQR code](/assets/img/barcode/rmqr.svg)
+![rMQR code](/assets/img/barcode/rmqr.svg){: width="188" height="84"}
 
 - **Input:** any text, up to 361 digits or 150 bytes. Non-ASCII text is sent as UTF-8 with an ECI.
 - 32 sizes, 7 to 17 modules high and 27 to 139 wide. The symbol with the smallest area that fits
@@ -308,7 +308,7 @@ Barcodes.RectangularMicroQrCode("https://terrafluent.dev/barcode/");
 Barcodes.RectangularMicroQrCode("TERRAFLUENT 2026").RectangularMicroQrHeight(7);
 ```
 
-![rMQR code 7 modules high](/assets/img/barcode/rmqr-height-7.svg)
+![rMQR code 7 modules high](/assets/img/barcode/rmqr-height-7.svg){: width="252" height="44"}
 
 - `ErrorCorrection` takes M (default) or H.
 
@@ -318,7 +318,7 @@ Barcodes.RectangularMicroQrCode("TERRAFLUENT 2026").RectangularMicroQrHeight(7);
 Barcodes.Gs1DataBar("0950110153000").HumanReadableText();
 ```
 
-![GS1 DataBar Omnidirectional](/assets/img/barcode/databar.svg)
+![GS1 DataBar Omnidirectional](/assets/img/barcode/databar.svg){: width="196" height="99"}
 
 - **Input:** a GTIN: 13 digits (the check digit is added) or 14 digits (validated), optionally
   after `(01)`. The human-readable text is `(01)` and the 14 digits.
@@ -331,7 +331,7 @@ Barcodes.Gs1DataBar("0950110153000").HumanReadableText();
 Barcodes.Gs1DataBarLimited("1501234567890").HumanReadableText();
 ```
 
-![GS1 DataBar Limited](/assets/img/barcode/databar-limited.svg)
+![GS1 DataBar Limited](/assets/img/barcode/databar-limited.svg){: width="162" height="99"}
 
 - **Input:** as for GS1 DataBar, but the GTIN's first digit (the indicator) must be 0 or 1.
 - 79 modules wide, the narrowest DataBar; read by linear scanners only, not omnidirectionally.
@@ -342,7 +342,7 @@ Barcodes.Gs1DataBarLimited("1501234567890").HumanReadableText();
 Barcodes.Gs1DataBarExpanded("(01)09501101530003(3103)000450(15)261231").HumanReadableText();
 ```
 
-![GS1 DataBar Expanded](/assets/img/barcode/databar-expanded.svg)
+![GS1 DataBar Expanded](/assets/img/barcode/databar-expanded.svg){: width="566" height="99"}
 
 - **Input:** a GS1 element string, validated as for [GS1-128](#gs1-128), or AI and data pairs.
   Up to 74 digits or 41 letters, depending on the mix.
@@ -355,7 +355,7 @@ Barcodes.Gs1DataBarExpanded("(01)09501101530003(3103)000450(15)261231").HumanRea
 Barcodes.IntelligentMail("01234567094987654321", "01234567891");
 ```
 
-![USPS Intelligent Mail barcode](/assets/img/barcode/intelligent-mail.svg)
+![USPS Intelligent Mail barcode](/assets/img/barcode/intelligent-mail.svg){: width="282" height="36"}
 
 - **Input:** a 20-digit tracking code (barcode identifier, service type, mailer ID and serial
   number; the second digit is 0 to 4) and a routing code of 0, 5, 9 or 11 digits (the delivery

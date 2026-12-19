@@ -27,7 +27,7 @@ The types you will use most:
 
 Every type in the namespace is listed below.
 
-### Classes
+## Classes
 
  [BarcodeBuilder](/docs/barcode/api/barcodebuilder/)
 
@@ -87,13 +87,13 @@ the format requires, then returns a string to pass to
 string svg = Barcodes.QrCode(QrPayload.Email("hello@example.com", subject: "Hi")).ToSvg();
 string url = QrPayload.Gs1DigitalLink(("01", "09501101530003"), ("10", "ABC123"));</code></pre>
 
-### Structs
+## Structs
 
  [BarcodeColor](/docs/barcode/api/barcodecolor/)
 
 An opaque RGB colour used for bars/modules and the background.
 
-### Interfaces
+## Interfaces
 
  [IBarcodeGenerator](/docs/barcode/api/ibarcodegenerator/)
 
@@ -104,7 +104,7 @@ Register the default implementation once:
 
 Implementations are thread-safe.
 
-### Enums
+## Enums
 
  [BarcodeImageFormat](/docs/barcode/api/barcodeimageformat/)
 

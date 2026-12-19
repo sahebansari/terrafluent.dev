@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: "BarcodeType enum — TerraFluent.Barcode API"
-description: "The barcode symbologies supported by TerraFluent.Barcode."
+description: "The barcode symbologies supported by TerraFluent.Barcode. Part of the TerraFluent.Barcode API reference for .NET."
 permalink: /docs/barcode/api/barcodetype/
 doc_section: Barcode docs
 doc_section_url: /docs/

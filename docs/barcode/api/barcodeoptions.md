@@ -24,7 +24,7 @@ are ignored for the others, so one instance can serve every type.
 public sealed class BarcodeOptions
 ```
 
-#### Inheritance
+## Inheritance
 
 [object](https://learn.microsoft.com/dotnet/api/system.object) ← 
 [BarcodeOptions](/docs/barcode/api/barcodeoptions/)

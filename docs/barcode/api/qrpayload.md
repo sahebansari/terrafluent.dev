@@ -28,7 +28,7 @@ string url = QrPayload.Gs1DigitalLink(("01", "09501101530003"), ("10", "ABC123")
 public static class QrPayload
 ```
 
-#### Inheritance
+## Inheritance
 
 [object](https://learn.microsoft.com/dotnet/api/system.object) ← 
 [QrPayload](/docs/barcode/api/qrpayload/)
@@ -136,7 +136,7 @@ public static string Gs1DigitalLink(params (string Ai, string Data)[] elements)
 
 #### Parameters
 
-`elements` \([string](https://learn.microsoft.com/dotnet/api/system.string) [Ai](https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.string-.ai), [string](https://learn.microsoft.com/dotnet/api/system.string) [Data](https://learn.microsoft.com/dotnet/api/system.valuetuple\-system.string,system.string\-.data)\)\[\]
+`elements` \([string](https://learn.microsoft.com/dotnet/api/system.string) Ai, [string](https://learn.microsoft.com/dotnet/api/system.string) Data\)\[\]
 
 #### Returns
 
@@ -176,7 +176,7 @@ public static string Gs1DigitalLink(Uri domain, params (string Ai, string Data)[
 
 `domain` [Uri](https://learn.microsoft.com/dotnet/api/system.uri)
 
-`elements` \([string](https://learn.microsoft.com/dotnet/api/system.string) [Ai](https://learn.microsoft.com/dotnet/api/system.valuetuple-system.string,system.string-.ai), [string](https://learn.microsoft.com/dotnet/api/system.string) [Data](https://learn.microsoft.com/dotnet/api/system.valuetuple\-system.string,system.string\-.data)\)\[\]
+`elements` \([string](https://learn.microsoft.com/dotnet/api/system.string) Ai, [string](https://learn.microsoft.com/dotnet/api/system.string) Data\)\[\]
 
 #### Returns
 
