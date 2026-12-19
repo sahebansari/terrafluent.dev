@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: "DataMatrixShape enum — TerraFluent.Barcode API"
-description: "Which Data Matrix symbol shapes may be chosen."
+description: "Which Data Matrix symbol shapes may be chosen. Part of the TerraFluent.Barcode API reference for .NET."
 permalink: /docs/barcode/api/datamatrixshape/
 doc_section: Barcode docs
 doc_section_url: /docs/

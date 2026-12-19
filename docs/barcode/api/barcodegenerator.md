@@ -22,12 +22,12 @@ holds no state besides its default options, so one instance can be shared
 public sealed class BarcodeGenerator : IBarcodeGenerator
 ```
 
-#### Inheritance
+## Inheritance
 
 [object](https://learn.microsoft.com/dotnet/api/system.object) ← 
 [BarcodeGenerator](/docs/barcode/api/barcodegenerator/)
 
-#### Implements
+## Implements
 
 [IBarcodeGenerator](/docs/barcode/api/ibarcodegenerator/)
 

@@ -22,7 +22,7 @@ is a square. Useful for custom renderers.
 public sealed class BarcodeMatrix
 ```
 
-#### Inheritance
+## Inheritance
 
 [object](https://learn.microsoft.com/dotnet/api/system.object) ← 
 [BarcodeMatrix](/docs/barcode/api/barcodematrix/)

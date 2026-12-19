@@ -41,7 +41,7 @@ QrPayload.Wifi("Lobby", null, WifiSecurity.None);
 // WIFI:T:nopass;S:Lobby;;
 ```
 
-![A QR code that joins the Guest Wi-Fi network](/assets/img/barcode/payload-wifi.svg)
+![A QR code that joins the Guest Wi-Fi network](/assets/img/barcode/payload-wifi.svg){: width="222" height="222"}
 
 `WifiSecurity.Wpa` covers WPA, WPA2 and WPA3 Personal. Backslash, semicolon, comma, colon and
 double quote are escaped in the network name and password. The name is at most 32 bytes as UTF-8; a
@@ -62,7 +62,7 @@ string vcard = QrPayload.Contact(new ContactCard
 });
 ```
 
-![A QR code holding a vCard contact](/assets/img/barcode/payload-contact.svg)
+![A QR code holding a vCard contact](/assets/img/barcode/payload-contact.svg){: width="260" height="260"}
 
 The result is a vCard 3.0 (RFC 2426), which iOS and Android both save as a contact. A card needs a
 first name, last name or organization; every other property (`JobTitle`, `Phone`, `MobilePhone`,
@@ -118,7 +118,7 @@ QrPayload.Gs1DigitalLink(new Uri("https://brand.example.com"),
 // https://brand.example.com/01/09501101530003/10/ABC123/21/SN-42
 ```
 
-![A QR code holding a GS1 Digital Link](/assets/img/barcode/payload-gs1-digital-link.svg)
+![A QR code holding a GS1 Digital Link](/assets/img/barcode/payload-gs1-digital-link.svg){: width="205" height="205"}
 
 Give the elements as an element string with AIs in parentheses (as for `Barcodes.Gs1Code128`) or as
 AI and data pairs. Without a domain, GS1's own resolver `https://id.gs1.org` is used; pass your own
