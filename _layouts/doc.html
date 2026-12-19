@@ -3,6 +3,8 @@ layout: default
 ---
 <div class="container doc-shell">
   <aside class="doc-sidebar" aria-label="Documentation navigation">
+    <details class="doc-nav" open>
+    <summary>Browse docs</summary>
     <a class="doc-back" href="{{ '/docs/' | relative_url }}">← All docs</a>
 
     <h2>PDF Reporting</h2>
@@ -43,9 +45,20 @@ layout: default
       <li><a href="{{ item.url | relative_url }}" {% if current %}aria-current="page"{% endif %}>{{ item.title }}</a></li>
       {% endfor %}
     </ul>
+    </details>
+    <script>
+      // Folded on phones, so the page title comes first; always open beside the text on wider screens.
+      (function () {
+        var nav = document.querySelector(".doc-nav"), phone = window.matchMedia("(max-width: 900px)");
+        function fit() { nav.open = !phone.matches; }
+        fit();
+        phone.addEventListener("change", fit);
+      })();
+    </script>
   </aside>
 
   <article class="prose doc-content">
+    {% include doc-breadcrumbs.html %}
     {{ content }}
     <p class="doc-source">
       <a href="{{ page.source_url }}" target="_blank" rel="noopener">View this page's source on GitHub →</a>

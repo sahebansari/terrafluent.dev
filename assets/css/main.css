@@ -240,6 +240,15 @@ p { margin: 0 0 1em; }
 
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
+/* Links inside running text are underlined, so colour isn't the only clue. */
+main :is(p, .prose li, .prose td, .prose blockquote, .whatsnew li) a:not([class], .crumbs a) {
+  text-decoration: underline 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
+  text-underline-offset: 0.2em;
+}
+main :is(p, .prose li, .prose td, .prose blockquote, .whatsnew li) a:not([class], .crumbs a):hover {
+  text-decoration-color: currentColor;
+}
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {
@@ -539,6 +548,11 @@ section { padding-block: clamp(2.5rem, 1.5rem + 3.2vw, 4rem); }
 .nav-dropdown:focus-within .nav-dropdown-panel,
 .nav-dropdown.open .nav-dropdown-panel {
   display: block;
+}
+/* Closed with Escape while still hovered or focused (see main.js). */
+@media (min-width: 901px) {
+  .nav-dropdown.dismissed .nav-dropdown-panel { display: none; }
+  .nav-dropdown.dismissed .nav-caret { transform: none; }
 }
 
 .nav-dropdown-grid {
@@ -1622,6 +1636,8 @@ div.highlighter-rouge {
   border-top: 1px solid var(--border);
 }
 .feature:first-of-type { border-top: 0; }
+/* Text and code swap sides, so the column widths swap too. */
+.feature.flip { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
 .feature.flip .feature-text { order: 2; }
 .feature.flip .feature-code { order: 1; }
 
@@ -1667,7 +1683,8 @@ div.highlighter-rouge {
 .code-panel .highlight pre { font-size: 0.82rem; }
 
 @media (max-width: 900px) {
-  .feature { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 34px; }
+  .feature,
+  .feature.flip { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 34px; }
   .feature.flip .feature-text { order: 1; }
   .feature.flip .feature-code { order: 2; }
 }
@@ -1797,8 +1814,60 @@ div.highlighter-rouge {
   font-weight: 600;
 }
 .doc-back { font-size: 0.85rem; color: var(--text-faint); }
+.doc-nav > summary { display: none; }
+@media (max-width: 900px) {
+  .doc-nav {
+    padding-inline: 16px;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+  .doc-nav[open] { padding-bottom: 16px; }
+  .doc-nav > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .doc-nav > summary::-webkit-details-marker { display: none; }
+  .doc-nav > summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+    border: solid var(--text-muted);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .doc-nav[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+}
 
-.doc-content { padding-block: 0; }
+.doc-content { padding-block: 0; overflow-wrap: break-word; }
+.doc-content .crumbs li { margin: 0; }
+/* Code Rouge has no lexer for, or that arrives as raw HTML from the API docs, has
+   no .highlight wrapper. Same window as the rest; the bar is a background so it
+   stays put while the code scrolls. */
+.doc-content pre:not(.highlight, .highlight *) {
+  margin: 0 0 1.2em;
+  padding: 52px 22px 20px;
+  overflow-x: auto;
+  color: var(--code-text);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  background-color: var(--code-bg);
+  background-image:
+    radial-gradient(circle at 20px 17px, #ff5f56 4.5px, transparent 5px),
+    radial-gradient(circle at 38px 17px, #ffbd2e 4.5px, transparent 5px),
+    radial-gradient(circle at 56px 17px, #27c93f 4.5px, transparent 5px),
+    linear-gradient(var(--code-titlebar-bg) 33px, var(--border) 33px 34px, transparent 34px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  scrollbar-width: thin;
+  scrollbar-color: rgb(148 163 178 / 0.35) transparent;
+}
 .doc-content h1 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem); margin-bottom: 0.6em; }
 .doc-source {
   margin-top: 40px;

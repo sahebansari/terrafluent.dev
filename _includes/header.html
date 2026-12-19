@@ -17,7 +17,6 @@
             {% if child_prefix == child.url %}{% assign nav_current = true %}{% endif %}
           {% endfor %}
           <a href="{{ item.url | relative_url }}"
-             {% if item.children %}aria-haspopup="true"{% endif %}
              {% if nav_current %}aria-current="page"{% endif %}>
             {{ item.title }}
             {% if item.children %}

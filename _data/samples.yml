@@ -1,6 +1,6 @@
 # HTML sample reports hosted by the TerraFluent.Html.Reporting repo's GitHub Pages.
 # base is joined with `file` in the gallery page.
-base: https://sahebansari.github.io/TerraFluent.Html.Reporting/SampleReports/
+base: https://sahebansari.com/TerraFluent.Html.Reporting/SampleReports/
 reports:
   - file: 10-sales-invoice.html
     title: Sales Invoice

@@ -31,6 +31,10 @@ unclassified card rather than dropping its specimen. Add it to `TYPES`,
 `_data/chart_types.yml` if it is a new chart type. Run `python
 scripts/split_showcase.py --check` to validate without writing.
 
+`update_lastmod.py` — writes `_data/lastmod.yml`, the page dates in `sitemap.xml`,
+from git history. The mirror scripts run it; run it yourself before committing
+hand-made page edits.
+
 Requires Python 3 with PyYAML (`pip install pyyaml`).
 
 Usage:
