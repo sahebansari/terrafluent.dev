@@ -29,6 +29,7 @@ description: >-
     <li><a href="{{ site.repos.html }}/security/advisories/new" target="_blank" rel="noopener">Report a vulnerability in TerraFluent.Html.Reporting</a></li>
     <li><a href="{{ site.repos.docx }}/security/advisories/new" target="_blank" rel="noopener">Report a vulnerability in TerraFluent.Docx.Reporting</a></li>
     <li><a href="{{ site.repos.chart }}/security/advisories/new" target="_blank" rel="noopener">Report a vulnerability in TerraFluent.Chart.Reporting</a></li>
+    <li><a href="{{ site.repos.barcode }}/security/advisories/new" target="_blank" rel="noopener">Report a vulnerability in TerraFluent.Barcode</a></li>
   </ul>
   <p>
     A useful report describes the affected package and version, the impact, and ideally a
@@ -42,7 +43,8 @@ description: >-
     currently TerraFluent.Pdf.Reporting {{ site.data.versions.pdf }},
     TerraFluent.Html.Reporting {{ site.data.versions.html }},
     TerraFluent.Docx.Reporting {{ site.data.versions.docx }}, and
-    TerraFluent.Chart.Reporting {{ site.data.versions.chart }}. Older versions do not
+    TerraFluent.Chart.Reporting {{ site.data.versions.chart }}, and
+    TerraFluent.Barcode {{ site.data.versions.barcode }}. Older versions do not
     receive backported fixes; upgrading is free and, within a major version, source
     compatible.
   </p>
@@ -50,14 +52,14 @@ description: >-
   <h2>Scope worth knowing about</h2>
   <ul>
     <li>
-      <strong>Zero runtime dependencies.</strong> All four packages ship with no
+      <strong>Zero runtime dependencies.</strong> All five packages ship with no
       dependencies beyond the .NET base class library (verifiable in each package's
       nuspec on NuGet), so there is no transitive dependency tree to audit or patch.
     </li>
     <li>
-      <strong>No network or process access.</strong> The libraries are pure document
-      writers: they take your data in, write bytes out, and make no network calls, spawn
-      no processes, and load no native binaries.
+      <strong>No network or process access.</strong> The libraries generate documents,
+      charts, and barcodes: they take your data in, write bytes out, and make no network
+      calls, spawn no processes, or load native binaries.
     </li>
     <li>
       <strong>PDF encryption.</strong> TerraFluent.Pdf.Reporting encrypts documents with
@@ -75,5 +77,6 @@ description: >-
     <li><a href="{{ site.repos.docx }}/blob/master/SECURITY.md" target="_blank" rel="noopener">TerraFluent.Docx.Reporting SECURITY.md</a></li>
     <li>TerraFluent.Html.Reporting — use the <a href="{{ site.repos.html }}/security/advisories/new" target="_blank" rel="noopener">private reporting form</a>.</li>
     <li>TerraFluent.Chart.Reporting — use the <a href="{{ site.repos.chart }}/security/advisories/new" target="_blank" rel="noopener">private reporting form</a>.</li>
+    <li>TerraFluent.Barcode — use the <a href="{{ site.repos.barcode }}/security/advisories/new" target="_blank" rel="noopener">private reporting form</a>.</li>
   </ul>
 </div>

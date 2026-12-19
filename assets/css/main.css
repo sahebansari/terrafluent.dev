@@ -182,6 +182,12 @@ p { margin: 0 0 1em; }
 
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--brand) 65%, transparent);
+  outline-offset: 3px;
+}
 
 img, svg { max-width: 100%; height: auto; }
 
@@ -1116,16 +1122,16 @@ div.highlighter-rouge {
 
 .site-footer {
   border-top: 1px solid var(--border);
-  background: var(--bg);
-  padding-block: 56px 28px;
+  background: var(--bg-raised);
+  padding-block: 48px 24px;
   margin-top: 0;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.8fr 1fr 1.3fr 1fr 1fr;
-  gap: 36px;
-  padding-bottom: 36px;
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 0.8fr));
+  gap: clamp(24px, 4vw, 48px);
+  padding-bottom: 32px;
 }
 @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; } }
@@ -1133,8 +1139,15 @@ div.highlighter-rouge {
 .footer-brand p {
   color: var(--text-muted);
   font-size: 0.92rem;
-  margin: 14px 0 0;
-  max-width: 300px;
+  margin: 14px 0 12px;
+  max-width: 32ch;
+}
+.footer-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
 }
 
 .footer-col h2 {
@@ -1151,22 +1164,74 @@ div.highlighter-rouge {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 9px;
+  gap: 8px;
 }
 .footer-col a {
   color: var(--text-muted);
-  font-size: 0.93rem;
+  font-size: 0.88rem;
 }
 .footer-col a:hover { color: var(--text); }
 
-.footer-meta {
+.footer-disclaimer {
   border-top: 1px solid var(--border);
-  padding-top: 22px;
+  padding-block: 22px;
 }
-.footer-meta p {
+.footer-disclaimer h2 {
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
   color: var(--text-faint);
-  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+.footer-disclaimer p {
+  max-width: 100ch;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  line-height: 1.65;
   margin: 0;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+}
+.footer-bottom p,
+.footer-bottom-links > a {
+  color: var(--text-faint);
+  font-size: 0.84rem;
+  margin: 0;
+}
+.footer-bottom a:hover { color: var(--text); }
+.footer-bottom p a { color: var(--text-muted); }
+.footer-bottom-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.footer-bottom-links .back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-weight: 600;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.footer-bottom-links .back-to-top:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-inset);
+  text-decoration: none;
+}
+@media (max-width: 560px) {
+  .footer-bottom { align-items: flex-start; flex-direction: column; }
 }
 
 /* ---------- Samples gallery ---------- */
@@ -1303,7 +1368,11 @@ div.highlighter-rouge {
 
 /* ---------- Generic content pages (stubs, docs-style pages) ---------- */
 
-.page-hero { padding-block: 64px 48px; border-bottom: 1px solid var(--border); }
+.page-hero {
+  padding-block: 64px 48px;
+  background: var(--hero-bg);
+  border-bottom: 1px solid var(--border);
+}
 .page-hero h1 {
   font-size: clamp(2.4rem, 5.6vw, 4.1rem);
   line-height: 0.99;
