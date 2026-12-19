@@ -1,0 +1,115 @@
+<svg id="pc-2" xmlns="http://www.w3.org/2000/svg" width="100%" height="400" viewBox="0 0 600 400" role="img" aria-labelledby="pc-2-title" aria-describedby="pc-2-desc">
+  <title id="pc-2-title">Browser Share</title>
+  <desc id="pc-2-desc">Browser Share — Series: Shares. Categories: Chrome, Safari, Edge, Other. Values range from 5 to 61.</desc>
+  <style>
+    #pc-2 text           { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
+    #pc-2 .chart-title   { font: bold 16px Inter, 'Segoe UI', Arial, sans-serif; fill: #333333; }
+    #pc-2 .chart-subtitle{ font: 12px Inter, 'Segoe UI', Arial, sans-serif; fill: #333333; }
+    #pc-2 .axis-label    { font: 12px Inter, 'Segoe UI', Arial, sans-serif; fill: #333333; }
+    #pc-2 .axis-title    { font: 13px Inter, 'Segoe UI', Arial, sans-serif; fill: #333333; }
+    #pc-2 .legend-label  { font: 12px Inter, 'Segoe UI', Arial, sans-serif; fill: #333333; }
+    #pc-2 .data-label    { font: bold 11px Inter, 'Segoe UI', Arial, sans-serif; fill: #333333; pointer-events: none; }
+    #pc-2 .axis-line     { stroke: #CCD6EB; stroke-width: 1; }
+    #pc-2 .grid-line     { stroke-width: 1; fill: none; }
+    #pc-2 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
+    #pc-2 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(35,35,70,0.90); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+    #pc-2 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Segoe UI', Arial, sans-serif; pointer-events: none; }
+    #pc-2 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
+    #pc-2 .data-point:hover .tooltip-bg,
+    #pc-2 .data-point:hover .tooltip-text,
+    #pc-2 .data-point:hover .tooltip-bullet { opacity: 1; }
+    #pc-2 .crosshair-x { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
+    #pc-2 .data-point:hover .crosshair-x { opacity: 1; }
+    #pc-2 .hover-band { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
+    #pc-2 .data-point:hover .hover-band { opacity: 1; }
+    #pc-2 .hit-area {
+        fill: transparent;
+        stroke: rgba(139,92,246,0.00);
+        stroke-width: 1.5;
+        pointer-events: all;
+        transition: fill 0.15s ease, stroke 0.15s ease; }
+    #pc-2 .data-point:hover .hit-area {
+        fill: rgba(139,92,246,0.15);
+        stroke: rgba(139,92,246,0.50); }
+    #pc-2 .data-point circle.hit-area {
+        r: 8;
+        transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
+    #pc-2 .data-point:hover circle.hit-area { r: 13; }
+    #pc-2 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
+    #pc-2 .data-point:hover .gauge-highlight { opacity: 1; }
+    #pc-2 .data-point:focus { outline: none; }
+    #pc-2 .data-point:focus-visible { outline: 2px solid rgba(139,92,246,0.70); outline-offset: 2px; }
+    #pc-2 .tf-li:focus { outline: none; }
+    #pc-2 .tf-li:focus-visible { outline: 2px solid rgba(139,92,246,0.70); outline-offset: 3px; }
+    #pc-2 .tf-export-btn:focus { outline: none; }
+    #pc-2 .tf-export-btn:focus-visible { outline: 2px solid rgba(139,92,246,0.70); outline-offset: 2px; }
+    #pc-2 .tf-export-btn:hover .tf-export-bg { fill: rgba(139,92,246,0.18); stroke: rgba(139,92,246,0.50); }
+    #pc-2 .tf-export-item { cursor: pointer; }
+    #pc-2 .tf-export-item:hover .tf-export-item-bg { fill: rgba(139,92,246,0.70); }
+    #pc-2 .tf-export-item:hover .tf-export-item-lbl { fill: #fff; }
+  </style>
+  <rect aria-hidden="true" width="600" height="400" rx="12" ry="12" fill="#FFFFFF"/>
+  <text x="300" y="42" text-anchor="middle" class="chart-title" fill="#333333">Browser Share</text>
+  <clipPath id="pc-2-clip"><rect x="76" y="92" width="492" height="212"/></clipPath>
+  <filter id="pc-2-clip-shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.22"/>
+  </filter>
+  <path d="M322.00,198.00 L322.00,113.20 A84.80,84.80 0 1,1 267.95,263.34 Z" fill="#7CB5EC" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M322.00,198.00 L267.95,263.34 A84.80,84.80 0 0,1 256.66,143.95 Z" fill="#F7A35C" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M322.00,198.00 L256.66,143.95 A84.80,84.80 0 0,1 295.80,117.35 Z" fill="#90ED7D" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M322.00,198.00 L295.80,117.35 A84.80,84.80 0 0,1 322.00,113.20 Z" fill="#E4D354" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="322.0" cy="198.0" r="63.6" fill="none"
+          stroke="#FFFFFF" stroke-width="44.4"
+          stroke-dasharray="399.6 399.6" stroke-dashoffset="0"
+          transform="rotate(-90 322.0 198.0)">
+    <animate attributeName="stroke-dashoffset" from="799.2" to="399.6"
+             dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+  </circle>
+  <circle cx="322.0" cy="198.0" r="42.4" fill="#FFFFFF" stroke="none"/>
+  <text x="322.0" y="198.0" text-anchor="middle" dominant-baseline="central"
+        font-size="16" font-weight="bold" fill="#333333">Browsers</text>
+  <g id="pc-2-clip-tips">
+  <g class="data-point">
+    <path d="M322.00,198.00 L322.00,113.20 A84.80,84.80 0 1,1 267.95,263.34 Z" class="hit-area" stroke="none"/>
+    <rect class="tooltip-bg" x="320.9" y="181.7" width="106.0" height="28.0" rx="4"/>
+    <polygon class="tooltip-bg" points="367.9,209.7 379.9,209.7 373.9,216.7"/>
+    <rect class="tooltip-bullet" x="330.9" y="191.7" width="8" height="8" rx="2" fill="#7CB5EC"/>
+    <text class="tooltip-text" x="344.9" y="199.7" text-anchor="start">Chrome: 61</text>
+  </g>
+  <g class="data-point">
+    <path d="M322.00,198.00 L267.95,263.34 A84.80,84.80 0 0,1 256.66,143.95 Z" class="hit-area" stroke="none"/>
+    <rect class="tooltip-bg" x="214.1" y="168.2" width="106.0" height="28.0" rx="4"/>
+    <polygon class="tooltip-bg" points="261.1,196.2 273.1,196.2 267.1,203.2"/>
+    <rect class="tooltip-bullet" x="224.1" y="178.2" width="8" height="8" rx="2" fill="#F7A35C"/>
+    <text class="tooltip-text" x="238.1" y="186.2" text-anchor="start">Safari: 25</text>
+  </g>
+  <g class="data-point">
+    <path d="M322.00,198.00 L256.66,143.95 A84.80,84.80 0 0,1 295.80,117.35 Z" class="hit-area" stroke="none"/>
+    <rect class="tooltip-bg" x="248.8" y="117.4" width="84.4" height="28.0" rx="4"/>
+    <polygon class="tooltip-bg" points="285.0,145.4 297.0,145.4 291.0,152.4"/>
+    <rect class="tooltip-bullet" x="258.8" y="127.4" width="8" height="8" rx="2" fill="#90ED7D"/>
+    <text class="tooltip-text" x="272.8" y="135.4" text-anchor="start">Edge: 9</text>
+  </g>
+  <g class="data-point">
+    <path d="M322.00,198.00 L295.80,117.35 A84.80,84.80 0 0,1 322.00,113.20 Z" class="hit-area" stroke="none"/>
+    <rect class="tooltip-bg" x="267.6" y="108.6" width="91.6" height="28.0" rx="4"/>
+    <polygon class="tooltip-bg" points="307.4,136.6 319.4,136.6 313.4,143.6"/>
+    <rect class="tooltip-bullet" x="277.6" y="118.6" width="8" height="8" rx="2" fill="#E4D354"/>
+    <text class="tooltip-text" x="291.6" y="126.6" text-anchor="start">Other: 5</text>
+  </g>
+  </g>
+  <rect x="175.6" y="342.0" width="12" height="12" rx="2" fill="#7CB5EC"/>
+  <text class="legend-label" x="193.6" y="352.0" fill="#333333">Chrome</text>
+  <rect x="248.8" y="342.0" width="12" height="12" rx="2" fill="#F7A35C"/>
+  <text class="legend-label" x="266.8" y="352.0" fill="#333333">Safari</text>
+  <rect x="322.0" y="342.0" width="12" height="12" rx="2" fill="#90ED7D"/>
+  <text class="legend-label" x="340.0" y="352.0" fill="#333333">Edge</text>
+  <rect x="395.2" y="342.0" width="12" height="12" rx="2" fill="#E4D354"/>
+  <text class="legend-label" x="413.2" y="352.0" fill="#333333">Other</text>
+  <g class="tf-credit" aria-label="terrafluent.dev">
+    <a href="https://terrafluent.dev" target="_blank" rel="noopener noreferrer">
+      <title>terrafluent.dev</title>
+      <text x="590.0" y="393.0" text-anchor="end" font-size="9.0" fill="#333333" fill-opacity="0.6">terrafluent.dev</text>
+    </a>
+  </g>
+</svg>

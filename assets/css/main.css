@@ -1689,6 +1689,55 @@ div.highlighter-rouge {
   .feature.flip .feature-code { order: 2; }
 }
 
+/* What a code sample makes: the library's own output on a tinted frame. It sits
+   under the code, or under the text (.has-output) when the code is long. */
+.feature-output { min-width: 0; margin: 20px 0 0; }
+.output-frame {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(75% 110% at 15% 0%, color-mix(in srgb, var(--c1) 22%, transparent), transparent),
+    radial-gradient(75% 110% at 95% 100%, color-mix(in srgb, var(--c2) 18%, transparent), transparent),
+    var(--bg-inset);
+}
+.output-frame img {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px rgb(30 27 75 / 0.07), 0 18px 34px -18px rgb(30 27 75 / 0.6);
+}
+.feature-output figcaption { margin-top: 10px; font-size: 0.86rem; line-height: 1.5; color: var(--text-muted); }
+/* The top of a page that carries on below the frame. */
+.feature-output.is-page .output-frame { padding-bottom: 0; }
+.feature-output.is-page img { border-radius: 8px 8px 0 0; }
+.feature-output.is-pair .output-frame { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 520px) {
+  .output-frame { padding: 16px; }
+  .feature-output.is-pair .output-frame { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 901px) {
+  .feature.has-output { row-gap: 0; }
+  .feature.has-output .feature-code { grid-area: 1 / 2 / span 2 / auto; }
+  .feature.has-output .feature-text { grid-row: 1; align-self: end; }
+  .feature.has-output .feature-output { grid-area: 2 / 1; align-self: start; margin-top: 26px; }
+  .feature.flip.has-output .feature-code { grid-column: 1; }
+  .feature.flip.has-output :is(.feature-text, .feature-output) { grid-column: 2; }
+}
+@media (max-width: 900px) {
+  .feature.has-output .feature-output { order: 3; margin-top: 0; }
+}
+
+/* Sample documents at the top of a product page. */
+.product-output { padding-block: 56px 0; }
+
 /* Accent per product page — set on the hero and on the content container, so
    the headline highlight, labels, rules and bullets all speak the same colour. */
 .accent-scope-html { --feature-accent: var(--accent-html); --grad-text: var(--grad-html); }
