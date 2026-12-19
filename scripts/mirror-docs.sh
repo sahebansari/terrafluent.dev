@@ -330,4 +330,6 @@ else
   echo "WARNING: $SCRATCH/docs-barcode not downloaded — Barcode docs NOT regenerated, and the barcode: block of _data/docs.yml is now missing. Download them (see scripts/README.md) and re-run." >&2
 fi
 
+python "$SITE/scripts/update_lastmod.py"
+
 echo "DONE. _data/docs.yml + $(ls "$SITE"/docs/html | wc -l) html docs + $(ls "$SITE"/docs/docx | wc -l) docx docs + $(ls "$SITE"/docs/pdf | wc -l) pdf docs + $(ls "$SITE"/docs/chart | wc -l) chart docs + $(ls -d "$SITE"/chart/types/*/ 2>/dev/null | wc -l) chart type pages + llms-full.txt ($(wc -l < "$LLMS_FULL") lines)"

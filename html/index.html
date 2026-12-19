@@ -52,7 +52,7 @@ faq:
       prints to PDF.
     </p>
     <div class="hero-ctas" style="margin-top: 28px">
-      <a class="btn btn-primary" href="https://sahebansari.github.io/TerraFluent.Html.Reporting/SampleReports/index.html" target="_blank" rel="noopener">View live sample reports</a>
+      <a class="btn btn-primary" href="https://sahebansari.com/TerraFluent.Html.Reporting/SampleReports/index.html" target="_blank" rel="noopener">View live sample reports</a>
       <a class="btn btn-ghost" href="{{ site.repos.html }}" target="_blank" rel="noopener">GitHub</a>
       <a class="btn btn-ghost" href="{{ site.nuget.html }}" target="_blank" rel="noopener">NuGet</a>
     </div>
@@ -68,6 +68,40 @@ faq:
   <div class="prose" style="padding-bottom: 0">
     {% include install-row.html package="TerraFluent.Html.Reporting" %}
   </div>
+
+  <section class="product-output" aria-labelledby="html-output-title">
+    <div class="section-head section-head-row">
+      <div>
+        <span class="eyebrow">Real output</span>
+        <h2 id="html-output-title">Reports made with the library</h2>
+        <p>Open any of these to see the live HTML file, then print it or save it as PDF.</p>
+      </div>
+      <a class="btn btn-ghost" href="{{ '/samples/' | relative_url }}">All samples <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="bento">
+      <article class="shot accent-html">
+        <div class="shot-media"><img src="{{ '/assets/img/products/html-sample-invoice.webp' | relative_url }}" alt="Top of an HTML sales invoice with a logo, billing details and a line-item table" width="560" height="414" loading="lazy"></div>
+        <div class="shot-body">
+          <h3><a href="{{ site.data.samples.base }}10-sales-invoice.html" target="_blank" rel="noopener">Sales invoice <span aria-hidden="true">↗</span></a></h3>
+          <p>Repeating header, totals and page numbers.</p>
+        </div>
+      </article>
+      <article class="shot accent-html">
+        <div class="shot-media"><img src="{{ '/assets/img/products/html-sample-shipping-label.webp' | relative_url }}" alt="HTML shipping label with an address and a Code 128 barcode" width="560" height="414" loading="lazy"></div>
+        <div class="shot-body">
+          <h3><a href="{{ site.data.samples.base }}15-shipping-label.html" target="_blank" rel="noopener">Shipping label <span aria-hidden="true">↗</span></a></h3>
+          <p>A custom page size with a barcode and a QR code.</p>
+        </div>
+      </article>
+      <article class="shot accent-html">
+        <div class="shot-media"><img src="{{ '/assets/img/products/html-sample-newsletter.webp' | relative_url }}" alt="Top of an HTML newsletter page with text in columns" width="560" height="414" loading="lazy"></div>
+        <div class="shot-body">
+          <h3><a href="{{ site.data.samples.base }}14-multi-column.html" target="_blank" rel="noopener">Newsletter <span aria-hidden="true">↗</span></a></h3>
+          <p>Text that flows from one column to the next.</p>
+        </div>
+      </article>
+    </div>
+  </section>
 
   <div class="section-head features-head">
     <span class="eyebrow">Capabilities</span>
@@ -118,6 +152,12 @@ var report = ReportDocument.Create(PageSize.A4, PageOrientation.Portrait)
 report.RenderHtmlDocument("monthly-sales.html");
 {% endhighlight %}
         </div>
+        <figure class="feature-output is-page">
+          <div class="output-frame">
+            <img src="{{ '/assets/img/products/html-quick-start.webp' | relative_url }}" alt="Top of the generated report: a Sales Summary heading and a table with two products" width="620" height="211" loading="lazy">
+          </div>
+          <figcaption>Top of the page this code makes</figcaption>
+        </figure>
       </div>
     </div>
 
@@ -157,6 +197,12 @@ table.AddRow(new TableCell[]
 });
 {% endhighlight %}
         </div>
+        <figure class="feature-output">
+          <div class="output-frame">
+            <img src="{{ '/assets/img/products/html-merged-cells.webp' | relative_url }}" alt="Table where Electronics spans three rows and Grand Total spans three columns" width="540" height="240" loading="lazy">
+          </div>
+          <figcaption>The table this code makes</figcaption>
+        </figure>
       </div>
     </div>
 
@@ -191,6 +237,12 @@ h.AddBarcode(invoiceNumber, moduleWidthPx: 2, heightPx: 40)
     .AlignRight();
 {% endhighlight %}
         </div>
+        <figure class="feature-output">
+          <div class="output-frame">
+            <img src="{{ '/assets/img/products/html-code128.webp' | relative_url }}" alt="Three Code 128 barcodes, the first one aligned to the right" width="540" height="204" loading="lazy">
+          </div>
+          <figcaption>The three barcodes this code makes. The right-aligned one is in the page header.</figcaption>
+        </figure>
       </div>
     </div>
 
@@ -313,6 +365,12 @@ c.AddQrCode("https://terrafluent.dev/",
     moduleWidthPx: 4, quietZoneModules: 2);
 {% endhighlight %}
         </div>
+        <figure class="feature-output">
+          <div class="output-frame">
+            <img src="{{ '/assets/img/products/html-qr.webp' | relative_url }}" alt="Black and white QR code" width="196" height="196" loading="lazy">
+          </div>
+          <figcaption>The QR code this code makes</figcaption>
+        </figure>
       </div>
     </div>
   </div>
@@ -362,7 +420,7 @@ c.AddQrCode("https://terrafluent.dev/",
       <code>dotnet run --project samples/TerraFluent.Html.Reporting.Sample</code> or browse the rendered output online.
     </p>
     <div class="hero-ctas">
-      <a class="btn btn-primary" href="https://sahebansari.github.io/TerraFluent.Html.Reporting/SampleReports/index.html" target="_blank" rel="noopener">Live sample reports</a>
+      <a class="btn btn-primary" href="https://sahebansari.com/TerraFluent.Html.Reporting/SampleReports/index.html" target="_blank" rel="noopener">Live sample reports</a>
       <a class="btn btn-ghost" href="{{ '/getting-started/' | relative_url }}">Getting started</a>
     </div>
     <p style="margin-top: 18px; font-size: 0.9rem">

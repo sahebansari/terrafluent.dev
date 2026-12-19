@@ -152,5 +152,6 @@ for src in "$SRC"/api/*.md; do
 done
 printf '  - title: "API Reference"\n    url: /docs/barcode/api/\n' >> "$DATA_YML"
 python "$SITE/scripts/fix_barcode_docs.py"
+python "$SITE/scripts/update_lastmod.py"
 
 echo "barcode: $(ls "$SITE"/docs/barcode/*.md | wc -l) guides + $(ls "$SITE"/docs/barcode/api/*.md | wc -l) API pages + $(ls "$SITE"/assets/img/barcode | wc -l) images"

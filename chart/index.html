@@ -71,6 +71,61 @@ faq:
     {% include install-row.html package="TerraFluent.Chart.Reporting" %}
   </div>
 
+  <section class="product-output" aria-labelledby="chart-output-title">
+    <div class="section-head section-head-row">
+      <div>
+        <span class="eyebrow">Real output</span>
+        <h2 id="chart-output-title">Charts made with the library</h2>
+        <p>Each chart is the SVG file the library wrote. There is no chart script on this page.</p>
+      </div>
+      <a class="btn btn-ghost" href="{{ '/chart/showcase/' | relative_url }}">All charts <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="bento">
+      <article class="shot accent-chart">
+        <div class="shot-media is-chart"><img src="{{ '/assets/img/products/chart-sample-candlestick.svg' | relative_url }}" alt="Candlestick chart of daily prices with green and red bars" width="720" height="420" loading="lazy"></div>
+        <div class="shot-body">
+          <h3><a href="{{ '/chart/types/candlestick/' | relative_url }}">Candlestick</a></h3>
+          <p>Open, high, low and close for each day.</p>
+        </div>
+      </article>
+      <article class="shot accent-chart">
+        <div class="shot-media is-chart"><img src="{{ '/assets/img/products/chart-sample-heatmap.svg' | relative_url }}" alt="Heatmap of weekly sales by region and day in shades of blue" width="700" height="380" loading="lazy"></div>
+        <div class="shot-body">
+          <h3><a href="{{ '/chart/types/heatmap/' | relative_url }}">Heatmap</a></h3>
+          <p>One colour scale across a grid of values.</p>
+        </div>
+      </article>
+      <article class="shot accent-chart">
+        <div class="shot-media is-chart"><img src="{{ '/assets/img/products/chart-sample-treemap.svg' | relative_url }}" alt="Treemap of portfolio allocation in coloured rectangles" width="700" height="440" loading="lazy"></div>
+        <div class="shot-body">
+          <h3><a href="{{ '/chart/types/treemap/' | relative_url }}">Treemap</a></h3>
+          <p>Rectangles sized by value.</p>
+        </div>
+      </article>
+      <article class="shot accent-chart">
+        <div class="shot-media is-chart"><img src="{{ '/assets/img/products/chart-sample-radar.svg' | relative_url }}" alt="Radar chart comparing two products on several attributes" width="560" height="500" loading="lazy"></div>
+        <div class="shot-body">
+          <h3><a href="{{ '/chart/types/radar/' | relative_url }}">Radar</a></h3>
+          <p>Several measures for each item in one shape.</p>
+        </div>
+      </article>
+      <article class="shot accent-chart">
+        <div class="shot-media is-chart"><img src="{{ '/assets/img/products/chart-sample-waterfall.svg' | relative_url }}" alt="Waterfall chart of annual cash flow with green and red steps" width="720" height="440" loading="lazy"></div>
+        <div class="shot-body">
+          <h3><a href="{{ '/chart/types/waterfall/' | relative_url }}">Waterfall</a></h3>
+          <p>How a total builds up, step by step.</p>
+        </div>
+      </article>
+      <article class="shot accent-chart">
+        <div class="shot-media is-chart"><img src="{{ '/assets/img/products/chart-sample-stream.svg' | relative_url }}" alt="Stream graph of website traffic by channel" width="700" height="420" loading="lazy"></div>
+        <div class="shot-body">
+          <h3><a href="{{ '/chart/types/stream/' | relative_url }}">Stream</a></h3>
+          <p>How the mix changes over time.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <div class="section-head features-head">
     <span class="eyebrow" style="color: var(--accent-chart)">Capabilities</span>
     <h2 id="chart-features-title">SVG chart features</h2>
@@ -113,6 +168,12 @@ string svg = ChartBuilder.Create()
     .RenderToSvg();
 {% endhighlight %}
         </div>
+        <figure class="feature-output">
+          <div class="output-frame">
+            <img src="{{ '/assets/img/products/chart-quick-start.svg' | relative_url }}" alt="Line chart of monthly website visitors from January to June 2025" width="700" height="404" loading="lazy">
+          </div>
+          <figcaption>The chart this code makes</figcaption>
+        </figure>
       </div>
     </div>
 
@@ -141,13 +202,22 @@ string svg = ChartBuilder.Create()
 string svg = ChartBuilder.Create()
     .Title("Browser Share")
     .AsPie()
+    .Labels("Chrome", "Safari", "Edge", "Other")
     .Series(s => s
-        .Add("Shares", new double[] { 61, 25, 9, 5 }, cfg => cfg
-            .DonutHolePercent(50)
-            .DonutCenter("Browsers")))
+        .Add("Shares", new double[] { 61, 25, 9, 5 }, cfg =>
+        {
+            cfg.DonutHole(0.5);
+            cfg.DonutCenter.Show("Browsers");
+        }))
     .RenderToSvg();
 {% endhighlight %}
         </div>
+        <figure class="feature-output">
+          <div class="output-frame">
+            <img src="{{ '/assets/img/products/chart-donut.svg' | relative_url }}" alt="Donut chart of browser share with the word Browsers in the centre" width="440" height="293" loading="lazy">
+          </div>
+          <figcaption>The chart this code makes</figcaption>
+        </figure>
       </div>
     </div>
 
@@ -217,6 +287,13 @@ chart.AsInteractive().ShowExportMenu().RenderToSvg();
 var dark = baseChart.Fork().Theme(ChartTheme.Dark);
 {% endhighlight %}
         </div>
+        <figure class="feature-output is-pair">
+          <div class="output-frame">
+            <img src="{{ '/assets/img/products/chart-theme-dark.svg' | relative_url }}" alt="Column chart of revenue by quarter in the built-in dark theme" width="560" height="344" loading="lazy">
+            <img src="{{ '/assets/img/products/chart-theme-custom.webp' | relative_url }}" alt="The same column chart in a custom theme with pastel colours and a monospace font" width="560" height="344" loading="lazy">
+          </div>
+          <figcaption>Sample data in the built-in dark theme, and in the custom theme from this code</figcaption>
+        </figure>
       </div>
     </div>
 

@@ -30,9 +30,6 @@ nuget:
   chart: https://www.nuget.org/packages/TerraFluent.Chart.Reporting
   barcode: https://www.nuget.org/packages/TerraFluent.Barcode
 
-plugins:
-  - jekyll-sitemap
-
 markdown: kramdown
 highlighter: rouge
 kramdown:

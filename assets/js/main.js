@@ -25,20 +25,34 @@
   // doesn't instantly close it (plain CSS :hover has no forgiveness here) ---
   document.querySelectorAll(".nav-dropdown").forEach(function (dd) {
     var closeTimer = null;
+    var trigger = dd.querySelector("a");
+    // On phones the panel is always shown inside the menu, so it has no open/closed state.
+    var inline = window.matchMedia("(max-width: 900px)");
+
+    function announce() {
+      if (inline.matches) trigger.removeAttribute("aria-expanded");
+      else trigger.setAttribute("aria-expanded", dd.classList.contains("open") ? "true" : "false");
+    }
+    announce();
+    inline.addEventListener("change", announce);
 
     function open() {
       if (closeTimer) {
         clearTimeout(closeTimer);
         closeTimer = null;
       }
+      dd.classList.remove("dismissed");
       dd.classList.add("open");
+      announce();
     }
 
     function scheduleClose() {
       if (closeTimer) clearTimeout(closeTimer);
       closeTimer = setTimeout(function () {
-        dd.classList.remove("open");
         closeTimer = null;
+        if (dd.matches(":hover, :focus-within")) return;
+        dd.classList.remove("open", "dismissed");
+        announce();
       }, 400);
     }
 
@@ -47,6 +61,14 @@
     dd.addEventListener("focusin", open);
     dd.addEventListener("focusout", function (e) {
       if (!dd.contains(e.relatedTarget)) scheduleClose();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || inline.matches || !dd.classList.contains("open")) return;
+      // Move focus first: focusing the trigger reopens the panel.
+      if (dd.contains(document.activeElement)) trigger.focus();
+      dd.classList.remove("open");
+      dd.classList.add("dismissed");
+      announce();
     });
   });
 

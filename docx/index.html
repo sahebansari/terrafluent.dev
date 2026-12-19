@@ -63,6 +63,40 @@ faq:
     {% include install-row.html package="TerraFluent.Docx.Reporting" %}
   </div>
 
+  <section class="product-output" aria-labelledby="docx-output-title">
+    <div class="section-head section-head-row">
+      <div>
+        <span class="eyebrow">Real output</span>
+        <h2 id="docx-output-title">Word files made with the library</h2>
+        <p>Pages from the sample documents. Open one to see how it is built.</p>
+      </div>
+      <a class="btn btn-ghost" href="{{ '/samples/' | relative_url }}">All samples <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="bento">
+      <article class="shot accent-docx">
+        <div class="shot-media"><img src="{{ '/assets/img/products/docx-sample-market-analysis.webp' | relative_url }}" alt="Top of a Word market analysis with a stacked column chart" width="560" height="415" loading="lazy"></div>
+        <div class="shot-body">
+          <h3><a href="{{ '/docs/docx/samples/' | relative_url }}">Market analysis</a></h3>
+          <p>Charts you can still edit in Word.</p>
+        </div>
+      </article>
+      <article class="shot accent-docx">
+        <div class="shot-media"><img src="{{ '/assets/img/products/docx-sample-invoice.webp' | relative_url }}" alt="Top of a Word invoice with a logo and a styled line-item table" width="560" height="415" loading="lazy"></div>
+        <div class="shot-body">
+          <h3><a href="{{ '/docs/docx/samples/' | relative_url }}">Invoice</a></h3>
+          <p>Styled table, totals and company branding.</p>
+        </div>
+      </article>
+      <article class="shot accent-docx">
+        <div class="shot-media"><img src="{{ '/assets/img/products/docx-sample-annual-report.webp' | relative_url }}" alt="Top of a Word annual report with a logo and a draft watermark" width="560" height="415" loading="lazy"></div>
+        <div class="shot-body">
+          <h3><a href="{{ '/docs/docx/samples/' | relative_url }}">Annual report</a></h3>
+          <p>Headers, footers, contents and a watermark.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <div class="section-head features-head">
     <span class="eyebrow">Capabilities</span>
     <h2 id="docx-features-title">Word document features</h2>
@@ -72,7 +106,7 @@ faq:
   <div class="features">
 
     <!-- Quick start -->
-    <div class="feature">
+    <div class="feature has-output">
       <div class="feature-text">
         <span class="eyebrow">Quick start</span>
         <h3>A complete document in one lambda</h3>
@@ -117,10 +151,16 @@ Document.Create(doc =>
 {% endhighlight %}
         </div>
       </div>
+      <figure class="feature-output is-page">
+        <div class="output-frame">
+          <img src="{{ '/assets/img/products/docx-quick-start.webp' | relative_url }}" alt="Top of the Word page: a Quarterly Report header, an Executive Summary heading and one sentence" width="500" height="200" loading="lazy">
+        </div>
+        <figcaption>Top of the page this code makes, opened in Word</figcaption>
+      </figure>
     </div>
 
     <!-- Tables -->
-    <div class="feature flip">
+    <div class="feature flip has-output">
       <div class="feature-text">
         <span class="eyebrow">Tables</span>
         <h3>Styled tables with a real column model</h3>
@@ -165,6 +205,12 @@ page.Content().Table(table =>
 {% endhighlight %}
         </div>
       </div>
+      <figure class="feature-output">
+        <div class="output-frame">
+          <img src="{{ '/assets/img/products/docx-table.webp' | relative_url }}" alt="Word table with a blue header row and one item, Implementation, $4,500" width="340" height="130" loading="lazy">
+        </div>
+        <figcaption>The table this code makes, opened in Word</figcaption>
+      </figure>
     </div>
 
     <!-- Charts -->
@@ -199,6 +245,12 @@ page.Content().Chart(chart => chart
     .Series("Services", s => s.Bar("Q1", 2.2).Bar("Q2", 2.6).Color(Colors.Orange.L700)));
 {% endhighlight %}
         </div>
+        <figure class="feature-output">
+          <div class="output-frame">
+            <img src="{{ '/assets/img/products/docx-chart.webp' | relative_url }}" alt="Word chart with stacked blue and orange columns for Q1 and Q2" width="471" height="291" loading="lazy">
+          </div>
+          <figcaption>The chart this code makes, opened in Word</figcaption>
+        </figure>
       </div>
     </div>
 
@@ -269,6 +321,12 @@ page.Content().QrCode("WIFI:T:WPA;S:MyNetwork;P:secret123;;", qr => qr
     .Caption("Guest Wi-Fi"));
 {% endhighlight %}
         </div>
+        <figure class="feature-output">
+          <div class="output-frame">
+            <img src="{{ '/assets/img/products/docx-qr.webp' | relative_url }}" alt="A black QR code above a larger blue one captioned Guest Wi-Fi" width="250" height="340" loading="lazy">
+          </div>
+          <figcaption>The QR codes this code makes, opened in Word</figcaption>
+        </figure>
       </div>
     </div>
 
