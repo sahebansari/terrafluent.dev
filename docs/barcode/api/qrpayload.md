@@ -37,7 +37,7 @@ public static class QrPayload
 
 ### <a id="TerraFluent_Barcode_QrPayload_Gs1ResolverDomain"></a> Gs1ResolverDomain
 
-The resolver GS1 runs, used by <a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_ValueTuple_7bSystem_String_System_String_7d_5b_5d_">QrPayload.Gs1DigitalLink</a> when no domain is given.
+The resolver GS1 runs, used by <a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_ValueTuple_System_String_System_String____">QrPayload.Gs1DigitalLink</a> when no domain is given.
 
 ```csharp
 public const string Gs1ResolverDomain = "https://id.gs1.org"
@@ -110,7 +110,7 @@ The address is not a single email address.
 A GS1 Digital Link URI on GS1's resolver (<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1ResolverDomain">QrPayload.Gs1ResolverDomain</a>)
 from an element string with AIs in parentheses, for example
 <code>(01)09501101530003(10)ABC123(17)251231</code>. See
-<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_Uri_System_ValueTuple_7bSystem_String_System_String_7d_5b_5d_">QrPayload.Gs1DigitalLink</a> for the rules.
+<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_Uri_System_ValueTuple_System_String_System_String____">QrPayload.Gs1DigitalLink</a> for the rules.
 
 ```csharp
 public static string Gs1DigitalLink(string elementString)
@@ -128,7 +128,7 @@ public static string Gs1DigitalLink(string elementString)
 
 A GS1 Digital Link URI on GS1's resolver (<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1ResolverDomain">QrPayload.Gs1ResolverDomain</a>)
 from application identifier and data pairs. See
-<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_Uri_System_ValueTuple_7bSystem_String_System_String_7d_5b_5d_">QrPayload.Gs1DigitalLink</a> for the rules.
+<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_Uri_System_ValueTuple_System_String_System_String____">QrPayload.Gs1DigitalLink</a> for the rules.
 
 ```csharp
 public static string Gs1DigitalLink(params (string Ai, string Data)[] elements)
@@ -146,7 +146,7 @@ public static string Gs1DigitalLink(params (string Ai, string Data)[] elements)
 
 A GS1 Digital Link URI on your own <code class="paramref">domain</code>, from an
 element string with AIs in parentheses. See
-<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_Uri_System_ValueTuple_7bSystem_String_System_String_7d_5b_5d_">QrPayload.Gs1DigitalLink</a> for the rules.
+<a href="/docs/barcode/api/qrpayload/#TerraFluent_Barcode_QrPayload_Gs1DigitalLink_System_Uri_System_ValueTuple_System_String_System_String____">QrPayload.Gs1DigitalLink</a> for the rules.
 
 ```csharp
 public static string Gs1DigitalLink(Uri domain, string elementString)

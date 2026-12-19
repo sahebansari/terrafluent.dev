@@ -59,6 +59,9 @@ rewrite_links () {
     -e "s#\]\(${own}([a-z0-9]+)\.md(\#[^)]*)?\)#](/docs/barcode/api/\1/\2)#g" \
     -e "s#href=\"${own}index\.md(\#[^\"]*)?\"#href=\"/docs/barcode/api/\1\"#g" \
     -e "s#href=\"${own}([a-z0-9]+)\.md(\#[^\"]*)?\"#href=\"/docs/barcode/api/\1/\2\"#g" \
+    -e 's#\]\(TerraFluent\.Barcode\.([A-Za-z]+)\.md\\?(\#[^)]*)?\)#](/docs/barcode/api/\L\1\E/\2)#g' \
+    -e ':u' -e 's#(\]\(/docs/barcode/api/[a-z]+/\#[^)\\]*)\\_#\1_#' -e 'tu' \
+    -e 's#_7bSystem_String_System_String_7d_5b_5d_#_System_String_System_String____#g' \
     -e 's#\]\(README\.md\)#](/docs/barcode/introduction/)#g' \
     -e 's#\]\(([a-z0-9-]+)\.md(\#[^)]*)?\)#](/docs/barcode/\1/\2)#g' \
     -e 's#\]\(\.\./images/#](/assets/img/barcode/#g' \

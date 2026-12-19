@@ -24,19 +24,27 @@ description: >-
     <li><strong>No analytics or tracking scripts.</strong> We don't know you visited, and that's fine.</li>
     <li><strong>No cookies.</strong> The site sets a single <code>localStorage</code> key (<code>tf-theme</code>) on your device to remember your light/dark theme choice. It never leaves your browser.</li>
     <li><strong>Self-hosted fonts and assets.</strong> Fonts, styles, and scripts are served from this domain — visiting the site makes no requests to font or CDN providers.</li>
-    <li><strong>One exception:</strong> version badges on the product and releases pages are loaded from <a href="https://shields.io/" target="_blank" rel="noopener">img.shields.io</a>, which sees a standard image request (your IP address and user agent) when those pages load.</li>
+  </ul>
+
+  <h2>Two things load from elsewhere</h2>
+  <p>On these pages your browser makes requests to another service, which sees your IP address and user agent:</p>
+  <ul>
+    <li><strong>Product and releases pages:</strong> version, download and licence badges are images from <a href="https://shields.io/" target="_blank" rel="noopener">img.shields.io</a>.</li>
+    <li><strong>Samples page:</strong> the live HTML report previews are frames loaded from <code>sahebansari.github.io</code>, which is hosted by GitHub Pages.</li>
   </ul>
 
   <h2>What the libraries do</h2>
   <p>
     TerraFluent.Pdf.Reporting, TerraFluent.Html.Reporting, TerraFluent.Docx.Reporting,
-    and TerraFluent.Chart.Reporting collect no telemetry and make no network calls. Your
-    report and chart data stays in your process — output is generated entirely locally.
+    TerraFluent.Chart.Reporting, and TerraFluent.Barcode collect no telemetry and make no
+    network calls. Your report, chart and barcode data stays in your process — output is
+    generated entirely locally.
   </p>
 
   <h2>External services this site links to</h2>
   <p>
     Links to GitHub and NuGet take you to those services, which have their own privacy
-    policies. Nothing on this site sends them data on your behalf before you click.
+    policies. Apart from the badges and previews listed above, nothing on this site
+    contacts another service before you click.
   </p>
 </div>

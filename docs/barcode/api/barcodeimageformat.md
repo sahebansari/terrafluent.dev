@@ -22,8 +22,8 @@ public enum BarcodeImageFormat
 
 #### Extension Methods
 
-[BarcodeImageFormatExtensions.ToFileExtension\(BarcodeImageFormat\)](TerraFluent.Barcode.BarcodeImageFormatExtensions.md\#TerraFluent\_Barcode\_BarcodeImageFormatExtensions\_ToFileExtension\_TerraFluent\_Barcode\_BarcodeImageFormat\_), 
-[BarcodeImageFormatExtensions.ToMimeType\(BarcodeImageFormat\)](TerraFluent.Barcode.BarcodeImageFormatExtensions.md\#TerraFluent\_Barcode\_BarcodeImageFormatExtensions\_ToMimeType\_TerraFluent\_Barcode\_BarcodeImageFormat\_)
+[BarcodeImageFormatExtensions.ToFileExtension\(BarcodeImageFormat\)](/docs/barcode/api/barcodeimageformatextensions/#TerraFluent_Barcode_BarcodeImageFormatExtensions_ToFileExtension_TerraFluent_Barcode_BarcodeImageFormat_), 
+[BarcodeImageFormatExtensions.ToMimeType\(BarcodeImageFormat\)](/docs/barcode/api/barcodeimageformatextensions/#TerraFluent_Barcode_BarcodeImageFormatExtensions_ToMimeType_TerraFluent_Barcode_BarcodeImageFormat_)
 
 ## Fields
 

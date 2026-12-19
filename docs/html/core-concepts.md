@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: "Core Concepts — HTML Report Docs"
-description: "TerraFluent.Html.Reporting is built as three distinct stages, each in its own namespace, connected only by simple data:"
+description: "ReportDocument.RenderHtml() (and its siblings) just calls LayoutEngine.Paginate followed by HtmlReportRenderer.RenderDocumentTo for you. You can call both"
 permalink: /docs/html/core-concepts/
 doc_section: HTML Reporting docs
 doc_section_url: /docs/

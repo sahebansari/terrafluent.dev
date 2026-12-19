@@ -44,7 +44,7 @@ PROSE = ROOT / "_data" / "chart_types.yml"
 SPOKES_YML = ROOT / "_data" / "chart_spokes.yml"
 
 # ---------------------------------------------------------------------------
-# Classification of the 102 upstream cards.
+# Classification of the upstream cards.
 #
 # Card numbers are 1-based and match the "NN — Title" headings in the upstream
 # showcase. `docs` is the "## N." section in docs/chart/chart-types.md the C#
@@ -84,7 +84,7 @@ TYPES: dict[str, dict] = {
 
 FEATURES: dict[str, dict] = {
     "themes-and-fills": {
-        "cards": [15, 16, 73, 75, 32, 33, 34, 66, 67, 68],
+        "cards": [15, 16, 73, 75, 32, 33, 34, 66, 67, 68, 104],
         "title": "Chart Themes and Fills in C# — Dark, Pastel, Vivid, Gradient",
         "h1": "Chart Themes and Fills in C#",
         "nav_title": "Themes and Fills",
@@ -97,7 +97,7 @@ FEATURES: dict[str, dict] = {
         "docs": "/docs/chart/themes-and-styling/",
     },
     "axes-and-scales": {
-        "cards": [22, 26, 44, 61, 62, 82, 102, 23, 69, 77],
+        "cards": [22, 26, 44, 61, 62, 82, 102, 23, 69, 77, 103],
         "title": "Chart Axes and Scales in C# — Log, Date-Time, Secondary Y",
         "h1": "Chart Axes and Scales in C#",
         "nav_title": "Axes and Scales",
@@ -388,7 +388,7 @@ def main() -> int:
         sys.exit(f"ERROR: _data/chart_types.yml has no entry for: {missing_prose}")
 
     written: list[Path] = []
-    spokes = {"types": [], "features": [], "cookbook": None}
+    spokes = {"specimen_count": len(cards), "types": [], "features": [], "cookbook": None}
 
     # ---- type pages --------------------------------------------------------
     for slug, spec in TYPES.items():

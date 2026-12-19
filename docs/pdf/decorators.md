@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: "Decorators — C# PDF Docs"
-description: "Decorators wrap a container slot and modify how its content is drawn. They are chainable and compose from the outside in:"
+description: "Each decorator method returns a new inner IContainer so the chain continues into the decorated area."
 permalink: /docs/pdf/decorators/
 doc_section: PDF Reporting docs
 doc_section_url: /docs/

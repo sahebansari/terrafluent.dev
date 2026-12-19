@@ -14,7 +14,7 @@ Key facts:
 
 ## Docs
 
-- [Documentation index](https://terrafluent.dev/docs/): all guides for all three libraries
+- [Documentation index](https://terrafluent.dev/docs/): every guide for all five packages
 - [Getting started](https://terrafluent.dev/getting-started/): first report in five minutes
 - [PDF Reporting — Getting Started](https://terrafluent.dev/docs/pdf/getting-started/)
 - [PDF Reporting — Layout](https://terrafluent.dev/docs/pdf/layout/): Column, Row, and Table
@@ -126,7 +126,7 @@ One page per chart type — specimen, C# source, and when not to use it.
 - [TerraFluent.Docx.Reporting](https://terrafluent.dev/docx/): C# Word document library, no Office interop
 - [TerraFluent.Chart.Reporting](https://terrafluent.dev/chart/): C# SVG chart library, zero JavaScript required
 - [TerraFluent.Barcode](https://terrafluent.dev/barcode/): C# barcode and QR code generator, PNG/JPEG/SVG, zero dependencies
-- [Live chart showcase](https://terrafluent.dev/chart/showcase/): the gallery index — 26 chart types, 8 feature groups and a cookbook, 102 live SVG specimens across 36 pages
+- [Live chart showcase](https://terrafluent.dev/chart/showcase/): the gallery index — 26 chart types, 8 feature groups and a cookbook, 104 live SVG specimens across 36 pages
 - [Which package do I need?](https://terrafluent.dev/compare/): PDF vs HTML vs DOCX decision guide
 - [Sample output](https://terrafluent.dev/samples/): live rendered reports, Word documents, and runnable PDF samples
 

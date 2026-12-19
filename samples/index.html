@@ -283,16 +283,32 @@ description: >-
   <div class="container">
     <div class="section-head">
       <span class="eyebrow" style="color: var(--accent-chart)">TerraFluent.Chart.Reporting</span>
-      <h2 id="chart-samples-title">102 live chart examples</h2>
+      <h2 id="chart-samples-title">{{ site.data.chart_spokes.specimen_count }} live chart examples</h2>
       <p>
-        Every one of the 26 chart types, themes, and features, rendered as real SVG on
-        one page — hosted right here, no build step required. For the code behind each
+        Every one of the 26 chart types, themes, and features, rendered as real SVG
+        across a gallery of pages — hosted right here, no build step required. For the code behind each
         one, see the <a href="{{ '/docs/chart/chart-types/' | relative_url }}">Chart Types guide</a>,
         or clone the <a href="{{ site.repos.chart }}/tree/master/samples" target="_blank" rel="noopener">sample project</a>
         and run <code>dotnet run --project samples/TerraFluent.Chart.Reporting.Samples</code> locally.
       </p>
       <div class="hero-ctas" style="margin-top: 18px">
         <a class="btn btn-primary" href="{{ '/chart/showcase/' | relative_url }}">View live chart showcase</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="barcode-samples-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" style="color: var(--accent-barcode)">TerraFluent.Barcode</span>
+      <h2 id="barcode-samples-title">Barcode and QR code samples</h2>
+      <p>
+        Twenty symbologies, each drawn by the library's own SVG output. The code behind them
+        is in the <a href="{{ '/docs/barcode/barcode-types/' | relative_url }}">barcode types guide</a>.
+      </p>
+      <div class="hero-ctas" style="margin-top: 18px">
+        <a class="btn btn-primary" href="{{ '/barcode/' | relative_url }}">View the barcode gallery</a>
       </div>
     </div>
   </div>
@@ -308,6 +324,7 @@ description: >-
       <a class="btn btn-ghost" href="{{ site.repos.html }}/tree/main/samples" target="_blank" rel="noopener">HTML sample source</a>
       <a class="btn btn-ghost" href="{{ site.repos.docx }}/tree/master/samples" target="_blank" rel="noopener">DOCX sample source</a>
       <a class="btn btn-ghost" href="{{ site.repos.chart }}/tree/master/samples" target="_blank" rel="noopener">Chart sample source</a>
+      <a class="btn btn-ghost" href="{{ site.repos.barcode }}/tree/main/samples" target="_blank" rel="noopener">Barcode sample source</a>
     </div>
   </div>
 </section>

@@ -8,13 +8,14 @@ description: >-
 faq:
   - q: Is TerraFluent safe to approve as a dependency in a commercial product?
     a: >-
-      All five packages are plain MIT — no dual licensing, no revenue caps, no
-      commercial tier. They declare zero runtime dependencies in their NuGet metadata,
+      All five packages are MIT licensed — no dual licensing, no revenue caps, no
+      commercial tier. TerraFluent.Barcode also carries font outlines under the SIL Open
+      Font License. All five declare zero runtime dependencies in their NuGet metadata,
       so approving them adds no transitive packages to your dependency audit.
   - q: Does TerraFluent make network calls or collect telemetry?
     a: >-
-      No. The libraries are pure document and chart writers — they take your data and
-      write PDF, HTML, DOCX, or SVG bytes. They make no network calls, collect no
+      No. The libraries are pure document, chart and barcode writers — they take your
+      data and write PDF, HTML, DOCX, SVG, PNG or JPEG. They make no network calls, collect no
       telemetry, spawn no processes, and load no native binaries.
   - q: What happens if the maintainer disappears?
     a: >-
@@ -30,7 +31,7 @@ faq:
       constraint early — and open a GitHub issue, as demand is tracked there.
   - q: Is there a paid support tier or SLA?
     a: >-
-      No. Support is public, free, and best-effort through GitHub issues. Security
+      No. Support is public, free, and best-effort through GitHub. Security
       reports get a private channel via GitHub Security Advisories on every repository.
 ---
 
@@ -49,16 +50,16 @@ faq:
 <div class="container prose">
   <h2>Licensing</h2>
   <ul>
-    <li>All five packages are <strong>MIT licensed</strong>, declared as an SPDX license expression in the NuGet package metadata — not a license file you have to lawyer over.</li>
+    <li>All five packages are <strong>MIT licensed</strong>, declared as an SPDX license expression in the NuGet package metadata — not a license file you have to lawyer over. TerraFluent.Barcode declares <code>MIT AND OFL-1.1</code>, because its human-readable text uses outlines from the JetBrains Mono font.</li>
     <li>No dual licensing, no community/commercial split, no revenue thresholds, no page limits, no watermarks. Commercial and closed-source use is unrestricted.</li>
     <li>License texts: <a href="{{ site.repos.pdf }}/blob/main/LICENSE" target="_blank" rel="noopener">Pdf</a> · <a href="{{ site.repos.html }}/blob/master/LICENSE" target="_blank" rel="noopener">Html</a> · <a href="{{ site.repos.docx }}/blob/master/LICENSE.txt" target="_blank" rel="noopener">Docx</a> · <a href="{{ site.repos.chart }}/blob/master/LICENSE" target="_blank" rel="noopener">Chart</a> · <a href="{{ site.repos.barcode }}/blob/main/LICENSE" target="_blank" rel="noopener">Barcode</a>.</li>
   </ul>
 
   <h2>Supply chain</h2>
   <ul>
-    <li><strong>Zero runtime dependencies.</strong> Each package's nuspec declares empty dependency groups — nothing transitive enters your build. Check for yourself on the NuGet pages: <a href="{{ site.nuget.pdf }}" target="_blank" rel="noopener">Pdf</a> · <a href="{{ site.nuget.html }}" target="_blank" rel="noopener">Html</a> · <a href="{{ site.nuget.docx }}" target="_blank" rel="noopener">Docx</a> · <a href="{{ site.nuget.chart }}" target="_blank" rel="noopener">Chart</a>.</li>
+    <li><strong>Zero runtime dependencies.</strong> Each of the five core packages' nuspecs declares empty dependency groups — nothing transitive enters your build. Check for yourself on the NuGet pages: <a href="{{ site.nuget.pdf }}" target="_blank" rel="noopener">Pdf</a> · <a href="{{ site.nuget.html }}" target="_blank" rel="noopener">Html</a> · <a href="{{ site.nuget.docx }}" target="_blank" rel="noopener">Docx</a> · <a href="{{ site.nuget.chart }}" target="_blank" rel="noopener">Chart</a> · <a href="{{ site.nuget.barcode }}" target="_blank" rel="noopener">Barcode</a>. Barcode's optional add-on packages (ASP.NET Core, MCP server, reader) are separate and outside this statement.</li>
     <li><strong>100% managed code.</strong> No native binaries, no headless browser, no Office automation — nothing platform-specific to scan or approve.</li>
-    <li><strong>Public source with repository metadata.</strong> Every package embeds its GitHub repository URL in the NuGet metadata; the Html and Docx packages also embed the exact source commit each version was built from.</li>
+    <li><strong>Public source with repository metadata.</strong> Every package embeds its GitHub repository URL and the exact source commit it was built from in its NuGet metadata.</li>
     <li><strong>CI on every repository.</strong> Each repo builds and tests on GitHub Actions before release — the PDF engine runs its test suite across .NET 8, 9, and 10.</li>
   </ul>
 
@@ -119,7 +120,7 @@ faq:
     <li><strong>No PDF/A or PDF/UA conformance.</strong> PDF output is standard PDF 1.7 without archival metadata or tagged accessibility structure. If you need it, <a href="{{ site.repos.pdf }}/issues" target="_blank" rel="noopener">open an issue</a> — demand is tracked publicly.</li>
     <li><strong>No HTML-to-PDF conversion.</strong> The PDF engine is code-first; it does not render existing HTML. (The <a href="{{ '/compare/' | relative_url }}">compare page</a> explains when to pick which package.)</li>
     <li><strong>No visual template designer.</strong> Documents are defined in fluent C#, versioned with your code — there is no drag-and-drop designer or template marketplace.</li>
-    <li><strong>No paid support or SLA.</strong> Support is public and best-effort via <a href="{{ '/support/' | relative_url }}">GitHub issues</a>.</li>
+    <li><strong>No paid support or SLA.</strong> Support is public and best-effort via <a href="{{ '/support/' | relative_url }}">GitHub</a>.</li>
   </ul>
 
   <h2>Project continuity</h2>

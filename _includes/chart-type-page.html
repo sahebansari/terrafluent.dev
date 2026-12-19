@@ -24,7 +24,10 @@
   {{ include.specimen }}
 
   <section class="type-when">
-    <h2>When to use a {{ t.nav_title | downcase }}</h2>
+    {%- comment -%} Lower-case for mid-sentence, but keep acronyms and proper names. {%- endcomment -%}
+    {%- assign chart_name = t.nav_title | downcase | replace: 'ohlc', 'OHLC' | replace: 'gantt', 'Gantt' | replace: 'sankey', 'Sankey' %}
+    {%- assign initial = chart_name | slice: 0 | downcase %}
+    <h2>When to use {% case initial %}{% when 'a', 'e', 'i', 'o' %}an{% else %}a{% endcase %} {{ chart_name }}</h2>
     <div class="when-grid">
       <div class="when-col when-use">
         <h3>Reach for it when</h3>

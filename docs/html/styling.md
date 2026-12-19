@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: "Styling — HTML Report Docs"
-description: "TextStyle is the immutable style record behind every text-bearing element (Paragraph, Heading, PageNumberText, list items, table cells). TextStyle.Default"
+description: "Call style.With(...) to derive a modified copy - every property above has a matching nullable parameter, so style.With(fontSizePx: 18) changes only the"
 permalink: /docs/html/styling/
 doc_section: HTML Reporting docs
 doc_section_url: /docs/
