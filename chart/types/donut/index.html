@@ -37,7 +37,7 @@ generated_by: scripts/split_showcase.py
               #pc-18 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-18 .grid-line     { stroke-width: 1; fill: none; }
               #pc-18 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-18 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-18 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-18 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-18 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-18 .data-point:hover .tooltip-bg,
@@ -57,9 +57,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-18 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-18 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-18 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-18 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-18 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-18 .data-point:focus { outline: none; }
@@ -101,28 +101,28 @@ generated_by: scripts/split_showcase.py
             <text x="230.8" y="187.9" text-anchor="middle" class="data-label" style="fill:#333333">22%</text>
             <text x="304.9" y="122.6" text-anchor="middle" class="data-label" style="fill:#333333">8%</text>
             <g id="pc-18-clip-tips">
-            <g class="data-point">
+            <g class="data-point" data-di="0" data-raw="42" data-val="42" data-name="Revenue %" data-color="#4E79A7" data-ax="400.5" data-ay="210.4" data-xlabel="North America">
               <path d="M332.00,228.00 L332.00,119.20 A108.80,108.80 0 0,1 384.41,323.34 Z" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="322.3" y="175.4" width="156.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="394.5,203.4 406.5,203.4 400.5,210.4"/>
               <rect class="tooltip-bullet" x="332.3" y="185.4" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="346.3" y="193.4" text-anchor="start">North America: 42</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="1" data-raw="28" data-val="28" data-name="Revenue %" data-color="#F28E2B" data-ax="306.0" data-ay="293.8" data-xlabel="Europe">
               <path d="M332.00,228.00 L384.41,323.34 A108.80,108.80 0 0,1 228.53,261.62 Z" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="253.0" y="258.8" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="300.0,286.8 312.0,286.8 306.0,293.8"/>
               <rect class="tooltip-bullet" x="263.0" y="268.8" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="277.0" y="276.8" text-anchor="start">Europe: 28</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="2" data-raw="22" data-val="22" data-name="Revenue %" data-color="#E15759" data-ax="266.2" data-ay="202.0" data-xlabel="Asia-Pacific">
               <path d="M332.00,228.00 L228.53,261.62 A108.80,108.80 0 0,1 279.59,132.66 Z" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="191.6" y="167.0" width="149.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="260.2,195.0 272.2,195.0 266.2,202.0"/>
               <rect class="tooltip-bullet" x="201.6" y="177.0" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="215.6" y="185.0" text-anchor="start">Asia-Pacific: 22</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="3" data-raw="8" data-val="8" data-name="Revenue %" data-color="#76B7B2" data-ax="314.4" data-ay="159.5" data-xlabel="Rest of World">
               <path d="M332.00,228.00 L279.59,132.66 A108.80,108.80 0 0,1 332.00,119.20 Z" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="239.8" y="124.5" width="149.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="308.4,152.5 320.4,152.5 314.4,159.5"/>
@@ -168,7 +168,7 @@ generated_by: scripts/split_showcase.py
               #pc-37 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-37 .grid-line     { stroke-width: 1; fill: none; }
               #pc-37 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-37 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-37 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-37 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-37 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-37 .data-point:hover .tooltip-bg,
@@ -188,9 +188,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-37 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-37 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-37 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-37 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-37 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-37 .data-point:focus { outline: none; }
@@ -236,28 +236,28 @@ generated_by: scripts/split_showcase.py
             <path d="M305.9,126.9 L317.6,104.7 L312.6,104.7" fill="none" stroke="#333333" stroke-width="0.9" opacity="0.5"/>
             <text x="298.7" y="104.7" text-anchor="middle" class="data-label" style="fill:#333333;font-size:11px">10%</text>
             <g id="pc-37-clip-tips">
-            <g class="data-point">
+            <g class="data-point" data-di="0" data-raw="45" data-val="45" data-name="Deployment Mix" data-color="#4E79A7" data-ax="417.0" data-ay="226.1" data-xlabel="Cloud">
               <path d="M342.00,238.00 L342.00,121.20 A116.80,116.80 0 0,1 378.09,349.08 Z" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="364.0" y="191.1" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="411.0,219.1 423.0,219.1 417.0,226.1"/>
               <rect class="tooltip-bullet" x="374.0" y="201.1" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="388.0" y="209.1" text-anchor="start">Cloud: 45%</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="1" data-raw="25" data-val="25" data-name="Deployment Mix" data-color="#F28E2B" data-ax="307.5" data-ay="305.6" data-xlabel="On-Premise">
               <path d="M342.00,238.00 L378.09,349.08 A116.80,116.80 0 0,1 230.92,274.09 Z" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="236.5" y="270.6" width="142.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="301.5,298.6 313.5,298.6 307.5,305.6"/>
               <rect class="tooltip-bullet" x="246.5" y="280.6" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="260.5" y="288.6" text-anchor="start">On-Premise: 25%</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="2" data-raw="20" data-val="20" data-name="Deployment Mix" data-color="#E15759" data-ax="269.8" data-ay="214.5" data-xlabel="Hybrid">
               <path d="M342.00,238.00 L230.92,274.09 A116.80,116.80 0 0,1 273.35,143.51 Z" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="213.2" y="179.5" width="113.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="263.8,207.5 275.8,207.5 269.8,214.5"/>
               <rect class="tooltip-bullet" x="223.2" y="189.5" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="237.2" y="197.5" text-anchor="start">Hybrid: 20%</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="3" data-raw="10" data-val="10" data-name="Deployment Mix" data-color="#76B7B2" data-ax="318.5" data-ay="165.8" data-xlabel="Managed Service">
               <path d="M342.00,238.00 L273.35,143.51 A116.80,116.80 0 0,1 342.00,121.20 Z" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="229.5" y="130.8" width="178.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="312.5,158.8 324.5,158.8 318.5,165.8"/>
@@ -303,7 +303,7 @@ generated_by: scripts/split_showcase.py
               #pc-38 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-38 .grid-line     { stroke-width: 1; fill: none; }
               #pc-38 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-38 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-38 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-38 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-38 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-38 .data-point:hover .tooltip-bg,
@@ -323,9 +323,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-38 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-38 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-38 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-38 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-38 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-38 .data-point:focus { outline: none; }
@@ -376,35 +376,35 @@ generated_by: scripts/split_showcase.py
             <text x="324.6" y="98.2" text-anchor="middle" class="data-label" style="fill:#333333;font-size:11px">$5.77k</text>
             </g>
             <g id="pc-38-clip-tips">
-            <g class="data-point">
+            <g class="data-point" data-di="0" data-raw="485" data-val="485" data-name="Sales" data-color="#4E79A7" data-ax="426.8" data-ay="216.5" data-xlabel="Software">
               <path d="M352.00,248.00 L352.00,123.20 A124.80,124.80 0 0,1 441.31,335.17 Z" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="355.8" y="181.5" width="142.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="420.8,209.5 432.8,209.5 426.8,216.5"/>
               <rect class="tooltip-bullet" x="365.8" y="191.5" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="379.8" y="199.5" text-anchor="start">Software: $485k</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="1" data-raw="320" data-val="320" data-name="Sales" data-color="#F28E2B" data-ax="354.0" data-ay="329.1" data-xlabel="Hardware">
               <path d="M352.00,248.00 L441.31,335.17 A124.80,124.80 0 0,1 267.01,339.39 Z" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="283.0" y="294.1" width="142.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="348.0,322.1 360.0,322.1 354.0,329.1"/>
               <rect class="tooltip-bullet" x="293.0" y="304.1" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="307.0" y="312.1" text-anchor="start">Hardware: $320k</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="2" data-raw="275" data-val="275" data-name="Sales" data-color="#E15759" data-ax="271.9" data-ay="260.7" data-xlabel="Services">
               <path d="M352.00,248.00 L267.01,339.39 A124.80,124.80 0 0,1 242.93,187.35 Z" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="200.9" y="225.7" width="142.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="265.9,253.7 277.9,253.7 271.9,260.7"/>
               <rect class="tooltip-bullet" x="210.9" y="235.7" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="224.9" y="243.7" text-anchor="start">Services: $275k</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="3" data-raw="145" data-val="145" data-name="Sales" data-color="#76B7B2" data-ax="298.9" data-ay="186.6" data-xlabel="Support">
               <path d="M352.00,248.00 L242.93,187.35 A124.80,124.80 0 0,1 307.75,131.31 Z" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="231.5" y="151.6" width="134.8" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="292.9,179.6 304.9,179.6 298.9,186.6"/>
               <rect class="tooltip-bullet" x="241.5" y="161.6" width="8" height="8" rx="2" fill="#76B7B2"/>
               <text class="tooltip-text" x="255.5" y="169.6" text-anchor="start">Support: $145k</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="4" data-raw="75" data-val="75" data-name="Sales" data-color="#59A14F" data-ax="337.4" data-ay="168.2" data-xlabel="Training">
               <path d="M352.00,248.00 L307.75,131.31 A124.80,124.80 0 0,1 352.00,123.20 Z" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="270.0" y="133.2" width="134.8" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="331.4,161.2 343.4,161.2 337.4,168.2"/>
@@ -424,6 +424,37 @@ generated_by: scripts/split_showcase.py
             <text class="legend-label" x="501.4" y="454.0" fill="#333333">Training</text>
             <script type="text/javascript">
             //<![CDATA[
+          
+              // Where dots are closer together than their hover areas, the one nearest to the mouse reacts.
+              (function() {
+                var svg = document.currentScript ? document.currentScript.closest('svg') : null;
+                if (!svg) { var sc = document.querySelectorAll('svg script'); svg = sc.length ? sc[sc.length-1].closest('svg') : null; }
+                if (!svg) return;
+                var off = [];
+                // Taken out of the layout rather than of pointer-events: only then do browsers look again at
+                // what is under a mouse that has stopped.
+                function restore() {
+                  off.forEach(function(c) { c.style.display = ''; });
+                  off = [];
+                }
+                function isDot(el) { return el.tagName === 'circle' && el.classList.contains('hit-area'); }
+                svg.addEventListener('mousemove', function(e) {
+                  if (!off.length && !isDot(e.target)) return;
+                  restore();
+                  var best = null, min = 0, dots = [];
+                  document.elementsFromPoint(e.clientX, e.clientY).forEach(function(el) {
+                    if (!isDot(el) || !svg.contains(el)) return;
+                    var b = el.getBoundingClientRect();
+                    var dx = e.clientX - b.left - b.width / 2, dy = e.clientY - b.top - b.height / 2;
+                    var d = dx * dx + dy * dy;
+                    dots.push(el);
+                    if (!best || d < min) { min = d; best = el; }
+                  });
+                  off = dots.filter(function(el) { return el !== best; });
+                  off.forEach(function(c) { c.style.display = 'none'; });
+                });
+                svg.addEventListener('mouseleave', restore);
+              })();
           
               (function() {
                 var svg = document.currentScript ? document.currentScript.closest('svg') : null;

@@ -12,7 +12,7 @@ services, roughly in order of impact. Verified against GitHub and nuget.org on 2
 2. **Barcode repo** — no CODE_OF_CONDUCT.md.
 3. **GitHub Discussions** — on for Pdf, Html and Docx (/support/ links them); off for
    Chart and Barcode. Add them to /support/ if enabled.
-4. **Chart 2.1.0 `projectUrl`** still points at GitHub, not
+4. **Chart 2.3.0 `projectUrl`** still points at GitHub, not
    `https://terrafluent.dev/chart/`. The other four point at the site.
 5. **Reserve the `TerraFluent.` package ID prefix** on nuget.org
    (<https://learn.microsoft.com/en-us/nuget/nuget-org/id-prefix-reservation>).

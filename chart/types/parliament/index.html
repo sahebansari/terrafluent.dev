@@ -37,7 +37,7 @@ generated_by: scripts/split_showcase.py
               #pc-62 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-62 .grid-line     { stroke-width: 1; fill: none; }
               #pc-62 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-62 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-62 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-62 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-62 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-62 .data-point:hover .tooltip-bg,
@@ -57,9 +57,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-62 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-62 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-62 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-62 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-62 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-62 .data-point:focus { outline: none; }
@@ -424,12 +424,14 @@ generated_by: scripts/split_showcase.py
               var svgIdLocal = svg.id;
               var vb = svg.viewBox ? svg.viewBox.baseVal : null;
               var svgW = (vb && vb.width)  ? vb.width  : (svg.clientWidth  || 760);
+              var bgColor = "rgba(51,51,51,0.88)";
+              var txtColor = "#FFFFFF";
           
               // ── Tooltip DOM ──────────────────────────────────────
               var tip = document.createElementNS('http://www.w3.org/2000/svg', 'g');
               tip.style.pointerEvents = 'none';
               tip.style.opacity = '0';
-             tip.style.transition = 'opacity 0.1s';
+             tip.style.transition = 'opacity 0.15s';
               svg.appendChild(tip);
               var tipBgEl  = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
               var tipDotEl = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
@@ -438,18 +440,18 @@ generated_by: scripts/split_showcase.py
               tipLine1.style.pointerEvents = 'none';
              tipLine1.setAttribute('font-size', '13');
               tipLine1.setAttribute('font-weight', '600');
-             tipLine1.setAttribute('fill', '#FFFFFF');
+              tipLine1.setAttribute('fill', txtColor);
               tipLine2.style.pointerEvents = 'none';
              tipLine2.setAttribute('font-size', '12');
-             tipLine2.setAttribute('fill', '#FFFFFF');
+              tipLine2.setAttribute('fill', txtColor);
               tipLine2.setAttribute('fill-opacity', '0.78');
               tip.appendChild(tipBgEl); tip.appendChild(tipDotEl);
               tip.appendChild(tipLine1); tip.appendChild(tipLine2);
           
-             var line1Fmt = '{label}';
-             var line2Fmt = 'Representatives: {value}';
+              var line1Fmt = "{label}";
+              var line2Fmt = "Representatives: {value}";
               function applyFmt(fmt, lbl, val) {
-                return fmt.replace('{label}', lbl).replace('{value}', val);
+                return fmt.replace(/\{label\}|\{value\}/g, function(m) { return m === '{label}' ? lbl : val; });
               }
           
               // moveTip: auto-fits width via getComputedTextLength
@@ -465,7 +467,7 @@ generated_by: scripts/split_showcase.py
                 tipBgEl.setAttribute('x', bx); tipBgEl.setAttribute('y', by);
                 tipBgEl.setAttribute('width', boxW); tipBgEl.setAttribute('height', boxH);
                tipBgEl.setAttribute('rx', '4');
-               tipBgEl.setAttribute('fill', 'rgba(51,51,51,0.88)');
+                tipBgEl.setAttribute('fill', bgColor);
                tipBgEl.style.filter = 'drop-shadow(0 2px 6px rgba(0,0,0,0.28))';
                tipDotEl.setAttribute('cx', bx + hPad + dotR);
                tipDotEl.setAttribute('cy', by + 17.5);
@@ -520,6 +522,37 @@ generated_by: scripts/split_showcase.py
             </g>
             <script type="text/javascript">
             //<![CDATA[
+          
+              // Where dots are closer together than their hover areas, the one nearest to the mouse reacts.
+              (function() {
+                var svg = document.currentScript ? document.currentScript.closest('svg') : null;
+                if (!svg) { var sc = document.querySelectorAll('svg script'); svg = sc.length ? sc[sc.length-1].closest('svg') : null; }
+                if (!svg) return;
+                var off = [];
+                // Taken out of the layout rather than of pointer-events: only then do browsers look again at
+                // what is under a mouse that has stopped.
+                function restore() {
+                  off.forEach(function(c) { c.style.display = ''; });
+                  off = [];
+                }
+                function isDot(el) { return el.tagName === 'circle' && el.classList.contains('hit-area'); }
+                svg.addEventListener('mousemove', function(e) {
+                  if (!off.length && !isDot(e.target)) return;
+                  restore();
+                  var best = null, min = 0, dots = [];
+                  document.elementsFromPoint(e.clientX, e.clientY).forEach(function(el) {
+                    if (!isDot(el) || !svg.contains(el)) return;
+                    var b = el.getBoundingClientRect();
+                    var dx = e.clientX - b.left - b.width / 2, dy = e.clientY - b.top - b.height / 2;
+                    var d = dx * dx + dy * dy;
+                    dots.push(el);
+                    if (!best || d < min) { min = d; best = el; }
+                  });
+                  off = dots.filter(function(el) { return el !== best; });
+                  off.forEach(function(c) { c.style.display = 'none'; });
+                });
+                svg.addEventListener('mouseleave', restore);
+              })();
           
               (function() {
                 var svg = document.currentScript ? document.currentScript.closest('svg') : null;

@@ -117,7 +117,7 @@ generated_by: scripts/split_showcase.py
   <div class="spec-frame">
 <svg id="pc-90" xmlns="http://www.w3.org/2000/svg" width="700" height="400" viewBox="0 0 700 400" role="img" lang="de" xml:lang="de" aria-labelledby="pc-90-title" aria-describedby="pc-90-desc">
             <title id="pc-90-title">Umsatz nach Quartal — Culture(&quot;de-DE&quot;) — Achsenbeschriftungen im deutschen Zahlenformat</title>
-            <desc id="pc-90-desc">Umsatz nach Quartal — Culture(&quot;de-DE&quot;) — Achsenbeschriftungen im deutschen Zahlenformat — Series: Produkt A, Trend. Categories: Q1, Q2, Q3, Q4. Values range from 1.2k to 1.7k.</desc>
+            <desc id="pc-90-desc">Umsatz nach Quartal — Culture(&quot;de-DE&quot;) — Achsenbeschriftungen im deutschen Zahlenformat — Series: Produkt A, Trend. Categories: Q1, Q2, Q3, Q4. Values range from 1,2k to 1,7k.</desc>
             <style>
               #pc-90 text           { font-family: Inter, 'Helvetica Neue', Arial, sans-serif; }
               #pc-90 .chart-title   { font: bold 16px Inter, 'Helvetica Neue', Arial, sans-serif; fill: #333333; }
@@ -304,7 +304,7 @@ generated_by: scripts/split_showcase.py
               #pc-78 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-78 .grid-line     { stroke-width: 1; fill: none; }
               #pc-78 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-78 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-78 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-78 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-78 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-78 .data-point:hover .tooltip-bg,
@@ -324,9 +324,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-78 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-78 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-78 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-78 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-78 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-78 .data-point:focus { outline: none; }
@@ -396,108 +396,108 @@ generated_by: scripts/split_showcase.py
             <circle cx="536.5" cy="324.0" r="4.0" fill="#FFFFFF" stroke="#E15759" stroke-width="2.0"/>
             <circle cx="637.5" cy="161.6" r="4.0" fill="#FFFFFF" stroke="#E15759" stroke-width="2.0"/>
             <g id="pc-78-clip-tips">
-            <g class="data-point" data-di="0" data-val="20" data-name="Break (gap)" data-color="#4E79A7" data-ax="132.5" data-ay="257.6" data-xlabel="Jan">
+            <g class="data-point" data-di="0" data-raw="20" data-val="20" data-name="Break (gap)" data-color="#4E79A7" data-ax="132.5" data-ay="257.6" data-xlabel="Jan">
               <rect class="hover-band" x="82.0" y="92.0" width="101.0" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="132.5" cy="277.6" r="8" class="hit-area" stroke="none"/>
+              <circle cx="132.5" cy="277.6" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="132.5" y1="92.0" x2="132.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="61.5" y="222.6" width="142.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="126.5,250.6 138.5,250.6 132.5,257.6"/>
               <rect class="tooltip-bullet" x="71.5" y="232.6" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="85.5" y="240.6" text-anchor="start">Break (gap): 20</text>
             </g>
-            <g class="data-point" data-di="3" data-val="60" data-name="Break (gap)" data-color="#4E79A7" data-ax="435.5" data-ay="164.8" data-xlabel="Apr">
+            <g class="data-point" data-di="3" data-raw="60" data-val="60" data-name="Break (gap)" data-color="#4E79A7" data-ax="435.5" data-ay="164.8" data-xlabel="Apr">
               <rect class="hover-band" x="385.0" y="92.0" width="101.0" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="435.5" cy="184.8" r="8" class="hit-area" stroke="none"/>
+              <circle cx="435.5" cy="184.8" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="435.5" y1="92.0" x2="435.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="364.5" y="129.8" width="142.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="429.5,157.8 441.5,157.8 435.5,164.8"/>
               <rect class="tooltip-bullet" x="374.5" y="139.8" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="388.5" y="147.8" text-anchor="start">Break (gap): 60</text>
             </g>
-            <g class="data-point" data-di="5" data-val="90" data-name="Break (gap)" data-color="#4E79A7" data-ax="637.5" data-ay="95.2" data-xlabel="Jun">
+            <g class="data-point" data-di="5" data-raw="90" data-val="90" data-name="Break (gap)" data-color="#4E79A7" data-ax="637.5" data-ay="95.2" data-xlabel="Jun">
               <rect class="hover-band" x="587.0" y="92.0" width="101.0" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="637.5" cy="115.2" r="8" class="hit-area" stroke="none"/>
+              <circle cx="637.5" cy="115.2" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="637.5" y1="92.0" x2="637.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="566.5" y="60.2" width="142.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="631.5,88.2 643.5,88.2 637.5,95.2"/>
               <rect class="tooltip-bullet" x="576.5" y="70.2" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="590.5" y="78.2" text-anchor="start">Break (gap): 90</text>
             </g>
-            <g class="data-point" data-di="0" data-val="30" data-name="Connect (bridge)" data-color="#F28E2B" data-ax="132.5" data-ay="234.4" data-xlabel="Jan">
+            <g class="data-point" data-di="0" data-raw="30" data-val="30" data-name="Connect (bridge)" data-color="#F28E2B" data-ax="132.5" data-ay="234.4" data-xlabel="Jan">
               <rect class="hover-band" x="82.0" y="92.0" width="101.0" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="132.5" cy="254.4" r="8" class="hit-area" stroke="none"/>
+              <circle cx="132.5" cy="254.4" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="132.5" y1="92.0" x2="132.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="43.5" y="199.4" width="178.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="126.5,227.4 138.5,227.4 132.5,234.4"/>
               <rect class="tooltip-bullet" x="53.5" y="209.4" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="67.5" y="217.4" text-anchor="start">Connect (bridge): 30</text>
             </g>
-            <g class="data-point" data-di="3" data-val="70" data-name="Connect (bridge)" data-color="#F28E2B" data-ax="435.5" data-ay="141.6" data-xlabel="Apr">
+            <g class="data-point" data-di="3" data-raw="70" data-val="70" data-name="Connect (bridge)" data-color="#F28E2B" data-ax="435.5" data-ay="141.6" data-xlabel="Apr">
               <rect class="hover-band" x="385.0" y="92.0" width="101.0" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="435.5" cy="161.6" r="8" class="hit-area" stroke="none"/>
+              <circle cx="435.5" cy="161.6" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="435.5" y1="92.0" x2="435.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="346.5" y="106.6" width="178.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="429.5,134.6 441.5,134.6 435.5,141.6"/>
               <rect class="tooltip-bullet" x="356.5" y="116.6" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="370.5" y="124.6" text-anchor="start">Connect (bridge): 70</text>
             </g>
-            <g class="data-point" data-di="5" data-val="80" data-name="Connect (bridge)" data-color="#F28E2B" data-ax="637.5" data-ay="118.4" data-xlabel="Jun">
+            <g class="data-point" data-di="5" data-raw="80" data-val="80" data-name="Connect (bridge)" data-color="#F28E2B" data-ax="637.5" data-ay="118.4" data-xlabel="Jun">
               <rect class="hover-band" x="587.0" y="92.0" width="101.0" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="637.5" cy="138.4" r="8" class="hit-area" stroke="none"/>
+              <circle cx="637.5" cy="138.4" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="637.5" y1="92.0" x2="637.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="540.0" y="83.4" width="178.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="631.5,111.4 643.5,111.4 637.5,118.4"/>
               <rect class="tooltip-bullet" x="550.0" y="93.4" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="564.0" y="101.4" text-anchor="start">Connect (bridge): 80</text>
             </g>
-            <g class="data-point" data-di="0" data-val="10" data-name="Zero (baseline)" data-color="#E15759" data-ax="132.5" data-ay="280.8" data-xlabel="Jan">
+            <g class="data-point" data-di="0" data-raw="10" data-val="10" data-name="Zero (baseline)" data-color="#E15759" data-ax="132.5" data-ay="280.8" data-xlabel="Jan">
               <rect class="hover-band" x="82.0" y="92.0" width="101.0" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="132.5" cy="300.8" r="8" class="hit-area" stroke="none"/>
+              <circle cx="132.5" cy="300.8" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="132.5" y1="92.0" x2="132.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="47.1" y="245.8" width="170.8" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="126.5,273.8 138.5,273.8 132.5,280.8"/>
               <rect class="tooltip-bullet" x="57.1" y="255.8" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="71.1" y="263.8" text-anchor="start">Zero (baseline): 10</text>
             </g>
-            <g class="data-point" data-di="1" data-val="0" data-name="Zero (baseline)" data-color="#E15759" data-ax="233.5" data-ay="304.0" data-xlabel="Feb">
+            <g class="data-point" data-di="1" data-raw="0" data-val="0" data-name="Zero (baseline)" data-color="#E15759" data-ax="233.5" data-ay="304.0" data-xlabel="Feb">
               <rect class="hover-band" x="183.0" y="92.0" width="101.0" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="233.5" cy="324.0" r="8" class="hit-area" stroke="none"/>
+              <circle cx="233.5" cy="324.0" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="233.5" y1="92.0" x2="233.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="151.7" y="269.0" width="163.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="227.5,297.0 239.5,297.0 233.5,304.0"/>
               <rect class="tooltip-bullet" x="161.7" y="279.0" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="175.7" y="287.0" text-anchor="start">Zero (baseline): 0</text>
             </g>
-            <g class="data-point" data-di="2" data-val="0" data-name="Zero (baseline)" data-color="#E15759" data-ax="334.5" data-ay="304.0" data-xlabel="Mar">
+            <g class="data-point" data-di="2" data-raw="0" data-val="0" data-name="Zero (baseline)" data-color="#E15759" data-ax="334.5" data-ay="304.0" data-xlabel="Mar">
               <rect class="hover-band" x="284.0" y="92.0" width="101.0" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="334.5" cy="324.0" r="8" class="hit-area" stroke="none"/>
+              <circle cx="334.5" cy="324.0" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="334.5" y1="92.0" x2="334.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="252.7" y="269.0" width="163.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="328.5,297.0 340.5,297.0 334.5,304.0"/>
               <rect class="tooltip-bullet" x="262.7" y="279.0" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="276.7" y="287.0" text-anchor="start">Zero (baseline): 0</text>
             </g>
-            <g class="data-point" data-di="3" data-val="50" data-name="Zero (baseline)" data-color="#E15759" data-ax="435.5" data-ay="188.0" data-xlabel="Apr">
+            <g class="data-point" data-di="3" data-raw="50" data-val="50" data-name="Zero (baseline)" data-color="#E15759" data-ax="435.5" data-ay="188.0" data-xlabel="Apr">
               <rect class="hover-band" x="385.0" y="92.0" width="101.0" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="435.5" cy="208.0" r="8" class="hit-area" stroke="none"/>
+              <circle cx="435.5" cy="208.0" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="435.5" y1="92.0" x2="435.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="350.1" y="153.0" width="170.8" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="429.5,181.0 441.5,181.0 435.5,188.0"/>
               <rect class="tooltip-bullet" x="360.1" y="163.0" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="374.1" y="171.0" text-anchor="start">Zero (baseline): 50</text>
             </g>
-            <g class="data-point" data-di="4" data-val="0" data-name="Zero (baseline)" data-color="#E15759" data-ax="536.5" data-ay="304.0" data-xlabel="May">
+            <g class="data-point" data-di="4" data-raw="0" data-val="0" data-name="Zero (baseline)" data-color="#E15759" data-ax="536.5" data-ay="304.0" data-xlabel="May">
               <rect class="hover-band" x="486.0" y="92.0" width="101.0" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="536.5" cy="324.0" r="8" class="hit-area" stroke="none"/>
+              <circle cx="536.5" cy="324.0" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="536.5" y1="92.0" x2="536.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="454.7" y="269.0" width="163.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="530.5,297.0 542.5,297.0 536.5,304.0"/>
               <rect class="tooltip-bullet" x="464.7" y="279.0" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="478.7" y="287.0" text-anchor="start">Zero (baseline): 0</text>
             </g>
-            <g class="data-point" data-di="5" data-val="70" data-name="Zero (baseline)" data-color="#E15759" data-ax="637.5" data-ay="141.6" data-xlabel="Jun">
+            <g class="data-point" data-di="5" data-raw="70" data-val="70" data-name="Zero (baseline)" data-color="#E15759" data-ax="637.5" data-ay="141.6" data-xlabel="Jun">
               <rect class="hover-band" x="587.0" y="92.0" width="101.0" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="637.5" cy="161.6" r="8" class="hit-area" stroke="none"/>
+              <circle cx="637.5" cy="161.6" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="637.5" y1="92.0" x2="637.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="547.2" y="106.6" width="170.8" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="631.5,134.6 643.5,134.6 637.5,141.6"/>

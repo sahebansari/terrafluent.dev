@@ -37,7 +37,7 @@ generated_by: scripts/split_showcase.py
               #pc-67 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-67 .grid-line     { stroke-width: 1; fill: none; }
               #pc-67 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-67 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-67 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-67 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-67 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-67 .data-point:hover .tooltip-bg,
@@ -57,9 +57,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-67 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-67 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-67 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-67 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-67 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-67 .data-point:focus { outline: none; }
@@ -136,7 +136,7 @@ generated_by: scripts/split_showcase.py
             <line x1="568.4" y1="136.1" x2="621.1" y2="136.1" stroke="#F28E2B" stroke-width="2.0"/>
             <line x1="568.4" y1="161.6" x2="621.1" y2="161.6" stroke="#F28E2B" stroke-width="2.0"/>
             <g id="pc-67-clip-tips">
-            <g class="data-point" data-di="0" data-val="62" data-name="Yield" data-color="#4E79A7" data-ax="155.2" data-ay="170.2" data-xlabel="Batch 1">
+            <g class="data-point" data-di="0" data-raw="62" data-val="62" data-name="Yield" data-color="#4E79A7" data-ax="155.2" data-ay="170.2" data-xlabel="Batch 1">
               <rect class="hover-band" x="82.0" y="92" width="146.5" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="123.2" y="180.2" width="64.0" height="143.8" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="155.2" y1="92.0" x2="155.2" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -145,7 +145,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="115.8" y="145.2" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="129.8" y="153.2" text-anchor="start">Yield: 62</text>
             </g>
-            <g class="data-point" data-di="1" data-val="71" data-name="Yield" data-color="#4E79A7" data-ax="301.8" data-ay="149.3" data-xlabel="Batch 2">
+            <g class="data-point" data-di="1" data-raw="71" data-val="71" data-name="Yield" data-color="#4E79A7" data-ax="301.8" data-ay="149.3" data-xlabel="Batch 2">
               <rect class="hover-band" x="228.5" y="92" width="146.5" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="269.8" y="159.3" width="64.0" height="164.7" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="301.8" y1="92.0" x2="301.8" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -154,7 +154,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="262.4" y="124.3" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="276.4" y="132.3" text-anchor="start">Yield: 71</text>
             </g>
-            <g class="data-point" data-di="2" data-val="68" data-name="Yield" data-color="#4E79A7" data-ax="448.2" data-ay="156.2" data-xlabel="Batch 3">
+            <g class="data-point" data-di="2" data-raw="68" data-val="68" data-name="Yield" data-color="#4E79A7" data-ax="448.2" data-ay="156.2" data-xlabel="Batch 3">
               <rect class="hover-band" x="375.0" y="92" width="146.5" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="416.2" y="166.2" width="64.0" height="157.8" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="448.2" y1="92.0" x2="448.2" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -163,7 +163,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="408.9" y="131.2" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="422.9" y="139.2" text-anchor="start">Yield: 68</text>
             </g>
-            <g class="data-point" data-di="3" data-val="75" data-name="Yield" data-color="#4E79A7" data-ax="594.8" data-ay="140.0" data-xlabel="Batch 4">
+            <g class="data-point" data-di="3" data-raw="75" data-val="75" data-name="Yield" data-color="#4E79A7" data-ax="594.8" data-ay="140.0" data-xlabel="Batch 4">
               <rect class="hover-band" x="521.5" y="92" width="146.5" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="562.8" y="150.0" width="64.0" height="174.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="594.8" y1="92.0" x2="594.8" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -172,37 +172,37 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="555.4" y="115.0" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="569.4" y="123.0" text-anchor="start">Yield: 75</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="0" data-raw="68" data-val="56–68" data-name="± 1σ" data-color="#F28E2B" data-ax="155.2" data-ay="166.2" data-xlabel="Batch 1">
               <rect class="hover-band" x="82.0" y="92" width="146.5" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="128.9" y="166.2" width="52.7" height="27.8" class="hit-area" stroke="none"/>
-              <rect class="tooltip-bg" x="109.5" y="131.2" width="91.6" height="28.0" rx="4"/>
+              <rect class="tooltip-bg" x="98.7" y="131.2" width="113.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="149.2,159.2 161.2,159.2 155.2,166.2"/>
-              <rect class="tooltip-bullet" x="119.5" y="141.2" width="8" height="8" rx="2" fill="#F28E2B"/>
-              <text class="tooltip-text" x="133.4" y="149.2" text-anchor="start">± 1σ: 68</text>
+              <rect class="tooltip-bullet" x="108.7" y="141.2" width="8" height="8" rx="2" fill="#F28E2B"/>
+              <text class="tooltip-text" x="122.7" y="149.2" text-anchor="start">± 1σ: 56–68</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="1" data-raw="76" data-val="66–76" data-name="± 1σ" data-color="#F28E2B" data-ax="301.8" data-ay="147.7" data-xlabel="Batch 2">
               <rect class="hover-band" x="228.5" y="92" width="146.5" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="275.4" y="147.7" width="52.7" height="23.2" class="hit-area" stroke="none"/>
-              <rect class="tooltip-bg" x="255.9" y="112.7" width="91.6" height="28.0" rx="4"/>
+              <rect class="tooltip-bg" x="245.2" y="112.7" width="113.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="295.8,140.7 307.8,140.7 301.8,147.7"/>
-              <rect class="tooltip-bullet" x="265.9" y="122.7" width="8" height="8" rx="2" fill="#F28E2B"/>
-              <text class="tooltip-text" x="279.9" y="130.7" text-anchor="start">± 1σ: 76</text>
+              <rect class="tooltip-bullet" x="255.2" y="122.7" width="8" height="8" rx="2" fill="#F28E2B"/>
+              <text class="tooltip-text" x="269.1" y="130.7" text-anchor="start">± 1σ: 66–76</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="2" data-raw="74" data-val="61–74" data-name="± 1σ" data-color="#F28E2B" data-ax="448.2" data-ay="152.3" data-xlabel="Batch 3">
               <rect class="hover-band" x="375.0" y="92" width="146.5" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="421.9" y="152.3" width="52.7" height="30.2" class="hit-area" stroke="none"/>
-              <rect class="tooltip-bg" x="402.4" y="117.3" width="91.6" height="28.0" rx="4"/>
+              <rect class="tooltip-bg" x="391.6" y="117.3" width="113.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="442.2,145.3 454.2,145.3 448.2,152.3"/>
-              <rect class="tooltip-bullet" x="412.4" y="127.3" width="8" height="8" rx="2" fill="#F28E2B"/>
-              <text class="tooltip-text" x="426.4" y="135.3" text-anchor="start">± 1σ: 74</text>
+              <rect class="tooltip-bullet" x="401.6" y="127.3" width="8" height="8" rx="2" fill="#F28E2B"/>
+              <text class="tooltip-text" x="415.6" y="135.3" text-anchor="start">± 1σ: 61–74</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="3" data-raw="81" data-val="70–81" data-name="± 1σ" data-color="#F28E2B" data-ax="594.8" data-ay="136.1" data-xlabel="Batch 4">
               <rect class="hover-band" x="521.5" y="92" width="146.5" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="568.4" y="136.1" width="52.7" height="25.5" class="hit-area" stroke="none"/>
-              <rect class="tooltip-bg" x="549.0" y="101.1" width="91.6" height="28.0" rx="4"/>
+              <rect class="tooltip-bg" x="538.1" y="101.1" width="113.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="588.8,129.1 600.8,129.1 594.8,136.1"/>
-              <rect class="tooltip-bullet" x="559.0" y="111.1" width="8" height="8" rx="2" fill="#F28E2B"/>
-              <text class="tooltip-text" x="573.0" y="119.1" text-anchor="start">± 1σ: 81</text>
+              <rect class="tooltip-bullet" x="548.1" y="111.1" width="8" height="8" rx="2" fill="#F28E2B"/>
+              <text class="tooltip-text" x="562.1" y="119.1" text-anchor="start">± 1σ: 70–81</text>
             </g>
             </g>
             <rect x="309.0" y="362.0" width="12" height="12" rx="2" fill="#4E79A7"/>

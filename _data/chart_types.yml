@@ -22,7 +22,7 @@ line:
     Draw line charts in C# as self-contained SVG with TerraFluent.Chart.Reporting.
     One AddLine call, 18 themes, no JavaScript and no browser. MIT licensed.
   use:
-    - A continuous measure sampled at even intervals, where the reader's question is "which way is it going?"
+    - A continuous measure over time or another number, where the reader's question is "which way is it going?"
     - Comparing the shape of two to five series that share one unit and a similar range.
     - Long category runs — a line stays readable at 50 points where columns turn into a picket fence.
   avoid:

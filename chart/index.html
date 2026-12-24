@@ -15,7 +15,7 @@ faq:
     a: >-
       No. Static and Animated render modes are pure SVG, CSS, and SMIL — no JavaScript,
       no headless browser, no server-side rendering engine. Interactive mode adds
-      embedded JavaScript only when you opt in, for browser-only hover, tooltips, and
+      embedded JavaScript only when you opt in, for a legend toggle, shared tooltips, and
       an export menu.
   - q: Which .NET versions does TerraFluent.Chart.Reporting support?
     a: >-
@@ -34,9 +34,10 @@ faq:
       added to your dependency graph, no native binaries, no npm packages.
   - q: Can charts be interactive, with hover tooltips and a legend toggle?
     a: >-
-      Yes, in Interactive mode — AsInteractive() emits embedded JavaScript for hover
-      tooltips, a legend that toggles series, and an optional export menu. Interactive
-      output is browser-only; use AsStatic() for PDF or email instead.
+      Yes. Hover tooltips already work in the default Animated mode, with CSS alone.
+      AsInteractive() adds embedded JavaScript for a legend that toggles series, shared
+      tooltips, and an optional export menu. Interactive output is browser-only; use
+      AsStatic() for PDF or email instead.
   - q: Is TerraFluent.Chart.Reporting free for commercial use?
     a: >-
       Yes. MIT licensed — free for personal, commercial, and open-source projects with
@@ -228,14 +229,14 @@ string svg = ChartBuilder.Create()
         <h3>Pick the right output for every surface</h3>
         <p>
           <strong>Static</strong> is pure SVG for PDF and email. <strong>Animated</strong>
-          (the default) adds SMIL animation and CSS hover with no JavaScript — safe for
-          Blazor. <strong>Interactive</strong> adds embedded JavaScript for tooltips, a
-          legend toggle, and an export menu, browser-only.
+          (the default) adds SMIL animation and CSS hover tooltips with no JavaScript —
+          safe for Blazor. <strong>Interactive</strong> adds embedded JavaScript for a
+          legend toggle, shared tooltips, and an export menu, browser-only.
         </p>
         <ul>
           <li>Static: no CSS hover, no JS — safest for PDF and email clients</li>
-          <li>Animated: SMIL animation + CSS hover, no JS — the default</li>
-          <li>Interactive: hover, legend toggle, export menu — needs a browser</li>
+          <li>Animated: SMIL animation + hover tooltips, no JS — the default</li>
+          <li>Interactive: legend toggle, shared tooltips, export menu — needs a browser</li>
         </ul>
       </div>
       <div class="feature-code">
@@ -373,6 +374,8 @@ public class ReportService(IChartBuilder chart)
     <ul>
       <li><strong>26 chart types</strong> across standard, financial, flow/hierarchy, and statistical families, all through one fluent API.</li>
       <li><strong>18 built-in themes</strong> plus a <code>ChartTheme.Custom(...)</code> factory for fully custom palettes.</li>
+      <li><strong>Numeric and time X axes</strong> — points sit at their own X value or date, so missing days leave a gap.</li>
+      <li><strong>Data binding</strong> — <code>Bind(items, …)</code> reads dates, categories, and series from your own objects.</li>
       <li><strong>Three render modes</strong> — Static, Animated, and Interactive — matched to PDF/email, Blazor, and browser dashboards.</li>
       <li><strong>Zero dependencies</strong> — pure Base Class Library, multi-targeted from netstandard2.0 to net10.0.</li>
     </ul>

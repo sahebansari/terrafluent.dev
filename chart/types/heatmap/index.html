@@ -37,7 +37,7 @@ generated_by: scripts/split_showcase.py
               #pc-49 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-49 .grid-line     { stroke-width: 1; fill: none; }
               #pc-49 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-49 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-49 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-49 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-49 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-49 .data-point:hover .tooltip-bg,
@@ -57,9 +57,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-49 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-49 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-49 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-49 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-49 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-49 .data-point:focus { outline: none; }

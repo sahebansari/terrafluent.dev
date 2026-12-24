@@ -25,7 +25,7 @@ generated_by: scripts/split_showcase.py
   <div class="spec-frame">
 <svg id="pc-48" xmlns="http://www.w3.org/2000/svg" width="700" height="406" viewBox="0 0 700 406" role="img" aria-labelledby="pc-48-title" aria-describedby="pc-48-desc">
             <title id="pc-48-title">Bubble Chart — Market Share vs. Growth — Bubble size = revenue ($M). AddBubble() with (X, Y, Z) triplets.</title>
-            <desc id="pc-48-desc">Bubble Chart — Market Share vs. Growth — Bubble size = revenue ($M). AddBubble() with (X, Y, Z) triplets. — Series: Product A, Product B.</desc>
+            <desc id="pc-48-desc">Bubble Chart — Market Share vs. Growth — Bubble size = revenue ($M). AddBubble() with (X, Y, Z) triplets. — Series: Product A, Product B. X axis from 8 to 35.</desc>
             <style>
               #pc-48 text           { font-family: Inter, 'Helvetica Neue', Arial, sans-serif; }
               #pc-48 .chart-title   { font: bold 16px Inter, 'Helvetica Neue', Arial, sans-serif; fill: #333333; }
@@ -37,7 +37,7 @@ generated_by: scripts/split_showcase.py
               #pc-48 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-48 .grid-line     { stroke-width: 1; fill: none; }
               #pc-48 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-48 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-48 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-48 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-48 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-48 .data-point:hover .tooltip-bg,
@@ -57,9 +57,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-48 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-48 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-48 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-48 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-48 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-48 .data-point:focus { outline: none; }
@@ -101,74 +101,85 @@ generated_by: scripts/split_showcase.py
             <text class="axis-label" x="76" y="96.0" text-anchor="end" fill="#333333">50</text>
             <line class="axis-line" x1="82" y1="92" x2="82" y2="304"/>
             <text class="axis-title" transform="rotate(-90)" x="-198" y="32" text-anchor="middle" fill="#333333">YoY Growth (%)</text>
+            <text class="axis-label" x="82.0" y="320.0" text-anchor="middle" fill="#333333">0</text>
+            <text class="axis-label" x="228.5" y="320.0" text-anchor="middle" fill="#333333">10</text>
+            <text class="axis-label" x="375.0" y="320.0" text-anchor="middle" fill="#333333">20</text>
+            <text class="axis-label" x="521.5" y="320.0" text-anchor="middle" fill="#333333">30</text>
+            <text class="axis-label" x="668.0" y="320.0" text-anchor="middle" fill="#333333">40</text>
             <line class="axis-line" x1="82" y1="304" x2="668" y2="304"/>
             <text class="axis-title" x="375" y="368" text-anchor="middle" fill="#333333">Market Share (%)</text>
-            <circle clip-path="url(#pc-48-clip)" cx="257.8" cy="169.7" r="0" fill="#4E79A7" fill-opacity="0.7" stroke="#FFFFFF" stroke-width="1.5">
-              <animate attributeName="r" from="0" to="14.9" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            <circle cx="257.8" cy="169.7" r="0" fill="#4E79A7" fill-opacity="0.7" stroke="#FFFFFF" stroke-width="1.5">
+              <animate attributeName="r" from="0" to="12.4" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </circle>
-            <circle clip-path="url(#pc-48-clip)" cx="404.3" cy="215.7" r="0" fill="#4E79A7" fill-opacity="0.7" stroke="#FFFFFF" stroke-width="1.5">
+            <circle cx="404.3" cy="215.7" r="0" fill="#4E79A7" fill-opacity="0.7" stroke="#FFFFFF" stroke-width="1.5">
+              <animate attributeName="r" from="0" to="14.0" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </circle>
+            <circle cx="199.2" cy="120.3" r="0" fill="#4E79A7" fill-opacity="0.7" stroke="#FFFFFF" stroke-width="1.5">
+              <animate attributeName="r" from="0" to="11.1" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </circle>
+            <circle cx="521.5" cy="251.0" r="0" fill="#F28E2B" fill-opacity="0.7" stroke="#FFFFFF" stroke-width="1.5">
               <animate attributeName="r" from="0" to="17.0" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </circle>
-            <circle clip-path="url(#pc-48-clip)" cx="199.2" cy="120.3" r="0" fill="#4E79A7" fill-opacity="0.7" stroke="#FFFFFF" stroke-width="1.5">
-              <animate attributeName="r" from="0" to="13.2" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
-            </circle>
-            <circle clip-path="url(#pc-48-clip)" cx="521.5" cy="251.0" r="0" fill="#F28E2B" fill-opacity="0.7" stroke="#FFFFFF" stroke-width="1.5">
-              <animate attributeName="r" from="0" to="17.0" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
-            </circle>
-            <circle clip-path="url(#pc-48-clip)" cx="345.7" cy="190.9" r="0" fill="#F28E2B" fill-opacity="0.7" stroke="#FFFFFF" stroke-width="1.5">
+            <circle cx="345.7" cy="190.9" r="0" fill="#F28E2B" fill-opacity="0.7" stroke="#FFFFFF" stroke-width="1.5">
               <animate attributeName="r" from="0" to="12.9" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </circle>
-            <circle clip-path="url(#pc-48-clip)" cx="594.8" cy="286.3" r="0" fill="#F28E2B" fill-opacity="0.7" stroke="#FFFFFF" stroke-width="1.5">
+            <circle cx="594.8" cy="286.3" r="0" fill="#F28E2B" fill-opacity="0.7" stroke="#FFFFFF" stroke-width="1.5">
               <animate attributeName="r" from="0" to="14.8" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </circle>
             <g id="pc-48-clip-tips">
-            <g class="data-point">
-              <circle cx="257.8" cy="169.7" r="18.9" class="hit-area" stroke="none"/>
+            <g class="data-point" data-x="12" data-di="0" data-raw="85" data-val="85" data-name="Product A" data-color="#4E79A7" data-ax="257.8" data-ay="149.3" data-xlabel="12">
+              <circle cx="257.8" cy="169.7" r="12.4" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="257.8" y1="92.0" x2="257.8" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
-              <rect class="tooltip-bg" x="194.0" y="111.8" width="127.6" height="28.0" rx="4"/>
-              <polygon class="tooltip-bg" points="251.8,139.8 263.8,139.8 257.8,146.8"/>
-              <rect class="tooltip-bullet" x="204.0" y="121.8" width="8" height="8" rx="2" fill="#4E79A7"/>
-              <text class="tooltip-text" x="218.0" y="129.8" text-anchor="start">Product A: 85</text>
+              <rect class="tooltip-bg" x="194.0" y="98.3" width="127.6" height="44.0" rx="4"/>
+              <polygon class="tooltip-bg" points="251.8,142.3 263.8,142.3 257.8,149.3"/>
+              <rect class="tooltip-bullet" x="204.0" y="121.3" width="8" height="8" rx="2" fill="#4E79A7"/>
+              <text class="tooltip-text" x="204.0" y="113.3" text-anchor="start" style="font-weight:bold">12</text>
+              <text class="tooltip-text" x="218.0" y="129.3" text-anchor="start">Product A: 85</text>
             </g>
-            <g class="data-point">
-              <circle cx="404.3" cy="215.7" r="21.0" class="hit-area" stroke="none"/>
+            <g class="data-point" data-x="22" data-di="1" data-raw="120" data-val="120" data-name="Product A" data-color="#4E79A7" data-ax="404.3" data-ay="193.6" data-xlabel="22">
+              <circle cx="404.3" cy="215.7" r="14.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="404.3" y1="92.0" x2="404.3" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
-              <rect class="tooltip-bg" x="336.9" y="155.7" width="134.8" height="28.0" rx="4"/>
-              <polygon class="tooltip-bg" points="398.3,183.7 410.3,183.7 404.3,190.7"/>
-              <rect class="tooltip-bullet" x="346.9" y="165.7" width="8" height="8" rx="2" fill="#4E79A7"/>
-              <text class="tooltip-text" x="360.9" y="173.7" text-anchor="start">Product A: 120</text>
+              <rect class="tooltip-bg" x="336.9" y="142.6" width="134.8" height="44.0" rx="4"/>
+              <polygon class="tooltip-bg" points="398.3,186.6 410.3,186.6 404.3,193.6"/>
+              <rect class="tooltip-bullet" x="346.9" y="165.6" width="8" height="8" rx="2" fill="#4E79A7"/>
+              <text class="tooltip-text" x="346.9" y="157.6" text-anchor="start" style="font-weight:bold">22</text>
+              <text class="tooltip-text" x="360.9" y="173.6" text-anchor="start">Product A: 120</text>
             </g>
-            <g class="data-point">
-              <circle cx="199.2" cy="120.3" r="17.2" class="hit-area" stroke="none"/>
+            <g class="data-point" data-x="8" data-di="2" data-raw="60" data-val="60" data-name="Product A" data-color="#4E79A7" data-ax="199.2" data-ay="101.2" data-xlabel="8">
+              <circle cx="199.2" cy="120.3" r="11.1" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="199.2" y1="92.0" x2="199.2" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
-              <rect class="tooltip-bg" x="135.4" y="64.1" width="127.6" height="28.0" rx="4"/>
-              <polygon class="tooltip-bg" points="193.2,92.1 205.2,92.1 199.2,99.1"/>
-              <rect class="tooltip-bullet" x="145.4" y="74.1" width="8" height="8" rx="2" fill="#4E79A7"/>
-              <text class="tooltip-text" x="159.4" y="82.1" text-anchor="start">Product A: 60</text>
+              <rect class="tooltip-bg" x="135.4" y="50.2" width="127.6" height="44.0" rx="4"/>
+              <polygon class="tooltip-bg" points="193.2,94.2 205.2,94.2 199.2,101.2"/>
+              <rect class="tooltip-bullet" x="145.4" y="73.2" width="8" height="8" rx="2" fill="#4E79A7"/>
+              <text class="tooltip-text" x="145.4" y="65.2" text-anchor="start" style="font-weight:bold">8</text>
+              <text class="tooltip-text" x="159.4" y="81.2" text-anchor="start">Product A: 60</text>
             </g>
-            <g class="data-point">
-              <circle cx="521.5" cy="251.0" r="21.0" class="hit-area" stroke="none"/>
+            <g class="data-point" data-x="30" data-di="0" data-raw="200" data-val="200" data-name="Product B" data-color="#F28E2B" data-ax="521.5" data-ay="226.0" data-xlabel="30">
+              <circle cx="521.5" cy="251.0" r="17.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="521.5" y1="92.0" x2="521.5" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
-              <rect class="tooltip-bg" x="454.1" y="191.0" width="134.8" height="28.0" rx="4"/>
+              <rect class="tooltip-bg" x="454.1" y="175.0" width="134.8" height="44.0" rx="4"/>
               <polygon class="tooltip-bg" points="515.5,219.0 527.5,219.0 521.5,226.0"/>
-              <rect class="tooltip-bullet" x="464.1" y="201.0" width="8" height="8" rx="2" fill="#F28E2B"/>
-              <text class="tooltip-text" x="478.1" y="209.0" text-anchor="start">Product B: 200</text>
+              <rect class="tooltip-bullet" x="464.1" y="198.0" width="8" height="8" rx="2" fill="#F28E2B"/>
+              <text class="tooltip-text" x="464.1" y="190.0" text-anchor="start" style="font-weight:bold">30</text>
+              <text class="tooltip-text" x="478.1" y="206.0" text-anchor="start">Product B: 200</text>
             </g>
-            <g class="data-point">
-              <circle cx="345.7" cy="190.9" r="16.9" class="hit-area" stroke="none"/>
+            <g class="data-point" data-x="18" data-di="1" data-raw="95" data-val="95" data-name="Product B" data-color="#F28E2B" data-ax="345.7" data-ay="170.0" data-xlabel="18">
+              <circle cx="345.7" cy="190.9" r="12.9" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="345.7" y1="92.0" x2="345.7" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
-              <rect class="tooltip-bg" x="281.9" y="135.0" width="127.6" height="28.0" rx="4"/>
+              <rect class="tooltip-bg" x="281.9" y="119.0" width="127.6" height="44.0" rx="4"/>
               <polygon class="tooltip-bg" points="339.7,163.0 351.7,163.0 345.7,170.0"/>
-              <rect class="tooltip-bullet" x="291.9" y="145.0" width="8" height="8" rx="2" fill="#F28E2B"/>
-              <text class="tooltip-text" x="305.9" y="153.0" text-anchor="start">Product B: 95</text>
+              <rect class="tooltip-bullet" x="291.9" y="142.0" width="8" height="8" rx="2" fill="#F28E2B"/>
+              <text class="tooltip-text" x="291.9" y="134.0" text-anchor="start" style="font-weight:bold">18</text>
+              <text class="tooltip-text" x="305.9" y="150.0" text-anchor="start">Product B: 95</text>
             </g>
-            <g class="data-point">
-              <circle cx="594.8" cy="286.3" r="18.8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-x="35" data-di="2" data-raw="140" data-val="140" data-name="Product B" data-color="#F28E2B" data-ax="594.8" data-ay="263.5" data-xlabel="35">
+              <circle cx="594.8" cy="286.3" r="14.8" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="594.8" y1="92.0" x2="594.8" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
-              <rect class="tooltip-bg" x="527.4" y="228.5" width="134.8" height="28.0" rx="4"/>
+              <rect class="tooltip-bg" x="527.4" y="212.5" width="134.8" height="44.0" rx="4"/>
               <polygon class="tooltip-bg" points="588.8,256.5 600.8,256.5 594.8,263.5"/>
-              <rect class="tooltip-bullet" x="537.4" y="238.5" width="8" height="8" rx="2" fill="#F28E2B"/>
-              <text class="tooltip-text" x="551.4" y="246.5" text-anchor="start">Product B: 140</text>
+              <rect class="tooltip-bullet" x="537.4" y="235.5" width="8" height="8" rx="2" fill="#F28E2B"/>
+              <text class="tooltip-text" x="537.4" y="227.5" text-anchor="start" style="font-weight:bold">35</text>
+              <text class="tooltip-text" x="551.4" y="243.5" text-anchor="start">Product B: 140</text>
             </g>
             </g>
             </g>

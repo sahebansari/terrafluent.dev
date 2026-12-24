@@ -24,7 +24,7 @@ Animation and CSS hover are only emitted in **Animated** or **Interactive** rend
 .AsAnimated()   // SMIL animation + CSS hover, no JS
 ```
 
-### The export menu / tooltips / legend toggle don't work
+### The export menu / legend toggle / shared tooltips don't work
 Those features rely on embedded JavaScript, which is only produced in **Interactive** mode:
 
 ```csharp
@@ -33,6 +33,25 @@ Those features rely on embedded JavaScript, which is only produced in **Interact
 ```
 
 Interactive output is browser-only. For PDF or email, use `.AsStatic()`.
+
+The tooltip of a single point needs no JavaScript and also works in **Animated** mode. If it doesn't show, check that the SVG is inline in the page: a chart loaded with `<img src=…>` doesn't react to the mouse. Lines and areas with `MarkerEnabled(false)` have no tooltips either, except lines and splines on a chart with a range selector.
+
+### My tooltip suddenly shows a date or number above the value
+From 2.3, tooltips on a numeric or time X axis state the X value. To get the old text back, set the format yourself:
+
+```csharp
+.Tooltip(t => t.Format("{label}: {value}"))
+```
+
+### I can't reach a point that lies under another one
+Points at exactly the same place can't be told apart by the mouse. A shared tooltip lists all series at that X value:
+
+```csharp
+.AsInteractive()
+    .Tooltip(t => t.EnableShared())
+```
+
+For points that are only close together, use **Interactive** mode with 2.3 or later: the dot nearest to the mouse reacts.
 
 ### The chart renders but is blank / tiny inside a PDF or email
 PDF and email clients strip `<script>` and often ignore SMIL animation, so a chart that reveals itself via animation can appear empty. Use **Static** mode, which draws everything immediately:
@@ -77,7 +96,7 @@ Labels are placed automatically to avoid other labels, line series and markers. 
 - **Use tooltips.** Turn labels off and rely on tooltips in Animated/Interactive modes.
 
 ### Left Y-axis numbers don't match the bars
-Fixed in 2.1.0. Earlier versions sized the left axis from all series, including series on the secondary axis and the individual values of stacked series, so its tick labels could disagree with the bars. Upgrade to 2.1.0 or later.
+Fixed in 2.1.0 and 2.1.1. Version 2.0.0 sized the left axis from all series, including series on the secondary axis and the individual values of stacked series, so its tick labels could disagree with the bars. Version 2.1.0 still had the same kind of mismatch for bubble and waterfall charts, stacks with negative values, and some inverted or logarithmic axes. Upgrade to 2.1.1 or later.
 
 ---
 
@@ -106,7 +125,26 @@ If you omit `totals`, the first bar is treated as an absolute start and the last
 `StackNormal()` / `StackPercent()` apply to stackable types only: **Column**, **Bar**, **Area**, and **Line**. Stacking is ignored for Pie, Scatter, Gauge, etc.
 
 ### Scatter/bubble points look evenly spaced regardless of their X value
-Scatter is **category-indexed** — points are placed by their position in the series, not by a numeric X value. For a true numeric X position with a size dimension, use **Bubble** (`BubblePoint(x, y, z)`).
+Plain numbers are spaced evenly, by their position in the series. Use `XYPoint` to give each point its own X value or date:
+
+```csharp
+.AddScatter("Reps", new[] { new XYPoint(120, 62), new XYPoint(95, 58) })
+```
+
+Lines, splines, areas and columns accept `XYPoint` too. Before 2.2, only **Bubble** charts (`BubblePoint(x, y, z)`) had a numeric X position.
+
+### My line runs backwards
+Points are joined in the order given. Sort the data by X value or date first. `AnalyzeDataQuality()` reports this as `UnsortedXValues`.
+
+### Weekends and missing days take up space, or don't
+`XAxisTime` spaces points by time, so days without data leave a gap. `XAxisDateTime` spaces them evenly and leaves none.
+
+### The same chart renders to different text each time
+Ids are numbered in the order charts are rendered. Set a fixed one to cache or compare the output:
+
+```csharp
+.Id("monthly-sales")   // charts on one page need different ids
+```
 
 ### Values render with the wrong decimal/grouping format
 Number formatting follows the chart culture. Set it explicitly:
@@ -115,7 +153,7 @@ Number formatting follows the chart culture. Set it explicitly:
 .Culture("de-DE")   // 1.234,56
 ```
 
-Coordinates in the SVG geometry always use invariant formatting; only displayed tick/label text is localized.
+This applies to every number drawn on the chart: axis ticks, data labels, tooltips and the data table. Before 2.1.1 it only reached the axis ticks. Coordinates in the SVG geometry always use invariant formatting.
 
 ---
 
@@ -129,6 +167,10 @@ Coordinates in the SVG geometry always use invariant formatting; only displayed 
 | `ArgumentOutOfRangeException` on `FillOpacity` | Value outside `0.0`–`1.0` | Clamp to that range. |
 | `ArgumentOutOfRangeException` on `MarkerSize` | Size ≤ 0 | Pass a positive radius. |
 | `ArgumentException` on `XAxisFormat` | Empty/whitespace format | Provide a non-empty format string. |
+| `FormatException` on `XAxisTime` | Invalid .NET date format | Use a valid format, e.g. `"d MMM yyyy"`. |
+| `ArgumentException`: "puts numbers and dates on the same X axis" | `XYPoint` data mixes numbers and dates, or dates are combined with a bubble series | Use one of them for all points. |
+| `ArgumentException` on `Id` | Id starts with a digit or contains other characters | Use letters, digits, `-` and `_`, starting with a letter or `_`. |
+| `InvalidOperationException` on `Bind` | `X()` used with a type that has no X axis, such as Bar or Pie | Leave out `X()`, or bind that series separately. |
 | `ArgumentException` on `ChartTheme.Custom(colors: [])` | Empty palette array | Provide at least one colour, or pass `null`. |
 | `DirectoryNotFoundException` on `RenderToFile` | Target folder doesn't exist | Create the directory first. |
 | `DataQualityException` on render | `ThrowOnDataQualityErrors()` + an `Error` finding | Inspect `GetLastDataQualityReport()` and fix the data, or remove the guard. |

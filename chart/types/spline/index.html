@@ -37,7 +37,7 @@ generated_by: scripts/split_showcase.py
               #pc-7 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-7 .grid-line     { stroke-width: 1; fill: none; }
               #pc-7 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-7 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-7 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-7 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-7 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-7 .data-point:hover .tooltip-bg,
@@ -57,9 +57,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-7 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-7 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-7 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-7 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-7 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-7 .data-point:focus { outline: none; }
@@ -169,151 +169,151 @@ generated_by: scripts/split_showcase.py
               </path>
             </g>
             <g id="pc-7-clip-tips">
-            <g class="data-point" data-di="0" data-val="18" data-name="London" data-color="#4E79A7" data-ax="113.0" data-ay="188.6" data-xlabel="W1">
+            <g class="data-point" data-di="0" data-raw="18" data-val="18" data-name="London" data-color="#4E79A7" data-ax="113.0" data-ay="188.6" data-xlabel="W1">
               <rect class="hover-band" x="76.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="113.0" cy="208.6" r="8" class="hit-area" stroke="none"/>
+              <circle cx="113.0" cy="208.6" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="113.0" y1="92.0" x2="113.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="60.0" y="153.6" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="107.0,181.6 119.0,181.6 113.0,188.6"/>
               <rect class="tooltip-bullet" x="70.0" y="163.6" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="84.0" y="171.6" text-anchor="start">London: 18</text>
             </g>
-            <g class="data-point" data-di="1" data-val="20" data-name="London" data-color="#4E79A7" data-ax="187.0" data-ay="178.0" data-xlabel="W2">
+            <g class="data-point" data-di="1" data-raw="20" data-val="20" data-name="London" data-color="#4E79A7" data-ax="187.0" data-ay="178.0" data-xlabel="W2">
               <rect class="hover-band" x="150.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="187.0" cy="198.0" r="8" class="hit-area" stroke="none"/>
+              <circle cx="187.0" cy="198.0" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="187.0" y1="92.0" x2="187.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="134.0" y="143.0" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="181.0,171.0 193.0,171.0 187.0,178.0"/>
               <rect class="tooltip-bullet" x="144.0" y="153.0" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="158.0" y="161.0" text-anchor="start">London: 20</text>
             </g>
-            <g class="data-point" data-di="2" data-val="22" data-name="London" data-color="#4E79A7" data-ax="261.0" data-ay="167.4" data-xlabel="W3">
+            <g class="data-point" data-di="2" data-raw="22" data-val="22" data-name="London" data-color="#4E79A7" data-ax="261.0" data-ay="167.4" data-xlabel="W3">
               <rect class="hover-band" x="224.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="261.0" cy="187.4" r="8" class="hit-area" stroke="none"/>
+              <circle cx="261.0" cy="187.4" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="261.0" y1="92.0" x2="261.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="208.0" y="132.4" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="255.0,160.4 267.0,160.4 261.0,167.4"/>
               <rect class="tooltip-bullet" x="218.0" y="142.4" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="232.0" y="150.4" text-anchor="start">London: 22</text>
             </g>
-            <g class="data-point" data-di="3" data-val="25" data-name="London" data-color="#4E79A7" data-ax="335.0" data-ay="151.5" data-xlabel="W4">
+            <g class="data-point" data-di="3" data-raw="25" data-val="25" data-name="London" data-color="#4E79A7" data-ax="335.0" data-ay="151.5" data-xlabel="W4">
               <rect class="hover-band" x="298.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="335.0" cy="171.5" r="8" class="hit-area" stroke="none"/>
+              <circle cx="335.0" cy="171.5" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="335.0" y1="92.0" x2="335.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="282.0" y="116.5" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="329.0,144.5 341.0,144.5 335.0,151.5"/>
               <rect class="tooltip-bullet" x="292.0" y="126.5" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="306.0" y="134.5" text-anchor="start">London: 25</text>
             </g>
-            <g class="data-point" data-di="4" data-val="27" data-name="London" data-color="#4E79A7" data-ax="409.0" data-ay="140.9" data-xlabel="W5">
+            <g class="data-point" data-di="4" data-raw="27" data-val="27" data-name="London" data-color="#4E79A7" data-ax="409.0" data-ay="140.9" data-xlabel="W5">
               <rect class="hover-band" x="372.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="409.0" cy="160.9" r="8" class="hit-area" stroke="none"/>
+              <circle cx="409.0" cy="160.9" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="409.0" y1="92.0" x2="409.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="356.0" y="105.9" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="403.0,133.9 415.0,133.9 409.0,140.9"/>
               <rect class="tooltip-bullet" x="366.0" y="115.9" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="380.0" y="123.9" text-anchor="start">London: 27</text>
             </g>
-            <g class="data-point" data-di="5" data-val="24" data-name="London" data-color="#4E79A7" data-ax="483.0" data-ay="156.8" data-xlabel="W6">
+            <g class="data-point" data-di="5" data-raw="24" data-val="24" data-name="London" data-color="#4E79A7" data-ax="483.0" data-ay="156.8" data-xlabel="W6">
               <rect class="hover-band" x="446.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="483.0" cy="176.8" r="8" class="hit-area" stroke="none"/>
+              <circle cx="483.0" cy="176.8" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="483.0" y1="92.0" x2="483.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="430.0" y="121.8" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="477.0,149.8 489.0,149.8 483.0,156.8"/>
               <rect class="tooltip-bullet" x="440.0" y="131.8" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="454.0" y="139.8" text-anchor="start">London: 24</text>
             </g>
-            <g class="data-point" data-di="6" data-val="21" data-name="London" data-color="#4E79A7" data-ax="557.0" data-ay="172.7" data-xlabel="W7">
+            <g class="data-point" data-di="6" data-raw="21" data-val="21" data-name="London" data-color="#4E79A7" data-ax="557.0" data-ay="172.7" data-xlabel="W7">
               <rect class="hover-band" x="520.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="557.0" cy="192.7" r="8" class="hit-area" stroke="none"/>
+              <circle cx="557.0" cy="192.7" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="557.0" y1="92.0" x2="557.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="504.0" y="137.7" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="551.0,165.7 563.0,165.7 557.0,172.7"/>
               <rect class="tooltip-bullet" x="514.0" y="147.7" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="528.0" y="155.7" text-anchor="start">London: 21</text>
             </g>
-            <g class="data-point" data-di="7" data-val="19" data-name="London" data-color="#4E79A7" data-ax="631.0" data-ay="183.3" data-xlabel="W8">
+            <g class="data-point" data-di="7" data-raw="19" data-val="19" data-name="London" data-color="#4E79A7" data-ax="631.0" data-ay="183.3" data-xlabel="W8">
               <rect class="hover-band" x="594.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="631.0" cy="203.3" r="8" class="hit-area" stroke="none"/>
+              <circle cx="631.0" cy="203.3" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="631.0" y1="92.0" x2="631.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="578.0" y="148.3" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="625.0,176.3 637.0,176.3 631.0,183.3"/>
               <rect class="tooltip-bullet" x="588.0" y="158.3" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="602.0" y="166.3" text-anchor="start">London: 19</text>
             </g>
-            <g class="data-point" data-di="0" data-val="28" data-name="Madrid" data-color="#F28E2B" data-ax="113.0" data-ay="135.6" data-xlabel="W1">
+            <g class="data-point" data-di="0" data-raw="28" data-val="28" data-name="Madrid" data-color="#F28E2B" data-ax="113.0" data-ay="135.6" data-xlabel="W1">
               <rect class="hover-band" x="76.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="113.0" cy="155.6" r="8" class="hit-area" stroke="none"/>
+              <circle cx="113.0" cy="155.6" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="113.0" y1="92.0" x2="113.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="60.0" y="100.6" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="107.0,128.6 119.0,128.6 113.0,135.6"/>
               <rect class="tooltip-bullet" x="70.0" y="110.6" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="84.0" y="118.6" text-anchor="start">Madrid: 28</text>
             </g>
-            <g class="data-point" data-di="1" data-val="31" data-name="Madrid" data-color="#F28E2B" data-ax="187.0" data-ay="119.7" data-xlabel="W2">
+            <g class="data-point" data-di="1" data-raw="31" data-val="31" data-name="Madrid" data-color="#F28E2B" data-ax="187.0" data-ay="119.7" data-xlabel="W2">
               <rect class="hover-band" x="150.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="187.0" cy="139.7" r="8" class="hit-area" stroke="none"/>
+              <circle cx="187.0" cy="139.7" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="187.0" y1="92.0" x2="187.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="134.0" y="84.7" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="181.0,112.7 193.0,112.7 187.0,119.7"/>
               <rect class="tooltip-bullet" x="144.0" y="94.7" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="158.0" y="102.7" text-anchor="start">Madrid: 31</text>
             </g>
-            <g class="data-point" data-di="2" data-val="34" data-name="Madrid" data-color="#F28E2B" data-ax="261.0" data-ay="103.8" data-xlabel="W3">
+            <g class="data-point" data-di="2" data-raw="34" data-val="34" data-name="Madrid" data-color="#F28E2B" data-ax="261.0" data-ay="103.8" data-xlabel="W3">
               <rect class="hover-band" x="224.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="261.0" cy="123.8" r="8" class="hit-area" stroke="none"/>
+              <circle cx="261.0" cy="123.8" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="261.0" y1="92.0" x2="261.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="208.0" y="68.8" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="255.0,96.8 267.0,96.8 261.0,103.8"/>
               <rect class="tooltip-bullet" x="218.0" y="78.8" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="232.0" y="86.8" text-anchor="start">Madrid: 34</text>
             </g>
-            <g class="data-point" data-di="3" data-val="38" data-name="Madrid" data-color="#F28E2B" data-ax="335.0" data-ay="82.6" data-xlabel="W4">
+            <g class="data-point" data-di="3" data-raw="38" data-val="38" data-name="Madrid" data-color="#F28E2B" data-ax="335.0" data-ay="82.6" data-xlabel="W4">
               <rect class="hover-band" x="298.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="335.0" cy="102.6" r="8" class="hit-area" stroke="none"/>
+              <circle cx="335.0" cy="102.6" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="335.0" y1="92.0" x2="335.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="282.0" y="47.6" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="329.0,75.6 341.0,75.6 335.0,82.6"/>
               <rect class="tooltip-bullet" x="292.0" y="57.6" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="306.0" y="65.6" text-anchor="start">Madrid: 38</text>
             </g>
-            <g class="data-point" data-di="4" data-val="40" data-name="Madrid" data-color="#F28E2B" data-ax="409.0" data-ay="72.0" data-xlabel="W5">
+            <g class="data-point" data-di="4" data-raw="40" data-val="40" data-name="Madrid" data-color="#F28E2B" data-ax="409.0" data-ay="72.0" data-xlabel="W5">
               <rect class="hover-band" x="372.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="409.0" cy="92.0" r="8" class="hit-area" stroke="none"/>
+              <circle cx="409.0" cy="92.0" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="409.0" y1="92.0" x2="409.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="356.0" y="37.0" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="403.0,65.0 415.0,65.0 409.0,72.0"/>
               <rect class="tooltip-bullet" x="366.0" y="47.0" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="380.0" y="55.0" text-anchor="start">Madrid: 40</text>
             </g>
-            <g class="data-point" data-di="5" data-val="37" data-name="Madrid" data-color="#F28E2B" data-ax="483.0" data-ay="87.9" data-xlabel="W6">
+            <g class="data-point" data-di="5" data-raw="37" data-val="37" data-name="Madrid" data-color="#F28E2B" data-ax="483.0" data-ay="87.9" data-xlabel="W6">
               <rect class="hover-band" x="446.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="483.0" cy="107.9" r="8" class="hit-area" stroke="none"/>
+              <circle cx="483.0" cy="107.9" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="483.0" y1="92.0" x2="483.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="430.0" y="52.9" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="477.0,80.9 489.0,80.9 483.0,87.9"/>
               <rect class="tooltip-bullet" x="440.0" y="62.9" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="454.0" y="70.9" text-anchor="start">Madrid: 37</text>
             </g>
-            <g class="data-point" data-di="6" data-val="33" data-name="Madrid" data-color="#F28E2B" data-ax="557.0" data-ay="109.1" data-xlabel="W7">
+            <g class="data-point" data-di="6" data-raw="33" data-val="33" data-name="Madrid" data-color="#F28E2B" data-ax="557.0" data-ay="109.1" data-xlabel="W7">
               <rect class="hover-band" x="520.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="557.0" cy="129.1" r="8" class="hit-area" stroke="none"/>
+              <circle cx="557.0" cy="129.1" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="557.0" y1="92.0" x2="557.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="504.0" y="74.1" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="551.0,102.1 563.0,102.1 557.0,109.1"/>
               <rect class="tooltip-bullet" x="514.0" y="84.1" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="528.0" y="92.1" text-anchor="start">Madrid: 33</text>
             </g>
-            <g class="data-point" data-di="7" data-val="30" data-name="Madrid" data-color="#F28E2B" data-ax="631.0" data-ay="125.0" data-xlabel="W8">
+            <g class="data-point" data-di="7" data-raw="30" data-val="30" data-name="Madrid" data-color="#F28E2B" data-ax="631.0" data-ay="125.0" data-xlabel="W8">
               <rect class="hover-band" x="594.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="631.0" cy="145.0" r="8" class="hit-area" stroke="none"/>
+              <circle cx="631.0" cy="145.0" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="631.0" y1="92.0" x2="631.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="578.0" y="90.0" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="625.0,118.0 637.0,118.0 631.0,125.0"/>
               <rect class="tooltip-bullet" x="588.0" y="100.0" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="602.0" y="108.0" text-anchor="start">Madrid: 30</text>
             </g>
-            <g class="data-point" data-di="0" data-val="14" data-name="Helsinki" data-color="#E15759" data-ax="113.0" data-ay="219.8" data-xlabel="W1">
+            <g class="data-point" data-di="0" data-raw="14" data-val="14" data-name="Helsinki" data-color="#E15759" data-ax="113.0" data-ay="219.8" data-xlabel="W1">
               <rect class="hover-band" x="76.0" y="92" width="74.0" height="212" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="83.4" y="229.8" width="59.2" height="74.2" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="113.0" y1="92.0" x2="113.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -322,7 +322,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="62.8" y="194.8" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="76.8" y="202.8" text-anchor="start">Helsinki: 14</text>
             </g>
-            <g class="data-point" data-di="1" data-val="16" data-name="Helsinki" data-color="#E15759" data-ax="187.0" data-ay="209.2" data-xlabel="W2">
+            <g class="data-point" data-di="1" data-raw="16" data-val="16" data-name="Helsinki" data-color="#E15759" data-ax="187.0" data-ay="209.2" data-xlabel="W2">
               <rect class="hover-band" x="150.0" y="92" width="74.0" height="212" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="157.4" y="219.2" width="59.2" height="84.8" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="187.0" y1="92.0" x2="187.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -331,7 +331,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="136.8" y="184.2" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="150.8" y="192.2" text-anchor="start">Helsinki: 16</text>
             </g>
-            <g class="data-point" data-di="2" data-val="18" data-name="Helsinki" data-color="#E15759" data-ax="261.0" data-ay="198.6" data-xlabel="W3">
+            <g class="data-point" data-di="2" data-raw="18" data-val="18" data-name="Helsinki" data-color="#E15759" data-ax="261.0" data-ay="198.6" data-xlabel="W3">
               <rect class="hover-band" x="224.0" y="92" width="74.0" height="212" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="231.4" y="208.6" width="59.2" height="95.4" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="261.0" y1="92.0" x2="261.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -340,7 +340,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="210.8" y="173.6" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="224.8" y="181.6" text-anchor="start">Helsinki: 18</text>
             </g>
-            <g class="data-point" data-di="3" data-val="20" data-name="Helsinki" data-color="#E15759" data-ax="335.0" data-ay="188.0" data-xlabel="W4">
+            <g class="data-point" data-di="3" data-raw="20" data-val="20" data-name="Helsinki" data-color="#E15759" data-ax="335.0" data-ay="188.0" data-xlabel="W4">
               <rect class="hover-band" x="298.0" y="92" width="74.0" height="212" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="305.4" y="198.0" width="59.2" height="106.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="335.0" y1="92.0" x2="335.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -349,7 +349,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="284.8" y="163.0" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="298.8" y="171.0" text-anchor="start">Helsinki: 20</text>
             </g>
-            <g class="data-point" data-di="4" data-val="22" data-name="Helsinki" data-color="#E15759" data-ax="409.0" data-ay="177.4" data-xlabel="W5">
+            <g class="data-point" data-di="4" data-raw="22" data-val="22" data-name="Helsinki" data-color="#E15759" data-ax="409.0" data-ay="177.4" data-xlabel="W5">
               <rect class="hover-band" x="372.0" y="92" width="74.0" height="212" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="379.4" y="187.4" width="59.2" height="116.6" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="409.0" y1="92.0" x2="409.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -358,7 +358,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="358.8" y="152.4" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="372.8" y="160.4" text-anchor="start">Helsinki: 22</text>
             </g>
-            <g class="data-point" data-di="5" data-val="21" data-name="Helsinki" data-color="#E15759" data-ax="483.0" data-ay="182.7" data-xlabel="W6">
+            <g class="data-point" data-di="5" data-raw="21" data-val="21" data-name="Helsinki" data-color="#E15759" data-ax="483.0" data-ay="182.7" data-xlabel="W6">
               <rect class="hover-band" x="446.0" y="92" width="74.0" height="212" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="453.4" y="192.7" width="59.2" height="111.3" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="483.0" y1="92.0" x2="483.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -367,7 +367,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="432.8" y="157.7" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="446.8" y="165.7" text-anchor="start">Helsinki: 21</text>
             </g>
-            <g class="data-point" data-di="6" data-val="17" data-name="Helsinki" data-color="#E15759" data-ax="557.0" data-ay="203.9" data-xlabel="W7">
+            <g class="data-point" data-di="6" data-raw="17" data-val="17" data-name="Helsinki" data-color="#E15759" data-ax="557.0" data-ay="203.9" data-xlabel="W7">
               <rect class="hover-band" x="520.0" y="92" width="74.0" height="212" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="527.4" y="213.9" width="59.2" height="90.1" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="557.0" y1="92.0" x2="557.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -376,7 +376,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="506.8" y="178.9" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="520.8" y="186.9" text-anchor="start">Helsinki: 17</text>
             </g>
-            <g class="data-point" data-di="7" data-val="14" data-name="Helsinki" data-color="#E15759" data-ax="631.0" data-ay="219.8" data-xlabel="W8">
+            <g class="data-point" data-di="7" data-raw="14" data-val="14" data-name="Helsinki" data-color="#E15759" data-ax="631.0" data-ay="219.8" data-xlabel="W8">
               <rect class="hover-band" x="594.0" y="92" width="74.0" height="212" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="601.4" y="229.8" width="59.2" height="74.2" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="631.0" y1="92.0" x2="631.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -424,7 +424,7 @@ generated_by: scripts/split_showcase.py
               #pc-11 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-11 .grid-line     { stroke-width: 1; fill: none; }
               #pc-11 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-11 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-11 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-11 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-11 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-11 .data-point:hover .tooltip-bg,
@@ -444,9 +444,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-11 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-11 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-11 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-11 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-11 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-11 .data-point:focus { outline: none; }
@@ -523,216 +523,216 @@ generated_by: scripts/split_showcase.py
             <circle cx="557.0" cy="213.9" r="4.0" fill="#FFFFFF" stroke="#E15759" stroke-width="2.0"/>
             <circle cx="631.0" cy="229.8" r="4.0" fill="#FFFFFF" stroke="#E15759" stroke-width="2.0"/>
             <g id="pc-11-clip-tips">
-            <g class="data-point" data-di="0" data-val="18" data-name="London" data-color="#4E79A7" data-ax="113.0" data-ay="188.6" data-xlabel="W1">
+            <g class="data-point" data-di="0" data-raw="18" data-val="18" data-name="London" data-color="#4E79A7" data-ax="113.0" data-ay="188.6" data-xlabel="W1">
               <rect class="hover-band" x="76.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="113.0" cy="208.6" r="8" class="hit-area" stroke="none"/>
+              <circle cx="113.0" cy="208.6" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="113.0" y1="92.0" x2="113.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="60.0" y="153.6" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="107.0,181.6 119.0,181.6 113.0,188.6"/>
               <rect class="tooltip-bullet" x="70.0" y="163.6" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="84.0" y="171.6" text-anchor="start">London: 18</text>
             </g>
-            <g class="data-point" data-di="1" data-val="20" data-name="London" data-color="#4E79A7" data-ax="187.0" data-ay="178.0" data-xlabel="W2">
+            <g class="data-point" data-di="1" data-raw="20" data-val="20" data-name="London" data-color="#4E79A7" data-ax="187.0" data-ay="178.0" data-xlabel="W2">
               <rect class="hover-band" x="150.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="187.0" cy="198.0" r="8" class="hit-area" stroke="none"/>
+              <circle cx="187.0" cy="198.0" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="187.0" y1="92.0" x2="187.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="134.0" y="143.0" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="181.0,171.0 193.0,171.0 187.0,178.0"/>
               <rect class="tooltip-bullet" x="144.0" y="153.0" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="158.0" y="161.0" text-anchor="start">London: 20</text>
             </g>
-            <g class="data-point" data-di="2" data-val="22" data-name="London" data-color="#4E79A7" data-ax="261.0" data-ay="167.4" data-xlabel="W3">
+            <g class="data-point" data-di="2" data-raw="22" data-val="22" data-name="London" data-color="#4E79A7" data-ax="261.0" data-ay="167.4" data-xlabel="W3">
               <rect class="hover-band" x="224.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="261.0" cy="187.4" r="8" class="hit-area" stroke="none"/>
+              <circle cx="261.0" cy="187.4" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="261.0" y1="92.0" x2="261.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="208.0" y="132.4" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="255.0,160.4 267.0,160.4 261.0,167.4"/>
               <rect class="tooltip-bullet" x="218.0" y="142.4" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="232.0" y="150.4" text-anchor="start">London: 22</text>
             </g>
-            <g class="data-point" data-di="3" data-val="25" data-name="London" data-color="#4E79A7" data-ax="335.0" data-ay="151.5" data-xlabel="W4">
+            <g class="data-point" data-di="3" data-raw="25" data-val="25" data-name="London" data-color="#4E79A7" data-ax="335.0" data-ay="151.5" data-xlabel="W4">
               <rect class="hover-band" x="298.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="335.0" cy="171.5" r="8" class="hit-area" stroke="none"/>
+              <circle cx="335.0" cy="171.5" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="335.0" y1="92.0" x2="335.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="282.0" y="116.5" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="329.0,144.5 341.0,144.5 335.0,151.5"/>
               <rect class="tooltip-bullet" x="292.0" y="126.5" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="306.0" y="134.5" text-anchor="start">London: 25</text>
             </g>
-            <g class="data-point" data-di="4" data-val="27" data-name="London" data-color="#4E79A7" data-ax="409.0" data-ay="140.9" data-xlabel="W5">
+            <g class="data-point" data-di="4" data-raw="27" data-val="27" data-name="London" data-color="#4E79A7" data-ax="409.0" data-ay="140.9" data-xlabel="W5">
               <rect class="hover-band" x="372.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="409.0" cy="160.9" r="8" class="hit-area" stroke="none"/>
+              <circle cx="409.0" cy="160.9" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="409.0" y1="92.0" x2="409.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="356.0" y="105.9" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="403.0,133.9 415.0,133.9 409.0,140.9"/>
               <rect class="tooltip-bullet" x="366.0" y="115.9" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="380.0" y="123.9" text-anchor="start">London: 27</text>
             </g>
-            <g class="data-point" data-di="5" data-val="24" data-name="London" data-color="#4E79A7" data-ax="483.0" data-ay="156.8" data-xlabel="W6">
+            <g class="data-point" data-di="5" data-raw="24" data-val="24" data-name="London" data-color="#4E79A7" data-ax="483.0" data-ay="156.8" data-xlabel="W6">
               <rect class="hover-band" x="446.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="483.0" cy="176.8" r="8" class="hit-area" stroke="none"/>
+              <circle cx="483.0" cy="176.8" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="483.0" y1="92.0" x2="483.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="430.0" y="121.8" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="477.0,149.8 489.0,149.8 483.0,156.8"/>
               <rect class="tooltip-bullet" x="440.0" y="131.8" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="454.0" y="139.8" text-anchor="start">London: 24</text>
             </g>
-            <g class="data-point" data-di="6" data-val="21" data-name="London" data-color="#4E79A7" data-ax="557.0" data-ay="172.7" data-xlabel="W7">
+            <g class="data-point" data-di="6" data-raw="21" data-val="21" data-name="London" data-color="#4E79A7" data-ax="557.0" data-ay="172.7" data-xlabel="W7">
               <rect class="hover-band" x="520.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="557.0" cy="192.7" r="8" class="hit-area" stroke="none"/>
+              <circle cx="557.0" cy="192.7" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="557.0" y1="92.0" x2="557.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="504.0" y="137.7" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="551.0,165.7 563.0,165.7 557.0,172.7"/>
               <rect class="tooltip-bullet" x="514.0" y="147.7" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="528.0" y="155.7" text-anchor="start">London: 21</text>
             </g>
-            <g class="data-point" data-di="7" data-val="19" data-name="London" data-color="#4E79A7" data-ax="631.0" data-ay="183.3" data-xlabel="W8">
+            <g class="data-point" data-di="7" data-raw="19" data-val="19" data-name="London" data-color="#4E79A7" data-ax="631.0" data-ay="183.3" data-xlabel="W8">
               <rect class="hover-band" x="594.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="631.0" cy="203.3" r="8" class="hit-area" stroke="none"/>
+              <circle cx="631.0" cy="203.3" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="631.0" y1="92.0" x2="631.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="578.0" y="148.3" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="625.0,176.3 637.0,176.3 631.0,183.3"/>
               <rect class="tooltip-bullet" x="588.0" y="158.3" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="602.0" y="166.3" text-anchor="start">London: 19</text>
             </g>
-            <g class="data-point" data-di="0" data-val="28" data-name="Madrid" data-color="#F28E2B" data-ax="113.0" data-ay="135.6" data-xlabel="W1">
+            <g class="data-point" data-di="0" data-raw="28" data-val="28" data-name="Madrid" data-color="#F28E2B" data-ax="113.0" data-ay="135.6" data-xlabel="W1">
               <rect class="hover-band" x="76.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="113.0" cy="155.6" r="8" class="hit-area" stroke="none"/>
+              <circle cx="113.0" cy="155.6" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="113.0" y1="92.0" x2="113.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="60.0" y="100.6" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="107.0,128.6 119.0,128.6 113.0,135.6"/>
               <rect class="tooltip-bullet" x="70.0" y="110.6" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="84.0" y="118.6" text-anchor="start">Madrid: 28</text>
             </g>
-            <g class="data-point" data-di="1" data-val="31" data-name="Madrid" data-color="#F28E2B" data-ax="187.0" data-ay="119.7" data-xlabel="W2">
+            <g class="data-point" data-di="1" data-raw="31" data-val="31" data-name="Madrid" data-color="#F28E2B" data-ax="187.0" data-ay="119.7" data-xlabel="W2">
               <rect class="hover-band" x="150.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="187.0" cy="139.7" r="8" class="hit-area" stroke="none"/>
+              <circle cx="187.0" cy="139.7" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="187.0" y1="92.0" x2="187.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="134.0" y="84.7" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="181.0,112.7 193.0,112.7 187.0,119.7"/>
               <rect class="tooltip-bullet" x="144.0" y="94.7" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="158.0" y="102.7" text-anchor="start">Madrid: 31</text>
             </g>
-            <g class="data-point" data-di="2" data-val="34" data-name="Madrid" data-color="#F28E2B" data-ax="261.0" data-ay="103.8" data-xlabel="W3">
+            <g class="data-point" data-di="2" data-raw="34" data-val="34" data-name="Madrid" data-color="#F28E2B" data-ax="261.0" data-ay="103.8" data-xlabel="W3">
               <rect class="hover-band" x="224.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="261.0" cy="123.8" r="8" class="hit-area" stroke="none"/>
+              <circle cx="261.0" cy="123.8" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="261.0" y1="92.0" x2="261.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="208.0" y="68.8" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="255.0,96.8 267.0,96.8 261.0,103.8"/>
               <rect class="tooltip-bullet" x="218.0" y="78.8" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="232.0" y="86.8" text-anchor="start">Madrid: 34</text>
             </g>
-            <g class="data-point" data-di="3" data-val="38" data-name="Madrid" data-color="#F28E2B" data-ax="335.0" data-ay="82.6" data-xlabel="W4">
+            <g class="data-point" data-di="3" data-raw="38" data-val="38" data-name="Madrid" data-color="#F28E2B" data-ax="335.0" data-ay="82.6" data-xlabel="W4">
               <rect class="hover-band" x="298.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="335.0" cy="102.6" r="8" class="hit-area" stroke="none"/>
+              <circle cx="335.0" cy="102.6" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="335.0" y1="92.0" x2="335.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="282.0" y="47.6" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="329.0,75.6 341.0,75.6 335.0,82.6"/>
               <rect class="tooltip-bullet" x="292.0" y="57.6" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="306.0" y="65.6" text-anchor="start">Madrid: 38</text>
             </g>
-            <g class="data-point" data-di="4" data-val="40" data-name="Madrid" data-color="#F28E2B" data-ax="409.0" data-ay="72.0" data-xlabel="W5">
+            <g class="data-point" data-di="4" data-raw="40" data-val="40" data-name="Madrid" data-color="#F28E2B" data-ax="409.0" data-ay="72.0" data-xlabel="W5">
               <rect class="hover-band" x="372.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="409.0" cy="92.0" r="8" class="hit-area" stroke="none"/>
+              <circle cx="409.0" cy="92.0" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="409.0" y1="92.0" x2="409.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="356.0" y="37.0" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="403.0,65.0 415.0,65.0 409.0,72.0"/>
               <rect class="tooltip-bullet" x="366.0" y="47.0" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="380.0" y="55.0" text-anchor="start">Madrid: 40</text>
             </g>
-            <g class="data-point" data-di="5" data-val="37" data-name="Madrid" data-color="#F28E2B" data-ax="483.0" data-ay="87.9" data-xlabel="W6">
+            <g class="data-point" data-di="5" data-raw="37" data-val="37" data-name="Madrid" data-color="#F28E2B" data-ax="483.0" data-ay="87.9" data-xlabel="W6">
               <rect class="hover-band" x="446.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="483.0" cy="107.9" r="8" class="hit-area" stroke="none"/>
+              <circle cx="483.0" cy="107.9" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="483.0" y1="92.0" x2="483.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="430.0" y="52.9" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="477.0,80.9 489.0,80.9 483.0,87.9"/>
               <rect class="tooltip-bullet" x="440.0" y="62.9" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="454.0" y="70.9" text-anchor="start">Madrid: 37</text>
             </g>
-            <g class="data-point" data-di="6" data-val="33" data-name="Madrid" data-color="#F28E2B" data-ax="557.0" data-ay="109.1" data-xlabel="W7">
+            <g class="data-point" data-di="6" data-raw="33" data-val="33" data-name="Madrid" data-color="#F28E2B" data-ax="557.0" data-ay="109.1" data-xlabel="W7">
               <rect class="hover-band" x="520.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="557.0" cy="129.1" r="8" class="hit-area" stroke="none"/>
+              <circle cx="557.0" cy="129.1" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="557.0" y1="92.0" x2="557.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="504.0" y="74.1" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="551.0,102.1 563.0,102.1 557.0,109.1"/>
               <rect class="tooltip-bullet" x="514.0" y="84.1" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="528.0" y="92.1" text-anchor="start">Madrid: 33</text>
             </g>
-            <g class="data-point" data-di="7" data-val="30" data-name="Madrid" data-color="#F28E2B" data-ax="631.0" data-ay="125.0" data-xlabel="W8">
+            <g class="data-point" data-di="7" data-raw="30" data-val="30" data-name="Madrid" data-color="#F28E2B" data-ax="631.0" data-ay="125.0" data-xlabel="W8">
               <rect class="hover-band" x="594.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="631.0" cy="145.0" r="8" class="hit-area" stroke="none"/>
+              <circle cx="631.0" cy="145.0" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="631.0" y1="92.0" x2="631.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="578.0" y="90.0" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="625.0,118.0 637.0,118.0 631.0,125.0"/>
               <rect class="tooltip-bullet" x="588.0" y="100.0" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="602.0" y="108.0" text-anchor="start">Madrid: 30</text>
             </g>
-            <g class="data-point" data-di="0" data-val="14" data-name="Helsinki" data-color="#E15759" data-ax="113.0" data-ay="209.8" data-xlabel="W1">
+            <g class="data-point" data-di="0" data-raw="14" data-val="14" data-name="Helsinki" data-color="#E15759" data-ax="113.0" data-ay="209.8" data-xlabel="W1">
               <rect class="hover-band" x="76.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="113.0" cy="229.8" r="8" class="hit-area" stroke="none"/>
+              <circle cx="113.0" cy="229.8" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="113.0" y1="92.0" x2="113.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="52.8" y="174.8" width="120.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="107.0,202.8 119.0,202.8 113.0,209.8"/>
               <rect class="tooltip-bullet" x="62.8" y="184.8" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="76.8" y="192.8" text-anchor="start">Helsinki: 14</text>
             </g>
-            <g class="data-point" data-di="1" data-val="16" data-name="Helsinki" data-color="#E15759" data-ax="187.0" data-ay="199.2" data-xlabel="W2">
+            <g class="data-point" data-di="1" data-raw="16" data-val="16" data-name="Helsinki" data-color="#E15759" data-ax="187.0" data-ay="199.2" data-xlabel="W2">
               <rect class="hover-band" x="150.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="187.0" cy="219.2" r="8" class="hit-area" stroke="none"/>
+              <circle cx="187.0" cy="219.2" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="187.0" y1="92.0" x2="187.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="126.8" y="164.2" width="120.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="181.0,192.2 193.0,192.2 187.0,199.2"/>
               <rect class="tooltip-bullet" x="136.8" y="174.2" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="150.8" y="182.2" text-anchor="start">Helsinki: 16</text>
             </g>
-            <g class="data-point" data-di="2" data-val="18" data-name="Helsinki" data-color="#E15759" data-ax="261.0" data-ay="188.6" data-xlabel="W3">
+            <g class="data-point" data-di="2" data-raw="18" data-val="18" data-name="Helsinki" data-color="#E15759" data-ax="261.0" data-ay="188.6" data-xlabel="W3">
               <rect class="hover-band" x="224.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="261.0" cy="208.6" r="8" class="hit-area" stroke="none"/>
+              <circle cx="261.0" cy="208.6" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="261.0" y1="92.0" x2="261.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="200.8" y="153.6" width="120.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="255.0,181.6 267.0,181.6 261.0,188.6"/>
               <rect class="tooltip-bullet" x="210.8" y="163.6" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="224.8" y="171.6" text-anchor="start">Helsinki: 18</text>
             </g>
-            <g class="data-point" data-di="3" data-val="20" data-name="Helsinki" data-color="#E15759" data-ax="335.0" data-ay="178.0" data-xlabel="W4">
+            <g class="data-point" data-di="3" data-raw="20" data-val="20" data-name="Helsinki" data-color="#E15759" data-ax="335.0" data-ay="178.0" data-xlabel="W4">
               <rect class="hover-band" x="298.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="335.0" cy="198.0" r="8" class="hit-area" stroke="none"/>
+              <circle cx="335.0" cy="198.0" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="335.0" y1="92.0" x2="335.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="274.8" y="143.0" width="120.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="329.0,171.0 341.0,171.0 335.0,178.0"/>
               <rect class="tooltip-bullet" x="284.8" y="153.0" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="298.8" y="161.0" text-anchor="start">Helsinki: 20</text>
             </g>
-            <g class="data-point" data-di="4" data-val="22" data-name="Helsinki" data-color="#E15759" data-ax="409.0" data-ay="167.4" data-xlabel="W5">
+            <g class="data-point" data-di="4" data-raw="22" data-val="22" data-name="Helsinki" data-color="#E15759" data-ax="409.0" data-ay="167.4" data-xlabel="W5">
               <rect class="hover-band" x="372.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="409.0" cy="187.4" r="8" class="hit-area" stroke="none"/>
+              <circle cx="409.0" cy="187.4" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="409.0" y1="92.0" x2="409.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="348.8" y="132.4" width="120.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="403.0,160.4 415.0,160.4 409.0,167.4"/>
               <rect class="tooltip-bullet" x="358.8" y="142.4" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="372.8" y="150.4" text-anchor="start">Helsinki: 22</text>
             </g>
-            <g class="data-point" data-di="5" data-val="21" data-name="Helsinki" data-color="#E15759" data-ax="483.0" data-ay="172.7" data-xlabel="W6">
+            <g class="data-point" data-di="5" data-raw="21" data-val="21" data-name="Helsinki" data-color="#E15759" data-ax="483.0" data-ay="172.7" data-xlabel="W6">
               <rect class="hover-band" x="446.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="483.0" cy="192.7" r="8" class="hit-area" stroke="none"/>
+              <circle cx="483.0" cy="192.7" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="483.0" y1="92.0" x2="483.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="422.8" y="137.7" width="120.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="477.0,165.7 489.0,165.7 483.0,172.7"/>
               <rect class="tooltip-bullet" x="432.8" y="147.7" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="446.8" y="155.7" text-anchor="start">Helsinki: 21</text>
             </g>
-            <g class="data-point" data-di="6" data-val="17" data-name="Helsinki" data-color="#E15759" data-ax="557.0" data-ay="193.9" data-xlabel="W7">
+            <g class="data-point" data-di="6" data-raw="17" data-val="17" data-name="Helsinki" data-color="#E15759" data-ax="557.0" data-ay="193.9" data-xlabel="W7">
               <rect class="hover-band" x="520.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="557.0" cy="213.9" r="8" class="hit-area" stroke="none"/>
+              <circle cx="557.0" cy="213.9" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="557.0" y1="92.0" x2="557.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="496.8" y="158.9" width="120.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="551.0,186.9 563.0,186.9 557.0,193.9"/>
               <rect class="tooltip-bullet" x="506.8" y="168.9" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="520.8" y="176.9" text-anchor="start">Helsinki: 17</text>
             </g>
-            <g class="data-point" data-di="7" data-val="14" data-name="Helsinki" data-color="#E15759" data-ax="631.0" data-ay="209.8" data-xlabel="W8">
+            <g class="data-point" data-di="7" data-raw="14" data-val="14" data-name="Helsinki" data-color="#E15759" data-ax="631.0" data-ay="209.8" data-xlabel="W8">
               <rect class="hover-band" x="594.0" y="92.0" width="74.0" height="212.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="631.0" cy="229.8" r="8" class="hit-area" stroke="none"/>
+              <circle cx="631.0" cy="229.8" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="631.0" y1="92.0" x2="631.0" y2="304.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="570.8" y="174.8" width="120.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="625.0,202.8 637.0,202.8 631.0,209.8"/>
