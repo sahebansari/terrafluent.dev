@@ -28,7 +28,7 @@ or access that live outside the repo, roughly in order of impact:
 
 4. **NuGet backlinks** — ✅ DONE for Pdf, Html, Docx and Barcode (verified
    2026-12-13: `projectUrl` points at each product page). Still open for
-   TerraFluent.Chart.Reporting 2.1.0, which points at GitHub: set
+   TerraFluent.Chart.Reporting 2.3.0, which points at GitHub: set
    `<PackageProjectUrl>https://terrafluent.dev/chart/</PackageProjectUrl>` before the
    next publish.
 
@@ -63,7 +63,7 @@ or access that live outside the repo, roughly in order of impact:
   `sitemap.xml` lists.
 - The chart showcase is now a hub-and-spoke set, not one page. `/chart/showcase/`
   is a ~27 KB index carrying the site layout, a self-canonical and a meta
-  description; the 104 SVG specimens moved out to the 36 spoke pages, each
+  description; the 114 SVG specimens moved out to the 36 spoke pages, each
   specimen at exactly one URL. `scripts/split_showcase.py` generates all of it
   from `_showcase-source/showcase.html` — never hand-edit the generated pages.
 - Check the type pages are ranking for their own query rather than the hub:

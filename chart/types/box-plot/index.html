@@ -37,7 +37,7 @@ generated_by: scripts/split_showcase.py
               #pc-66 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-66 .grid-line     { stroke-width: 1; fill: none; }
               #pc-66 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-66 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-66 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-66 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-66 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-66 .data-point:hover .tooltip-bg,
@@ -57,9 +57,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-66 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-66 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-66 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-66 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-66 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-66 .data-point:focus { outline: none; }
@@ -112,7 +112,7 @@ generated_by: scripts/split_showcase.py
               <animate attributeName="x1" from="140.6" to="117.2" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
               <animate attributeName="x2" from="140.6" to="164.0" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </line>
-            <rect x="111.3" y="261.4" width="58.6" height="0" fill="#4E79A7" fill-opacity="0.3" stroke="#4E79A7" stroke-width="1.5">
+            <rect x="111.3" y="261.4" width="58.6" height="0" fill="#4E79A7" fill-opacity="0.35" stroke="#4E79A7" stroke-width="1.5">
               <animate attributeName="height" from="0" to="41.8" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
               <animate attributeName="y" from="261.4" to="240.5" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </rect>
@@ -131,7 +131,7 @@ generated_by: scripts/split_showcase.py
               <animate attributeName="x1" from="257.8" to="234.4" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
               <animate attributeName="x2" from="257.8" to="281.2" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </line>
-            <rect x="228.5" y="242.8" width="58.6" height="0" fill="#4E79A7" fill-opacity="0.3" stroke="#4E79A7" stroke-width="1.5">
+            <rect x="228.5" y="242.8" width="58.6" height="0" fill="#4E79A7" fill-opacity="0.35" stroke="#4E79A7" stroke-width="1.5">
               <animate attributeName="height" from="0" to="51.0" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
               <animate attributeName="y" from="242.8" to="217.3" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </rect>
@@ -150,7 +150,7 @@ generated_by: scripts/split_showcase.py
               <animate attributeName="x1" from="375.0" to="351.6" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
               <animate attributeName="x2" from="375.0" to="398.4" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </line>
-            <rect x="345.7" y="224.2" width="58.6" height="0" fill="#4E79A7" fill-opacity="0.3" stroke="#4E79A7" stroke-width="1.5">
+            <rect x="345.7" y="224.2" width="58.6" height="0" fill="#4E79A7" fill-opacity="0.35" stroke="#4E79A7" stroke-width="1.5">
               <animate attributeName="height" from="0" to="60.3" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
               <animate attributeName="y" from="224.2" to="194.1" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </rect>
@@ -169,7 +169,7 @@ generated_by: scripts/split_showcase.py
               <animate attributeName="x1" from="492.2" to="468.8" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
               <animate attributeName="x2" from="492.2" to="515.6" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </line>
-            <rect x="462.9" y="201.0" width="58.6" height="0" fill="#4E79A7" fill-opacity="0.3" stroke="#4E79A7" stroke-width="1.5">
+            <rect x="462.9" y="201.0" width="58.6" height="0" fill="#4E79A7" fill-opacity="0.35" stroke="#4E79A7" stroke-width="1.5">
               <animate attributeName="height" from="0" to="60.3" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
               <animate attributeName="y" from="201.0" to="170.9" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </rect>
@@ -188,7 +188,7 @@ generated_by: scripts/split_showcase.py
               <animate attributeName="x1" from="609.4" to="586.0" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
               <animate attributeName="x2" from="609.4" to="632.8" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </line>
-            <rect x="580.1" y="249.8" width="58.6" height="0" fill="#4E79A7" fill-opacity="0.3" stroke="#4E79A7" stroke-width="1.5">
+            <rect x="580.1" y="249.8" width="58.6" height="0" fill="#4E79A7" fill-opacity="0.35" stroke="#4E79A7" stroke-width="1.5">
               <animate attributeName="height" from="0" to="46.4" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
               <animate attributeName="y" from="249.8" to="226.6" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </rect>
@@ -196,7 +196,7 @@ generated_by: scripts/split_showcase.py
               <animate attributeName="opacity" from="0" to="1" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </line>
             <g id="pc-66-clip-tips">
-            <g class="data-point">
+            <g class="data-point" data-di="0" data-raw="130" data-val="130" data-name="Latency" data-color="#4E79A7" data-ax="140.6" data-ay="263.7" data-xlabel="Login">
               <rect class="hover-band" x="82.0" y="92" width="117.2" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="111.3" y="203.4" width="58.6" height="102.1" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="80.4" y="228.7" width="120.4" height="28.0" rx="4"/>
@@ -204,7 +204,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="90.4" y="238.7" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="104.4" y="246.7" text-anchor="start">Latency: 130</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="1" data-raw="170" data-val="170" data-name="Latency" data-color="#4E79A7" data-ax="257.8" data-ay="245.1" data-xlabel="Search">
               <rect class="hover-band" x="199.2" y="92" width="117.2" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="228.5" y="166.2" width="58.6" height="129.9" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="197.6" y="210.1" width="120.4" height="28.0" rx="4"/>
@@ -212,7 +212,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="207.6" y="220.1" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="221.6" y="228.1" text-anchor="start">Latency: 170</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="2" data-raw="210" data-val="210" data-name="Latency" data-color="#4E79A7" data-ax="375.0" data-ay="226.6" data-xlabel="Checkout">
               <rect class="hover-band" x="316.4" y="92" width="117.2" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="345.7" y="129.1" width="58.6" height="157.8" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="314.8" y="191.6" width="120.4" height="28.0" rx="4"/>
@@ -220,7 +220,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="324.8" y="201.6" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="338.8" y="209.6" text-anchor="start">Latency: 210</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="3" data-raw="260" data-val="260" data-name="Latency" data-color="#4E79A7" data-ax="492.2" data-ay="203.4" data-xlabel="Report">
               <rect class="hover-band" x="433.6" y="92" width="117.2" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="462.9" y="110.6" width="58.6" height="157.8" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="432.0" y="168.4" width="120.4" height="28.0" rx="4"/>
@@ -228,7 +228,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="442.0" y="178.4" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="456.0" y="186.4" text-anchor="start">Latency: 260</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="4" data-raw="160" data-val="160" data-name="Latency" data-color="#4E79A7" data-ax="609.4" data-ay="249.8" data-xlabel="Upload">
               <rect class="hover-band" x="550.8" y="92" width="117.2" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="580.1" y="184.8" width="58.6" height="116.0" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="549.2" y="214.8" width="120.4" height="28.0" rx="4"/>

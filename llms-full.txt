@@ -7808,7 +7808,7 @@ A live visual catalogue of every chart type and feature in TerraFluent.Chart.Rep
 
 For copy-paste code behind each chart type, see **[Chart Types](/docs/chart/chart-types/)**.
 
-_Catalogue of 104 charts · generated 2026-10-10 UTC._
+_Catalogue of 114 charts · generated 2026-12-24 UTC._
 
 | # | Chart | What it demonstrates |
 |---|---|---|
@@ -7916,6 +7916,16 @@ _Catalogue of 104 charts · generated 2026-10-10 UTC._
 | 102 | Grid Lines Toggle | GridLines(false) / HideGridLines() — show or hide the background plot grid. |
 | 103 | Daily Sales (10–31 Oct 2026) | XAxisDateTime(dates, "dd-MMM-yyyy") — 22 days of daily revenue and orders. |
 | 104 | Multi-Colour Bars (ColorByPoint) | ColorByPoint() — every column or bar in its own colour, from the theme palette or a custom list. |
+| 105 | Numeric X Axis | XYPoint — points are spaced by their X value; two curves and separate measurements share one axis. |
+| 106 | Time Axis with Gaps | XYPoint with dates — days without orders stay empty instead of closing up. |
+| 107 | Candlestick by Date | XAxisTime(dates) with YAxisStartAtZero(false) — no candles on the weekend. |
+| 108 | Range Selector on a Time Axis | RangeSelector(...) — drag the handles; the date labels get finer while zooming in. |
+| 109 | Data Binding | Bind(orders, b => b.X(o => o.Day)...) — reads dates and series from a list of objects. |
+| 110 | Stacked by X Value | StackNormal() with ShowDataTable() — series with different X values stack where they meet. |
+| 111 | Fitted Y Axis | YAxisStartAtZero(false) — small changes in large values become visible. |
+| 112 | Bands and Lines at Dates | PlotBands and PlotLines take dates through ToOADate(); the tooltip words its header with {x}. |
+| 113 | Tooltip — X Value and {x} | Hover the points: dates show by default; HeaderFormat("{x} 2026") adds the category on a category axis. |
+| 114 | Marks at the Plot Edge | Bubbles, scatter dots and dumbbell dots on the edge of the plot are drawn whole. |
 
 
 ====================================================================
@@ -7939,7 +7949,7 @@ All 26 chart types available in TerraFluent.Chart.Reporting, each with a complet
 | [Column](#4-column) | `AddColumn` | `double[]` | Category comparison |
 | [Bar (horizontal)](#5-bar-horizontal) | `AddBar` | `double[]` | Ranked categories |
 | [Pie / Donut](#6-pie--donut) | `Add` + `.AsPie()` | `double[]` | Part-of-whole |
-| [Scatter](#7-scatter) | `AddScatter` | `double[]` | Correlation / distribution |
+| [Scatter](#7-scatter) | `AddScatter` | `double[]` / `XYPoint[]` | Correlation / distribution |
 | [Waterfall](#8-waterfall) | `AddWaterfall` | `double?[]` + `bool[]` | Cumulative P&L |
 | [Gauge](#9-gauge) | `AddGauge` | single `double` | Single KPI dial |
 | [DataRing](#10-dataring) | `AddDataRing` | single `double` | Full-circle KPI ring |
@@ -8246,7 +8256,15 @@ string svg = ChartBuilder.Create()
     .RenderToSvg();
 ```
 
-**Rendered output:** Two sets of coloured dots plotted at their respective Y-values. No lines connect the dots. A legend distinguishes Team A (blue) from Team B (orange).
+**Rendered output:** Two sets of coloured dots plotted at their respective Y-values, evenly spaced. No lines connect the dots. A legend distinguishes Team A (blue) from Team B (orange).
+
+To plot one measure against another, give each dot its own X value:
+
+```csharp
+.AddScatter("Team A", new[] { new XYPoint(120, 62), new XYPoint(95, 58), new XYPoint(160, 74) })
+```
+
+See [Numeric and Time X-Axes](/docs/chart/advanced/#numeric-and-time-x-axes).
 
 ---
 
@@ -8770,6 +8788,8 @@ string svg = ChartBuilder.Create()
 
 **`GanttTask` properties:** `Name`, `Start`, `End`, optional `Color`, optional `Label`.
 
+The left margin widens to fit the longest task name, up to 45% of the chart width.
+
 ---
 
 ## 25. Sankey
@@ -8954,7 +8974,7 @@ Every built-in theme — including `Default` — has `ChartTheme.ModernStyle` se
 - Crisper separators between pie/donut slices.
 - Fading (gradient) area-chart fills instead of a flat opacity.
 - Lighter, horizontal-only grid lines.
-- In **Interactive** mode only: a full-height/width **hover band** that highlights the entire category column or row on mouse-over, in addition to the point-level tooltip.
+- In **Animated** and **Interactive** mode: a full-height/width **hover band** that highlights the entire category column or row on mouse-over, in addition to the point-level tooltip.
 
 `ChartTheme.Modern` is a dedicated preset (Material palette on a ghost-white background) for teams that want the modern look front-and-centre, but the styling itself is not tied to that one preset — it is on by default for every theme above.
 
@@ -8971,7 +8991,7 @@ string svg = ChartBuilder.Create()
     .RenderToSvg();
 ```
 
-With `ModernStyle = false`, columns/bars render with sharp corners and a flat fill, markers render as solid dots, and hover bands are omitted from Interactive output.
+With `ModernStyle = false`, columns/bars render with sharp corners and a flat fill, markers render as solid dots, and hover bands are omitted.
 
 ---
 
@@ -9468,6 +9488,27 @@ string svg = ChartBuilder.Create()
 
 **Output:** White box with no triangular pointer, subtle grey border, dark text. Minimal and clean.
 
+**Category, X value or date in the tooltip:**
+
+```csharp
+.Tooltip(t => t
+    .HeaderFormat("Week of {x}")
+    .PointFormat("{label}: {value}")
+    .ValueSuffix("%"))
+```
+
+**Output:** Two lines, e.g. "Week of 16 Mar 2026" in bold above "Present: 87.2%".
+
+| Token | Replaced by |
+|---|---|
+| `{x}` | The category, X value or date of the point |
+| `{label}` or `{series}` | The series name, or the slice name on a pie |
+| `{value}` | The value, with `ValuePrefix`, `ValueSuffix` and `ValueDecimals` applied |
+
+On a numeric or time X axis, the X value is shown above the series and value by default. A point there can lie between two axis labels, so the axis alone doesn't tell where it is. Setting your own `Format`, `HeaderFormat` or `PointFormat` replaces that default.
+
+The formats apply to the tooltip of a single point. A shared tooltip (`EnableShared()`) always lists the category, X value or date, followed by each series and its value.
+
 ---
 
 ## Legend Styling
@@ -9594,7 +9635,7 @@ string svg = ChartBuilder.Create()
     .RenderToSvg();
 ```
 
-**Output:** The SVG includes `<style>` blocks with `:hover` transitions and a `<script>` section that highlights the hovered data point and shows a tooltip pop-up. The tooltip is rendered with CSS positioning inside the SVG's foreignObject.
+**Output:** The SVG includes a `<style>` block whose `:hover` rules highlight the hovered data point and show its tooltip, and a `<script>` section for everything CSS can't do: legend toggle, shared tooltips, click handlers, export, and picking the nearest dot where dots are crowded. The tooltips themselves are plain SVG shapes and text.
 
 ---
 
@@ -9704,9 +9745,92 @@ await builder.RenderToHtmlFileAsync("output/chart.html", "Caption", cancellation
 
 **Output with rotation:** Category labels are rotated 45° counter-clockwise, preventing overlap on dense charts.
 
-### Numeric X-Axis (no categories)
+### Numeric and Time X-Axes
 
-Use `XAxis.Min`, `XAxis.Max`, and `XAxis.TickInterval` for charts with a numeric X dimension:
+By default, points are evenly spaced, one per category. Give each point its own X value with `XYPoint` to space them by that value:
+
+```csharp
+string svg = ChartBuilder.Create()
+    .Title("Stopping Distance")
+    .Size(700, 400)
+    .XAxis(x => { x.Title = "Speed (km/h)"; x.Min = 0; x.Max = 130; })
+    .YAxis("Distance (m)", min: 0)
+    .AsStatic()
+    .Series(s => s
+        .AddLine("Dry road", new[]
+        {
+            new XYPoint(30, 14), new XYPoint(50, 28), new XYPoint(100, 81), new XYPoint(130, 129)
+        })
+        .AddScatter("Measured", new[] { new XYPoint(42, 25), new XYPoint(88, 70) }))
+    .RenderToSvg();
+```
+
+**Output:** Both series share one axis from 0 to 130. The points at 30 and 50 are close together, and the one at 100 is further away.
+
+`Min`, `Max` and `TickInterval` are optional. Without them the axis covers the data and picks round labels.
+
+**Dates** work the same way and turn the axis into a time axis:
+
+```csharp
+string svg = ChartBuilder.Create()
+    .Title("Meter Readings")
+    .Size(700, 400)
+    .XAxisTime("d MMM yyyy")             // optional: sets the label format
+    .YAxisStartAtZero(false)             // optional: fits the Y axis to the data
+    .AsStatic()
+    .Series(s => s.AddLine("kWh", new[]
+    {
+        new XYPoint(new DateTime(2026, 1, 5),  1204),
+        new XYPoint(new DateTime(2026, 2, 2),  1251),
+        new XYPoint(new DateTime(2026, 4, 20), 1398)
+    }))
+    .RenderToSvg();
+```
+
+For series that only have values, such as candlesticks, give the dates to the axis. Days without data stay empty:
+
+```csharp
+.XAxisTime(new[] { new DateTime(2026, 3, 5), new DateTime(2026, 3, 6), new DateTime(2026, 3, 9) })
+.Series(s => s.AddCandlestick("Price", new[]
+{
+    new OhlcPoint(102, 110, 99, 108), new OhlcPoint(108, 112, 104, 105), new OhlcPoint(105, 107, 96, 98)
+}))
+```
+
+| Method | Spacing | Labels |
+|---|---|---|
+| `XAxisTime` | By the time between points | At round times, such as the start of a month |
+| `XAxisDateTime` | Even | The date of each point |
+
+Good to know:
+
+- **Dates as numbers.** `Min`, `Max`, `PlotBands`, `PlotLines` and annotations take dates in days: `date.ToOADate()`. `TickInterval` is a number of days.
+- **Categories.** A time axis ignores them. On an axis with categories, a numeric X value counts the categories, starting at 0.
+- **Order.** Lines and areas join points in the order given, so sort the data by X first.
+- **Trend lines.** Use `cfg.AutoInsight(ai => ai.TrendLine())`, which follows the X values. `AddLinearRegression` and the other computed overlays work on evenly spaced values.
+
+### Binding Your Own Objects
+
+`Bind` reads the series straight from a list of objects. Any numeric property works, including `decimal`:
+
+```csharp
+record Order(DateTime Day, decimal Total, int Count);
+
+string svg = ChartBuilder.Create()
+    .Title("Orders")
+    .Size(700, 400)
+    .YAxis2(y => y.Title = "Orders")
+    .AsStatic()
+    .Bind(orders, b => b
+        .X(o => o.Day)                   // or .Category(o => o.Name) for labels
+        .AddColumn("Total", o => o.Total)
+        .AddLine("Orders", o => o.Count, cfg => cfg.OnSecondaryAxis()))
+    .RenderToSvg();
+```
+
+### Numeric Labels on Evenly Spaced Points
+
+If the values were sampled at a fixed interval, plain numbers are enough. Set `XAxis.Min`, `XAxis.Max`, and `XAxis.TickInterval` to label the axis:
 
 ```csharp
 .XAxis(x =>
@@ -9757,6 +9881,16 @@ string svg = ChartBuilder.Create()
 **Output:** Columns scaled against the left axis (0–510+). The margin line floats independently scaled against the right axis (0–50 %). Both axis labels are visible.
 
 Each axis is sized only from its own series. The left axis ignores series bound with `OnSecondaryAxis()`, and with stacking it spans the stack totals. Axis ticks, bars, lines, plot bands and annotations all share the same range.
+
+### Fitting the Y-Axis to the Data
+
+The automatic range includes zero. For large values with small changes, such as a share price between 180 and 200, fit it to the data instead:
+
+```csharp
+.YAxisStartAtZero(false)     // .YAxis2StartAtZero(false) for the right-hand axis
+```
+
+Stacked and waterfall charts always include zero. Avoid this for columns and bars where readers compare lengths, because the lengths are no longer proportional to the values.
 
 ---
 
@@ -10005,7 +10139,7 @@ A `null` in a data array is treated as a missing value — the chart skips that 
 
 Rendering is fast for typical charts: a small column chart takes well under 1 ms. For large or dense data:
 
-- **Prefer `Static` mode for big series.** In Animated and Interactive modes every data point carries its own hover tooltip markup, about 1.8 KB per point, so a 5,000-point interactive line produces about 9 MB of SVG. Static output is several times smaller and faster to render and to display.
+- **Prefer `Static` mode for big series.** In Animated and Interactive modes every data point carries its own hover tooltip markup, about 1 KB per point, so a 5,000-point interactive line produces about 5 MB of SVG. Static output is about ten times smaller and faster to render and to display.
 - **Data labels scale linearly.** Collision-aware placement uses a spatial index: a 2,000-point labelled line renders in about 150 ms. Labels on thousands of points are rarely readable, though; label a single series or rely on tooltips.
 - **Stream large output.** `RenderToStream` / `RenderToStreamAsync` encode through a small buffer instead of allocating one byte array the size of the SVG.
 - **Thin the data before charting.** 50,000 points in a 700px-wide plot can't be told apart. Downsample on the server first.
@@ -10058,6 +10192,7 @@ All fluent methods return the builder they were called on, so every call can be 
 
 - [ChartBuilder](#chartbuilder) — the fluent entry point
 - [Series (ChartSeriesBuilder)](#series-chartseriesbuilder) — adding data series
+- [Data binding (BoundSeriesBuilder)](#data-binding-boundseriesbuilder) — reading series from your own objects
 - [SeriesBuilder](#seriesbuilder) — per-series styling
 - [LegendBuilder](#legendbuilder)
 - [TooltipBuilder](#tooltipbuilder)
@@ -10142,18 +10277,24 @@ These set the fallback type used by the generic `Series(s => s.Add(...))` method
 | `XAxis(string title, params string[] categories)` | Sets X-axis title + category labels. |
 | `XAxisFormat(string format)` | X-axis tick-label format string, e.g. `"{value} kg"`. |
 | `XAxisTickInterval(double interval)` | X-axis tick interval in data units (> 0). |
-| `XAxisDateTime(IEnumerable<DateTime> values, string? format = null)` | Uses a datetime X-axis. Labels are thinned by their rendered width (so long formats such as `"dd-MMM-yyyy"` never overlap), and the axis always ends on the final date. |
+| `XAxisTime(string? format = null)` | Uses a time axis: points are spaced by the time between them, and labels stand at round times. Series with date points ([`XYPoint`](#data-point-types)) do this by themselves; call it to set the label format, e.g. `"d MMM yyyy"`. Throws `FormatException` for an invalid format. |
+| `XAxisTime(IEnumerable<DateTime> values, string? format = null)` | Uses a time axis and gives the date of each data point, for series that only have values. |
+| `XAxisDateTime(IEnumerable<DateTime> values, string? format = null)` | Labels evenly spaced points with dates. Use `XAxisTime` to space them by time. Labels are thinned by their rendered width (so long formats such as `"dd-MMM-yyyy"` never overlap), and the axis always ends on the final date. |
 | `YAxis(Action<Axis> configure)` | Configures the primary Y-axis. |
 | `YAxis(string title, double? min = null, double? max = null)` | Sets Y-axis title + optional bounds. |
 | `YAxisFormat(string format)` | Y-axis tick-label format string. |
 | `YAxisTickInterval(double interval)` | Y-axis tick interval in data units (> 0). |
+| `YAxisStartAtZero(bool startAtZero = true)` | Pass `false` to fit the automatic Y-axis range to the data instead of including zero. Stacked and waterfall charts always include zero. Column and bar lengths are then no longer proportional to their values. |
 | `YAxisLogarithmic()` | Switches the primary Y-axis to a logarithmic scale. |
 | `YAxisInverted(bool inverted = true)` | Inverts the primary Y-axis direction. |
 | `YAxis2(Action<Axis> configure)` | Configures the secondary (right-hand) Y-axis. |
+| `YAxis2StartAtZero(bool startAtZero = true)` | The same for the secondary Y-axis. |
 | `YAxis2Logarithmic()` | Logarithmic scale on the secondary Y-axis. |
 | `YAxis2Inverted(bool inverted = true)` | Inverts the secondary Y-axis. |
 | `GridLines(bool visible = true)` | Shows/hides plot grid lines. |
 | `HideGridLines()` | Hides plot grid lines. |
+
+On a numeric or time X-axis, `XAxis(x => …)` also takes `Min`, `Max`, `TickInterval`, `PlotBands` and `PlotLines` in X values. On a time axis these are dates in days, as `DateTime.ToOADate()` returns them, and `TickInterval` is a number of days. See [Numeric and Time X-Axes](/docs/chart/advanced/#numeric-and-time-x-axes).
 
 ### Plot bands & lines
 
@@ -10194,6 +10335,7 @@ The label is **shown by default** and links to `https://terrafluent.dev`. Its **
 | Method | Description |
 |---|---|
 | `Series(Action<ChartSeriesBuilder> configure)` | Opens the series scope. See [Series](#series-chartseriesbuilder). |
+| `Bind<T>(IEnumerable<T> items, Action<BoundSeriesBuilder<T>> configure)` | Adds series whose values are read from your own objects. See [Data binding](#data-binding-boundseriesbuilder). |
 | `ClearSeries()` | Removes all series. |
 | `RemoveSeries(string name)` | Removes the first series matching `name`. |
 | `ShowDataLabels()` | Enables data labels on every series. |
@@ -10206,6 +10348,18 @@ The label is **shown by default** and links to `https://terrafluent.dev`. Its **
 | `ShowExportMenu(params string[] formats)` | Adds a multi-format export menu (`"SVG"`, `"PNG"`, `"JPEG"`, `"PDF"`). Omit for all four. |
 | `OnPointClick(string handler)` | Registers a JavaScript click handler for data points. |
 
+The handler receives `({ index, value, name, color, x, y, category }, mouseEvent)`. `value` is the exact, unformatted number, whatever the tooltip shows. For types with several numbers per point it is:
+
+| Series type | `value` |
+|---|---|
+| ColumnRange, AreaRange, ErrorBar, Dumbbell | High value |
+| Candlestick, OHLC | Close |
+| BoxPlot | Median |
+| Bubble | Z (the size) |
+| Gantt | Duration (`End - Start`) |
+
+Heatmap, Stream, Sankey and Parliament do not raise clicks.
+
 ### Labels, annotations & advanced layout
 
 | Method | Description |
@@ -10214,16 +10368,17 @@ The label is **shown by default** and links to `https://terrafluent.dev`. Its **
 | `Annotations(Action<AnnotationBuilder> configure)` | Adds free-form labels/lines/rects/circles. See [AnnotationBuilder](#annotationbuilder). |
 | `RangeSelector(Action<RangeSelectorOptions> configure)` | Adds the interactive navigator strip (Interactive mode). |
 | `SyncGroup(string groupId)` | Joins a synchronised-tooltip group shared by charts on the same page. |
-| `ShowDataTable(int rowHeight = 20, int fontSize = 10)` | Appends a data table of raw values beneath the chart. |
+| `ShowDataTable(int rowHeight = 20, int fontSize = 10)` | Appends a data table of exact values beneath the chart. Covers Line, Spline, Area, Column, Bar and Scatter series, uses each series' `DataLabel` format if it has one, has one row per X value on a numeric or time axis, and lists at most 30 rows (a note says how many there are in total). |
 | `ApplyTemplate(IChartTemplate template)` | Applies a preset template, overwriting only the settings it touches. |
 
 ### Accessibility & localization
 
 | Method | Description |
 |---|---|
+| `Id(string id)` | Fixes the `id` of the SVG and the prefix of every id in it, so the same chart renders to the same text every time. Letters, digits, hyphens and underscores, starting with a letter or underscore. Charts on one page need different ids; `Fork()` copies the id. |
 | `AriaLabel(string label)` | Overrides the accessible name (SVG `<title>` / `aria-label`). |
 | `AriaDescription(string description)` | Overrides the accessible description (SVG `<desc>`). |
-| `Culture(CultureInfo culture)` | Sets the culture for number formatting and the SVG `lang`. |
+| `Culture(CultureInfo culture)` | Sets the culture for every number drawn on the chart (ticks, data labels, tooltips, data table) and the SVG `lang`. |
 | `Culture(string cultureName)` | Sets the culture by name, e.g. `"de-DE"`. |
 | `RightToLeft(bool rtl = true)` | Enables RTL text direction. |
 
@@ -10234,6 +10389,13 @@ The label is **shown by default** and links to `https://terrafluent.dev`. Its **
 | `ThrowOnDataQualityErrors()` | `ChartBuilder` | Throws `DataQualityException` on render when an `Error`-severity issue is found. |
 | `AnalyzeDataQuality()` | `DataQualityReport` | Runs quality analysis without rendering. |
 | `GetLastDataQualityReport()` | `DataQualityReport?` | Returns the report from the most recent analysis or render (`null` before the first). |
+
+The report contains one `DataQualityWarning` per finding, with a `Category`. Two categories are about X values, and both have `Warning` severity:
+
+| Category | Meaning |
+|---|---|
+| `MissingXValues` | Points without a usable X value or date. They are left out of the chart. |
+| `UnsortedXValues` | A line, area or similar series goes back to a lower X value. Points are joined in the order given, so the line runs backwards there. |
 
 ### Render / output
 
@@ -10271,6 +10433,8 @@ Obtained inside `.Series(s => …)`. Each `Add*` method appends one series and r
 
 `null` values in a `double?[]` are treated as gaps (see `NullGap`).
 
+Every method in this table, `AddWaterfall` and the [computed overlays](#computed-overlays) also accept other numeric types, such as `int[]`, `List<decimal>` or `float?[]`.
+
 | Method | Data | Notes |
 |---|---|---|
 | `AddLine(name, data, configure?)` | `double[]` / `double?[]` | Straight-segment line. |
@@ -10285,6 +10449,27 @@ Obtained inside `.Series(s => …)`. Each `Add*` method appends one series and r
 | `AddStream(name, data, configure?)` | `double[]` / `double?[]` | ThemeRiver stacked band. |
 | `AddPie(name, data, configure?)` | `double[]` / `double?[]` | Pie/donut slices. |
 | `Add(name, data, configure?)` | `double[]` / `double?[]` | Uses the builder's default chart type (`AsX()`). |
+
+### Series with X values (`XYPoint`)
+
+These overloads space the points by their own X value, a number or a date, instead of evenly. Dates turn the X-axis into a time axis.
+
+| Method | Data | Notes |
+|---|---|---|
+| `AddLine(name, points, configure?)` | `IEnumerable<XYPoint>` | Points are joined in the order given. |
+| `AddSpline(name, points, configure?)` | `IEnumerable<XYPoint>` | Smooth curve through the points. |
+| `AddArea(name, points, configure?)` | `IEnumerable<XYPoint>` | Filled area. |
+| `AddColumn(name, points, configure?)` | `IEnumerable<XYPoint>` | Columns are as wide as the smallest distance between two of them allows. |
+| `AddScatter(name, points, configure?)` | `IEnumerable<XYPoint>` | Dots at their X and Y values. |
+
+```csharp
+.Series(s => s.AddLine("Speed", new[]
+{
+    new XYPoint(0, 10), new XYPoint(1, 20), new XYPoint(10, 40)
+}))
+```
+
+Use either numbers or dates for the whole chart: mixing them throws `ArgumentException`, also across `Series(…)` calls and with bubble series. The exception is an axis you set to time yourself, with `XAxisTime(…)`: numbers are then read as dates in days, as `DateTime.ToOADate()` returns them.
 
 ### Single-value series
 
@@ -10320,6 +10505,31 @@ Derive a new series from existing data.
 | `AddLinearRegression(name, sourceData, configure?)` | Least-squares trend line. |
 | `AddMovingAverage(name, sourceData, int period = 3, configure?)` | Simple moving average; first `period − 1` points are `null`. |
 | `AddExponentialSmoothing(name, sourceData, double alpha = 0.3, configure?)` | Exponentially-smoothed series. |
+
+---
+
+## Data binding (BoundSeriesBuilder)
+
+`TerraFluent.Chart.Reporting.Builder.BoundSeriesBuilder<T>`
+
+Obtained inside `.Bind(items, b => …)`. It reads one data point from each object. The objects are read once, in the order they are drawn.
+
+```csharp
+.Bind(orders, b => b
+    .Category(o => o.Month)
+    .AddColumn("Total", o => o.Total)
+    .AddLine("Orders", o => o.Count))
+```
+
+| Method | Description |
+|---|---|
+| `Category(Func<T, string?> label)` | Reads the X-axis labels, or the slice names of a pie. Replaces labels set earlier. |
+| `X(Func<T, DateTime> date)` | Reads the date of each point and uses a time axis. |
+| `X(Func<T, TValue> position)` | Reads a numeric X value for each point. |
+| `AddLine` · `AddSpline` · `AddArea` · `AddColumn` · `AddBar` · `AddScatter` · `AddPie` · `AddRadar` · `AddFunnel` · `AddTreemap` · `AddStream` · `Add` | `(name, value, configure?)`. `value` reads any numeric type; a nullable one leaves gaps. |
+| `AddWaterfall(name, value, isTotal?, configure?)` | `isTotal` marks the total bars. Without it, the first bar is the start and the last one the total. |
+
+`X()` applies to every series added in the same `Bind` call. It works with Line, Spline, Area, Column, Scatter, Waterfall and Stream series; any other type throws `InvalidOperationException`.
 
 ---
 
@@ -10368,7 +10578,7 @@ Passed to the `configure` lambda of every `Add*` method to style that one series
 | Method | Description |
 |---|---|
 | `MarkerSize(int radiusPx)` | Marker radius. |
-| `MarkerEnabled(bool enabled = true)` | Show/hide markers. |
+| `MarkerEnabled(bool enabled = true)` | Show/hide markers. Without markers, lines and areas have no tooltips (except lines and splines with a range selector). |
 | `MarkerSymbol(MarkerSymbol symbol)` | `Circle`, `Square`, `Diamond`, `Triangle`, `TriangleDown`. |
 
 ### Thresholds & gaps
@@ -10444,7 +10654,11 @@ Passed to the `configure` lambda of every `Add*` method to style that one series
 | Crosshair | `NoCrosshair()`, `CrosshairStyle(string color, int width = 1)` |
 | Behaviour | `EnableShared()`, `EnableFollowPointer()`, `TransitionDuration(double seconds)` |
 
-Format tokens: `{label}`, `{value}`, `{series}`.
+Format tokens: `{label}` or `{series}` for the series or slice name, `{value}`, and `{x}` for the category, X value or date.
+
+On a numeric or time X axis, the tooltip shows the X value on a line above the series and value. Set `Format("{label}: {value}")` to leave it out, or `HeaderFormat("Week of {x}")` to word it yourself. On a category axis, `HeaderFormat("{x}")` adds the category. Shared tooltips don't use the formats; they always list the category or X value and every series.
+
+A tooltip opens over the mark itself: the whole column, slice or bubble, and at least 16px across for small dots. Where such areas overlap, the dot nearest to the mouse reacts in Interactive mode; in Animated mode, which has no script, the one drawn last does.
 
 ---
 
@@ -10480,7 +10694,7 @@ Renders in **all** modes (including `Static`), is script/CSS-free, and survives 
 
 ## AnnotationBuilder
 
-`Annotations(a => …)` — coordinates are in data space (category index / axis value).
+`Annotations(a => …)` — coordinates are in data space: a category index or X value, and a Y-axis value. On a time axis, X is a date in days (`date.ToOADate()`).
 
 | Group | Methods |
 |---|---|
@@ -10563,7 +10777,7 @@ Accessed via `cfg.DonutCenter` on pie/donut and data-ring series.
 `BottomRight` (default) · `BottomLeft` · `TopRight` · `TopLeft`.
 
 ### AxisType
-`Linear` · `Logarithmic` · `DateTime`.
+`Linear` · `Logarithmic` · `DateTime` (date labels on evenly spaced points) · `Time` (points spaced by time).
 
 ### Stacking
 `None` (side-by-side) · `Normal` (cumulative) · `Percent` (100 %).
@@ -10666,6 +10880,7 @@ Also includes all standard CSS named colours (`Red`, `SteelBlue`, `ForestGreen`,
 
 | Type | Constructor | Purpose |
 |---|---|---|
+| `XYPoint` | `(double x, double? y)` or `(DateTime x, double? y)` | Point with its own X value, for Line, Spline, Area, Column and Scatter. Dates are drawn as given, without time-zone conversion. |
 | `BubblePoint` | `(double x, double y, double z)` | Bubble: position + size. |
 | `HeatmapPoint` | `(int col, int row, double value)` | Heatmap cell. |
 | `RangePoint` | `(double low, double high)` | ColumnRange, AreaRange, Dumbbell, ErrorBar. |
@@ -10682,13 +10897,25 @@ Also includes all standard CSS named colours (`Red`, `SteelBlue`, `ForestGreen`,
 
 `TerraFluent.Chart.Reporting.Builder.IChartBuilder`
 
-An interface mirroring the full `ChartBuilder` surface. Depend on `IChartBuilder` in your services for testable, decoupled code, and register the concrete builder in DI:
+An interface with most of the `ChartBuilder` methods; the exceptions are listed below. Depend on `IChartBuilder` in your services for testable, decoupled code, and register the concrete builder in DI:
 
 ```csharp
 services.AddScoped<IChartBuilder>(_ => ChartBuilder.Create());
 ```
 
-All chaining, configuration, and render methods listed above are available on the interface. The async render methods (`RenderToStreamAsync`, `RenderToFileAsync`, `RenderToHtmlFileAsync`) are present only on `net6.0` and newer targets.
+These methods from 2.2 are only on `ChartBuilder`. Through the interface, use the setting behind them:
+
+| `ChartBuilder` | Through `IChartBuilder` |
+|---|---|
+| `Id("sales")` | `GetOptions().Id = "sales"` |
+| `YAxisStartAtZero(false)` | `YAxis(y => y.StartAtZero = false)` |
+| `YAxis2StartAtZero(false)` | `YAxis2(y => y.StartAtZero = false)` |
+| `XAxisTime(dates, format)` | `XAxis(x => { x.Type = AxisType.Time; x.DateTimeValues.AddRange(dates); x.DateTimeLabelFormat = format; })` |
+| `Bind(items, …)` | `Series(s => …)` with the values selected by hand |
+
+Also only on `ChartBuilder`: `XAxisDateTime`, `YAxisLogarithmic`, `YAxisInverted`, `YAxis2Logarithmic`, `YAxis2Inverted`, `ShowCredits`, `HideCredits`, `LabelLayout`, `Annotations`, `OnPointClick`, `Responsive`, `RenderToDataUri` and `Clone` (use `Fork`).
+
+All other methods listed above are available on the interface. The async render methods (`RenderToStreamAsync`, `RenderToFileAsync`, `RenderToHtmlFileAsync`) are present only on `net6.0` and newer targets.
 
 ---
 
@@ -10715,7 +10942,7 @@ Animation and CSS hover are only emitted in **Animated** or **Interactive** rend
 .AsAnimated()   // SMIL animation + CSS hover, no JS
 ```
 
-### The export menu / tooltips / legend toggle don't work
+### The export menu / legend toggle / shared tooltips don't work
 Those features rely on embedded JavaScript, which is only produced in **Interactive** mode:
 
 ```csharp
@@ -10724,6 +10951,25 @@ Those features rely on embedded JavaScript, which is only produced in **Interact
 ```
 
 Interactive output is browser-only. For PDF or email, use `.AsStatic()`.
+
+The tooltip of a single point needs no JavaScript and also works in **Animated** mode. If it doesn't show, check that the SVG is inline in the page: a chart loaded with `<img src=…>` doesn't react to the mouse. Lines and areas with `MarkerEnabled(false)` have no tooltips either, except lines and splines on a chart with a range selector.
+
+### My tooltip suddenly shows a date or number above the value
+From 2.3, tooltips on a numeric or time X axis state the X value. To get the old text back, set the format yourself:
+
+```csharp
+.Tooltip(t => t.Format("{label}: {value}"))
+```
+
+### I can't reach a point that lies under another one
+Points at exactly the same place can't be told apart by the mouse. A shared tooltip lists all series at that X value:
+
+```csharp
+.AsInteractive()
+    .Tooltip(t => t.EnableShared())
+```
+
+For points that are only close together, use **Interactive** mode with 2.3 or later: the dot nearest to the mouse reacts.
 
 ### The chart renders but is blank / tiny inside a PDF or email
 PDF and email clients strip `<script>` and often ignore SMIL animation, so a chart that reveals itself via animation can appear empty. Use **Static** mode, which draws everything immediately:
@@ -10768,7 +11014,7 @@ Labels are placed automatically to avoid other labels, line series and markers. 
 - **Use tooltips.** Turn labels off and rely on tooltips in Animated/Interactive modes.
 
 ### Left Y-axis numbers don't match the bars
-Fixed in 2.1.0. Earlier versions sized the left axis from all series, including series on the secondary axis and the individual values of stacked series, so its tick labels could disagree with the bars. Upgrade to 2.1.0 or later.
+Fixed in 2.1.0 and 2.1.1. Version 2.0.0 sized the left axis from all series, including series on the secondary axis and the individual values of stacked series, so its tick labels could disagree with the bars. Version 2.1.0 still had the same kind of mismatch for bubble and waterfall charts, stacks with negative values, and some inverted or logarithmic axes. Upgrade to 2.1.1 or later.
 
 ---
 
@@ -10797,7 +11043,26 @@ If you omit `totals`, the first bar is treated as an absolute start and the last
 `StackNormal()` / `StackPercent()` apply to stackable types only: **Column**, **Bar**, **Area**, and **Line**. Stacking is ignored for Pie, Scatter, Gauge, etc.
 
 ### Scatter/bubble points look evenly spaced regardless of their X value
-Scatter is **category-indexed** — points are placed by their position in the series, not by a numeric X value. For a true numeric X position with a size dimension, use **Bubble** (`BubblePoint(x, y, z)`).
+Plain numbers are spaced evenly, by their position in the series. Use `XYPoint` to give each point its own X value or date:
+
+```csharp
+.AddScatter("Reps", new[] { new XYPoint(120, 62), new XYPoint(95, 58) })
+```
+
+Lines, splines, areas and columns accept `XYPoint` too. Before 2.2, only **Bubble** charts (`BubblePoint(x, y, z)`) had a numeric X position.
+
+### My line runs backwards
+Points are joined in the order given. Sort the data by X value or date first. `AnalyzeDataQuality()` reports this as `UnsortedXValues`.
+
+### Weekends and missing days take up space, or don't
+`XAxisTime` spaces points by time, so days without data leave a gap. `XAxisDateTime` spaces them evenly and leaves none.
+
+### The same chart renders to different text each time
+Ids are numbered in the order charts are rendered. Set a fixed one to cache or compare the output:
+
+```csharp
+.Id("monthly-sales")   // charts on one page need different ids
+```
 
 ### Values render with the wrong decimal/grouping format
 Number formatting follows the chart culture. Set it explicitly:
@@ -10806,7 +11071,7 @@ Number formatting follows the chart culture. Set it explicitly:
 .Culture("de-DE")   // 1.234,56
 ```
 
-Coordinates in the SVG geometry always use invariant formatting; only displayed tick/label text is localized.
+This applies to every number drawn on the chart: axis ticks, data labels, tooltips and the data table. Before 2.1.1 it only reached the axis ticks. Coordinates in the SVG geometry always use invariant formatting.
 
 ---
 
@@ -10820,6 +11085,10 @@ Coordinates in the SVG geometry always use invariant formatting; only displayed 
 | `ArgumentOutOfRangeException` on `FillOpacity` | Value outside `0.0`–`1.0` | Clamp to that range. |
 | `ArgumentOutOfRangeException` on `MarkerSize` | Size ≤ 0 | Pass a positive radius. |
 | `ArgumentException` on `XAxisFormat` | Empty/whitespace format | Provide a non-empty format string. |
+| `FormatException` on `XAxisTime` | Invalid .NET date format | Use a valid format, e.g. `"d MMM yyyy"`. |
+| `ArgumentException`: "puts numbers and dates on the same X axis" | `XYPoint` data mixes numbers and dates, or dates are combined with a bubble series | Use one of them for all points. |
+| `ArgumentException` on `Id` | Id starts with a digit or contains other characters | Use letters, digits, `-` and `_`, starting with a letter or `_`. |
+| `InvalidOperationException` on `Bind` | `X()` used with a type that has no X axis, such as Bar or Pie | Leave out `X()`, or bind that series separately. |
 | `ArgumentException` on `ChartTheme.Custom(colors: [])` | Empty palette array | Provide at least one colour, or pass `null`. |
 | `DirectoryNotFoundException` on `RenderToFile` | Target folder doesn't exist | Create the directory first. |
 | `DataQualityException` on render | `ThrowOnDataQualityErrors()` + an `Error` finding | Inspect `GetLastDataQualityReport()` and fix the data, or remove the guard. |
@@ -10905,7 +11174,7 @@ Builder: AddLine
 Draw line charts in C# as self-contained SVG with TerraFluent.Chart.Reporting. One AddLine call, 18 themes, no JavaScript and no browser. MIT licensed.
 
 Use it when:
-  - A continuous measure sampled at even intervals, where the reader's question is "which way is it going?"
+  - A continuous measure over time or another number, where the reader's question is "which way is it going?"
   - Comparing the shape of two to five series that share one unit and a similar range.
   - Long category runs — a line stays readable at 50 points where columns turn into a picket fence.
 
@@ -11385,7 +11654,6 @@ Use something else when:
 Related: pie, radar, treemap
 
 <!-- END chart-type-guidance -->
-
 # ---------- TerraFluent.Barcode ----------
 
 

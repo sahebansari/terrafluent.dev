@@ -37,7 +37,7 @@ generated_by: scripts/split_showcase.py
               #pc-53 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-53 .grid-line     { stroke-width: 1; fill: none; }
               #pc-53 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-53 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-53 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-53 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-53 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-53 .data-point:hover .tooltip-bg,
@@ -57,9 +57,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-53 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-53 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-53 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-53 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-53 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-53 .data-point:focus { outline: none; }
@@ -121,56 +121,56 @@ generated_by: scripts/split_showcase.py
             <text x="638.5" y="282.7" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="bold" fill="#FFFFFF" style="pointer-events:none">Cash</text>
             <text x="638.5" y="296.7" text-anchor="middle" dominant-baseline="central" font-size="10" fill="rgba(255,255,255,0.75)" style="pointer-events:none">300</text>
             <g id="pc-53-clip-tips">
-            <g class="data-point">
+            <g class="data-point" data-di="0" data-raw="3200" data-val="3.2k" data-name="Allocation" data-color="#4E79A7" data-ax="171.7" data-ay="208.0" data-xlabel="US Equities">
               <rect x="76.0" y="92.0" width="191.4" height="232.0" class="hit-area" stroke="none" rx="2"/>
               <rect class="tooltip-bg" x="93.5" y="173.0" width="156.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="165.7,201.0 177.7,201.0 171.7,208.0"/>
               <rect class="tooltip-bullet" x="103.5" y="183.0" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="117.5" y="191.0" text-anchor="start">US Equities: 3.2k</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="1" data-raw="1800" data-val="1.8k" data-name="Allocation" data-color="#F28E2B" data-ax="321.2" data-ay="208.0" data-xlabel="EU Equities">
               <rect x="267.4" y="92.0" width="107.6" height="232.0" class="hit-area" stroke="none" rx="2"/>
               <rect class="tooltip-bg" x="243.0" y="173.0" width="156.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="315.2,201.0 327.2,201.0 321.2,208.0"/>
               <rect class="tooltip-bullet" x="253.0" y="183.0" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="267.0" y="191.0" text-anchor="start">EU Equities: 1.8k</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="3" data-raw="1500" data-val="1.5k" data-name="Allocation" data-color="#76B7B2" data-ax="452.7" data-ay="158.9" data-xlabel="Gov Bonds">
               <rect x="375.0" y="92.0" width="155.5" height="133.8" class="hit-area" stroke="none" rx="2"/>
               <rect class="tooltip-bg" x="381.7" y="123.9" width="142.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="446.7,151.9 458.7,151.9 452.7,158.9"/>
               <rect class="tooltip-bullet" x="391.7" y="133.9" width="8" height="8" rx="2" fill="#76B7B2"/>
               <text class="tooltip-text" x="405.7" y="141.9" text-anchor="start">Gov Bonds: 1.5k</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="4" data-raw="1100" data-val="1.1k" data-name="Allocation" data-color="#59A14F" data-ax="452.7" data-ay="274.9" data-xlabel="Corp Bonds">
               <rect x="375.0" y="225.8" width="155.5" height="98.2" class="hit-area" stroke="none" rx="2"/>
               <rect class="tooltip-bg" x="378.1" y="239.9" width="149.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="446.7,267.9 458.7,267.9 452.7,274.9"/>
               <rect class="tooltip-bullet" x="388.1" y="249.9" width="8" height="8" rx="2" fill="#59A14F"/>
               <text class="tooltip-text" x="402.1" y="257.9" text-anchor="start">Corp Bonds: 1.1k</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="2" data-raw="900" data-val="900" data-name="Allocation" data-color="#E15759" data-ax="599.2" data-ay="137.4" data-xlabel="EM Equities">
               <rect x="530.5" y="92.0" width="137.5" height="90.8" class="hit-area" stroke="none" rx="2"/>
               <rect class="tooltip-bg" x="524.6" y="102.4" width="149.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="593.2,130.4 605.2,130.4 599.2,137.4"/>
               <rect class="tooltip-bullet" x="534.6" y="112.4" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="548.6" y="120.4" text-anchor="start">EM Equities: 900</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="5" data-raw="700" data-val="700" data-name="Allocation" data-color="#EDC948" data-ax="599.2" data-ay="218.1" data-xlabel="Real Estate">
               <rect x="530.5" y="182.8" width="137.5" height="70.6" class="hit-area" stroke="none" rx="2"/>
               <rect class="tooltip-bg" x="524.6" y="183.1" width="149.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="593.2,211.1 605.2,211.1 599.2,218.1"/>
               <rect class="tooltip-bullet" x="534.6" y="193.1" width="8" height="8" rx="2" fill="#EDC948"/>
               <text class="tooltip-text" x="548.6" y="201.1" text-anchor="start">Real Estate: 700</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="6" data-raw="400" data-val="400" data-name="Allocation" data-color="#B07AA1" data-ax="569.8" data-ay="288.7" data-xlabel="Commodities">
               <rect x="530.5" y="253.4" width="78.6" height="70.6" class="hit-area" stroke="none" rx="2"/>
               <rect class="tooltip-bg" x="495.2" y="253.7" width="149.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="563.8,281.7 575.8,281.7 569.8,288.7"/>
               <rect class="tooltip-bullet" x="505.2" y="263.7" width="8" height="8" rx="2" fill="#B07AA1"/>
               <text class="tooltip-text" x="519.2" y="271.7" text-anchor="start">Commodities: 400</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="7" data-raw="300" data-val="300" data-name="Allocation" data-color="#FF9DA7" data-ax="638.5" data-ay="288.7" data-xlabel="Cash">
               <rect x="609.1" y="253.4" width="58.9" height="70.6" class="hit-area" stroke="none" rx="2"/>
               <rect class="tooltip-bg" x="589.1" y="253.7" width="98.8" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="632.5,281.7 644.5,281.7 638.5,288.7"/>

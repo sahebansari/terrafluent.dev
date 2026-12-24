@@ -37,7 +37,7 @@ generated_by: scripts/split_showcase.py
               #pc-4 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-4 .grid-line     { stroke-width: 1; fill: none; }
               #pc-4 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-4 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-4 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-4 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-4 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-4 .data-point:hover .tooltip-bg,
@@ -57,9 +57,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-4 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-4 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-4 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-4 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-4 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-4 .data-point:focus { outline: none; }
@@ -135,7 +135,7 @@ generated_by: scripts/split_showcase.py
               </path>
             </g>
             <g id="pc-4-clip-tips">
-            <g class="data-point" data-di="0" data-val="8.4k" data-name="Units Sold" data-color="#4E79A7" data-ax="125.3" data-ay="82.0" data-xlabel="Electronics">
+            <g class="data-point" data-di="0" data-raw="8400" data-val="8.4k" data-name="Units Sold" data-color="#4E79A7" data-ax="125.3" data-ay="82.0" data-xlabel="Electronics">
               <rect class="hover-band" x="76.0" y="92" width="98.7" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="93.3" y="92.0" width="64.0" height="232.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="125.3" y1="92.0" x2="125.3" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -144,7 +144,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="60.7" y="57.0" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="74.7" y="65.0" text-anchor="start">Units Sold: 8.4k</text>
             </g>
-            <g class="data-point" data-di="1" data-val="5.2k" data-name="Units Sold" data-color="#4E79A7" data-ax="224.0" data-ay="170.4" data-xlabel="Clothing">
+            <g class="data-point" data-di="1" data-raw="5200" data-val="5.2k" data-name="Units Sold" data-color="#4E79A7" data-ax="224.0" data-ay="170.4" data-xlabel="Clothing">
               <rect class="hover-band" x="174.7" y="92" width="98.7" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="192.0" y="180.4" width="64.0" height="143.6" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="224.0" y1="92.0" x2="224.0" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -153,7 +153,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="159.4" y="145.4" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="173.4" y="153.4" text-anchor="start">Units Sold: 5.2k</text>
             </g>
-            <g class="data-point" data-di="2" data-val="3.1k" data-name="Units Sold" data-color="#4E79A7" data-ax="322.7" data-ay="228.4" data-xlabel="Books">
+            <g class="data-point" data-di="2" data-raw="3100" data-val="3.1k" data-name="Units Sold" data-color="#4E79A7" data-ax="322.7" data-ay="228.4" data-xlabel="Books">
               <rect class="hover-band" x="273.3" y="92" width="98.7" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="290.7" y="238.4" width="64.0" height="85.6" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="322.7" y1="92.0" x2="322.7" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -162,7 +162,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="258.1" y="203.4" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="272.1" y="211.4" text-anchor="start">Units Sold: 3.1k</text>
             </g>
-            <g class="data-point" data-di="3" data-val="6.7k" data-name="Units Sold" data-color="#4E79A7" data-ax="421.3" data-ay="129.0" data-xlabel="Home">
+            <g class="data-point" data-di="3" data-raw="6700" data-val="6.7k" data-name="Units Sold" data-color="#4E79A7" data-ax="421.3" data-ay="129.0" data-xlabel="Home">
               <rect class="hover-band" x="372.0" y="92" width="98.7" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="389.3" y="139.0" width="64.0" height="185.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="421.3" y1="92.0" x2="421.3" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -171,7 +171,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="356.7" y="104.0" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="370.7" y="112.0" text-anchor="start">Units Sold: 6.7k</text>
             </g>
-            <g class="data-point" data-di="4" data-val="4.3k" data-name="Units Sold" data-color="#4E79A7" data-ax="520.0" data-ay="195.2" data-xlabel="Sports">
+            <g class="data-point" data-di="4" data-raw="4300" data-val="4.3k" data-name="Units Sold" data-color="#4E79A7" data-ax="520.0" data-ay="195.2" data-xlabel="Sports">
               <rect class="hover-band" x="470.7" y="92" width="98.7" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="488.0" y="205.2" width="64.0" height="118.8" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="520.0" y1="92.0" x2="520.0" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -180,7 +180,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="455.4" y="170.2" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="469.4" y="178.2" text-anchor="start">Units Sold: 4.3k</text>
             </g>
-            <g class="data-point" data-di="5" data-val="2.8k" data-name="Units Sold" data-color="#4E79A7" data-ax="618.7" data-ay="236.7" data-xlabel="Toys">
+            <g class="data-point" data-di="5" data-raw="2800" data-val="2.8k" data-name="Units Sold" data-color="#4E79A7" data-ax="618.7" data-ay="236.7" data-xlabel="Toys">
               <rect class="hover-band" x="569.3" y="92" width="98.7" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="586.7" y="246.7" width="64.0" height="77.3" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="618.7" y1="92.0" x2="618.7" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>

@@ -112,14 +112,14 @@ One page per chart type — specimen, C# source, and when not to use it.
 ## Chart feature pages
 
 - [Chart Themes and Fills in C#](https://terrafluent.dev/chart/features/themes-and-fills/): Restyle any TerraFluent chart in C#: 18 built-in themes including dark and high-contrast, plus gradient fills, pattern fills, borders and marker styling.
-- [Chart Axes and Scales in C#](https://terrafluent.dev/chart/features/axes-and-scales/): Configure chart axes in C#: secondary Y-axis, logarithmic and date-time scales, inverted axes, tick intervals, plot bands, threshold zones and target lines.
+- [Chart Axes and Scales in C#](https://terrafluent.dev/chart/features/axes-and-scales/): Configure chart axes in C#: numeric and time X axes, secondary and logarithmic Y axes, a fitted Y range, tick intervals, plot bands and target lines.
 - [Chart Labels, Legends and Tooltips in C#](https://terrafluent.dev/chart/features/labels-legends-tooltips/): Control data labels, legend placement, tooltip styling and annotations on C# SVG charts — formatting, positioning and collision-aware label layout.
 - [Stacked and Combination Charts in C#](https://terrafluent.dev/chart/features/stacking-and-combos/): Build grouped, stacked and 100% stacked charts in C#, plus mixed-type and dual-axis combination charts, all as self-contained SVG.
 - [Chart Render Modes in C#](https://terrafluent.dev/chart/features/render-modes/): Choose how a C# chart renders: Static SVG for PDF and email, Animated SMIL, or Interactive with embedded JavaScript. Fixed or responsive width, and data-URI output.
 - [Interactive SVG Charts in C#](https://terrafluent.dev/chart/features/interactivity/): Add click handlers, legend toggles, SVG and PNG export, a data table toggle, a range selector and synchronized tooltips to C# charts — browser-only, opt-in.
 - [Accessible and Localized Charts in C#](https://terrafluent.dev/chart/features/accessibility-and-culture/): Make C# SVG charts accessible and localized: custom ARIA labels, right-to-left layout, CultureInfo number and date formatting, and explicit null-gap policy.
 - [Trend Lines and Analytics Overlays in C#](https://terrafluent.dev/chart/features/analytics-overlays/): Add computed series to C# charts: linear regression trend lines, moving averages, exponential smoothing, and AutoInsight annotations derived from the data.
-- [C# Chart Cookbook](https://terrafluent.dev/chart/cookbook/): Complete C# chart recipes: KPI dashboards, prebuilt report templates, chart variants with Fork, JSON round-trip serialization and drill-down charts.
+- [C# Chart Cookbook](https://terrafluent.dev/chart/cookbook/): Complete C# chart recipes: KPI dashboards, data binding, report templates, chart variants with Fork, JSON round-trip serialization and drill-down charts.
 
 <!-- END chart-spokes -->
 
@@ -132,7 +132,7 @@ One page per chart type — specimen, C# source, and when not to use it.
 - [TerraFluent.Docx.Reporting](https://terrafluent.dev/docx/): C# Word document library, no Office interop
 - [TerraFluent.Chart.Reporting](https://terrafluent.dev/chart/): C# SVG chart library, zero JavaScript required
 - [TerraFluent.Barcode](https://terrafluent.dev/barcode/): C# barcode and QR code generator, PNG/JPEG/SVG, zero dependencies
-- [Live chart showcase](https://terrafluent.dev/chart/showcase/): the gallery index — 26 chart types, 8 feature groups and a cookbook, 104 live SVG specimens across 36 pages
+- [Live chart showcase](https://terrafluent.dev/chart/showcase/): the gallery index — 26 chart types, 8 feature groups and a cookbook, 114 live SVG specimens across 36 pages
 - [Which package do I need?](https://terrafluent.dev/compare/): PDF vs HTML vs DOCX decision guide
 - [Sample output](https://terrafluent.dev/samples/): live rendered reports, Word documents, and runnable PDF samples
 

@@ -38,7 +38,7 @@ generated_by: scripts/split_showcase.py
               #pc-5 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-5 .grid-line     { stroke-width: 1; fill: none; }
               #pc-5 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-5 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-5 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-5 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-5 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-5 .data-point:hover .tooltip-bg,
@@ -58,9 +58,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-5 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-5 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-5 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-5 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-5 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-5 .data-point:focus { outline: none; }
@@ -161,7 +161,7 @@ generated_by: scripts/split_showcase.py
               </path>
             </g>
             <g id="pc-5-clip-tips">
-            <g class="data-point" data-di="0" data-val="500" data-name="Budget" data-color="#4E79A7" data-ax="120.2" data-ay="82.0" data-xlabel="Engineering">
+            <g class="data-point" data-di="0" data-raw="500" data-val="500" data-name="Budget" data-color="#4E79A7" data-ax="120.2" data-ay="82.0" data-xlabel="Engineering">
               <rect class="hover-band" x="82.0" y="92" width="127.2" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="94.7" y="92.0" width="50.9" height="232.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="120.2" y1="92.0" x2="120.2" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -170,7 +170,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="73.6" y="57.0" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="87.6" y="65.0" text-anchor="start">Budget: 500</text>
             </g>
-            <g class="data-point" data-di="1" data-val="200" data-name="Budget" data-color="#4E79A7" data-ax="247.4" data-ay="221.2" data-xlabel="Marketing">
+            <g class="data-point" data-di="1" data-raw="200" data-val="200" data-name="Budget" data-color="#4E79A7" data-ax="247.4" data-ay="221.2" data-xlabel="Marketing">
               <rect class="hover-band" x="209.2" y="92" width="127.2" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="221.9" y="231.2" width="50.9" height="92.8" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="247.4" y1="92.0" x2="247.4" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -179,7 +179,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="200.8" y="196.2" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="214.8" y="204.2" text-anchor="start">Budget: 200</text>
             </g>
-            <g class="data-point" data-di="2" data-val="350" data-name="Budget" data-color="#4E79A7" data-ax="374.6" data-ay="151.6" data-xlabel="Sales">
+            <g class="data-point" data-di="2" data-raw="350" data-val="350" data-name="Budget" data-color="#4E79A7" data-ax="374.6" data-ay="151.6" data-xlabel="Sales">
               <rect class="hover-band" x="336.4" y="92" width="127.2" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="349.1" y="161.6" width="50.9" height="162.4" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="374.6" y1="92.0" x2="374.6" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -188,7 +188,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="328.0" y="126.6" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="342.0" y="134.6" text-anchor="start">Budget: 350</text>
             </g>
-            <g class="data-point" data-di="3" data-val="280" data-name="Budget" data-color="#4E79A7" data-ax="501.8" data-ay="184.1" data-xlabel="Operations">
+            <g class="data-point" data-di="3" data-raw="280" data-val="280" data-name="Budget" data-color="#4E79A7" data-ax="501.8" data-ay="184.1" data-xlabel="Operations">
               <rect class="hover-band" x="463.6" y="92" width="127.2" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="476.3" y="194.1" width="50.9" height="129.9" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="501.8" y1="92.0" x2="501.8" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -197,7 +197,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="455.2" y="159.1" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="469.2" y="167.1" text-anchor="start">Budget: 280</text>
             </g>
-            <g class="data-point" data-di="4" data-val="120" data-name="Budget" data-color="#4E79A7" data-ax="629.0" data-ay="258.3" data-xlabel="HR">
+            <g class="data-point" data-di="4" data-raw="120" data-val="120" data-name="Budget" data-color="#4E79A7" data-ax="629.0" data-ay="258.3" data-xlabel="HR">
               <rect class="hover-band" x="590.8" y="92" width="127.2" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="603.5" y="268.3" width="50.9" height="55.7" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="629.0" y1="92.0" x2="629.0" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -206,7 +206,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="582.4" y="233.3" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="596.4" y="241.3" text-anchor="start">Budget: 120</text>
             </g>
-            <g class="data-point" data-di="0" data-val="470" data-name="Actual" data-color="#F28E2B" data-ax="171.0" data-ay="95.9" data-xlabel="Engineering">
+            <g class="data-point" data-di="0" data-raw="470" data-val="470" data-name="Actual" data-color="#F28E2B" data-ax="171.0" data-ay="95.9" data-xlabel="Engineering">
               <rect class="hover-band" x="82.0" y="92" width="127.2" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="145.6" y="105.9" width="50.9" height="218.1" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="171.0" y1="92.0" x2="171.0" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -215,7 +215,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="124.4" y="70.9" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="138.4" y="78.9" text-anchor="start">Actual: 470</text>
             </g>
-            <g class="data-point" data-di="1" data-val="230" data-name="Actual" data-color="#F28E2B" data-ax="298.2" data-ay="207.3" data-xlabel="Marketing">
+            <g class="data-point" data-di="1" data-raw="230" data-val="230" data-name="Actual" data-color="#F28E2B" data-ax="298.2" data-ay="207.3" data-xlabel="Marketing">
               <rect class="hover-band" x="209.2" y="92" width="127.2" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="272.8" y="217.3" width="50.9" height="106.7" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="298.2" y1="92.0" x2="298.2" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -224,7 +224,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="251.6" y="182.3" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="265.6" y="190.3" text-anchor="start">Actual: 230</text>
             </g>
-            <g class="data-point" data-di="2" data-val="310" data-name="Actual" data-color="#F28E2B" data-ax="425.4" data-ay="170.2" data-xlabel="Sales">
+            <g class="data-point" data-di="2" data-raw="310" data-val="310" data-name="Actual" data-color="#F28E2B" data-ax="425.4" data-ay="170.2" data-xlabel="Sales">
               <rect class="hover-band" x="336.4" y="92" width="127.2" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="400.0" y="180.2" width="50.9" height="143.8" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="425.4" y1="92.0" x2="425.4" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -233,7 +233,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="378.8" y="145.2" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="392.8" y="153.2" text-anchor="start">Actual: 310</text>
             </g>
-            <g class="data-point" data-di="3" data-val="295" data-name="Actual" data-color="#F28E2B" data-ax="552.6" data-ay="177.1" data-xlabel="Operations">
+            <g class="data-point" data-di="3" data-raw="295" data-val="295" data-name="Actual" data-color="#F28E2B" data-ax="552.6" data-ay="177.1" data-xlabel="Operations">
               <rect class="hover-band" x="463.6" y="92" width="127.2" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="527.2" y="187.1" width="50.9" height="136.9" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="552.6" y1="92.0" x2="552.6" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -242,7 +242,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="506.0" y="152.1" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="520.0" y="160.1" text-anchor="start">Actual: 295</text>
             </g>
-            <g class="data-point" data-di="4" data-val="108" data-name="Actual" data-color="#F28E2B" data-ax="679.8" data-ay="263.9" data-xlabel="HR">
+            <g class="data-point" data-di="4" data-raw="108" data-val="108" data-name="Actual" data-color="#F28E2B" data-ax="679.8" data-ay="263.9" data-xlabel="HR">
               <rect class="hover-band" x="590.8" y="92" width="127.2" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="654.4" y="273.9" width="50.9" height="50.1" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="679.8" y1="92.0" x2="679.8" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -286,7 +286,7 @@ generated_by: scripts/split_showcase.py
               #pc-19 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-19 .grid-line     { stroke-width: 1; fill: none; }
               #pc-19 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-19 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-19 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-19 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-19 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-19 .data-point:hover .tooltip-bg,
@@ -306,9 +306,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-19 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-19 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-19 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-19 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-19 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-19 .data-point:focus { outline: none; }
@@ -395,7 +395,7 @@ generated_by: scripts/split_showcase.py
               <animate attributeName="d" from="M562.8,147.2 L562.8,147.2 A0.0,0.0 0 0 1 562.8,147.2 L626.8,147.2 A0.0,0.0 0 0 1 626.8,147.2 L626.8,147.2 Z" to="M562.8,147.2 L562.8,95.0 A3.0,3.0 0 0 1 565.8,92.0 L623.8,92.0 A3.0,3.0 0 0 1 626.8,95.0 L626.8,147.2 Z" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </path>
             <g id="pc-19-clip-tips">
-            <g class="data-point">
+            <g class="data-point" data-di="0" data-raw="180" data-val="180" data-name="Product A" data-color="#4E79A7" data-ax="155.2" data-ay="249.7" data-xlabel="Q1">
               <rect class="hover-band" x="82.0" y="92" width="146.5" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="123.2" y="257.7" width="64.0" height="66.3" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="155.2" y1="92.0" x2="155.2" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -404,7 +404,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="97.8" y="224.7" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="111.8" y="232.7" text-anchor="start">Product A: 180</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="1" data-raw="220" data-val="220" data-name="Product A" data-color="#4E79A7" data-ax="301.8" data-ay="235.0" data-xlabel="Q2">
               <rect class="hover-band" x="228.5" y="92" width="146.5" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="269.8" y="243.0" width="64.0" height="81.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="301.8" y1="92.0" x2="301.8" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -413,7 +413,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="244.3" y="210.0" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="258.4" y="218.0" text-anchor="start">Product A: 220</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="2" data-raw="240" data-val="240" data-name="Product A" data-color="#4E79A7" data-ax="448.2" data-ay="227.6" data-xlabel="Q3">
               <rect class="hover-band" x="375.0" y="92" width="146.5" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="416.2" y="235.6" width="64.0" height="88.4" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="448.2" y1="92.0" x2="448.2" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -422,7 +422,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="390.9" y="202.6" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="404.9" y="210.6" text-anchor="start">Product A: 240</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="3" data-raw="280" data-val="280" data-name="Product A" data-color="#4E79A7" data-ax="594.8" data-ay="212.9" data-xlabel="Q4">
               <rect class="hover-band" x="521.5" y="92" width="146.5" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="562.8" y="220.9" width="64.0" height="103.1" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="594.8" y1="92.0" x2="594.8" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -431,7 +431,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="537.4" y="187.9" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="551.4" y="195.9" text-anchor="start">Product A: 280</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="0" data-raw="140" data-val="140" data-name="Product B" data-color="#F28E2B" data-ax="155.2" data-ay="198.2" data-xlabel="Q1">
               <rect class="hover-band" x="82.0" y="92" width="146.5" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="123.2" y="206.2" width="64.0" height="51.6" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="155.2" y1="92.0" x2="155.2" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -440,7 +440,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="97.8" y="173.2" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="111.8" y="181.2" text-anchor="start">Product B: 140</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="1" data-raw="160" data-val="160" data-name="Product B" data-color="#F28E2B" data-ax="301.8" data-ay="176.1" data-xlabel="Q2">
               <rect class="hover-band" x="228.5" y="92" width="146.5" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="269.8" y="184.1" width="64.0" height="58.9" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="301.8" y1="92.0" x2="301.8" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -449,7 +449,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="244.3" y="151.1" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="258.4" y="159.1" text-anchor="start">Product B: 160</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="2" data-raw="175" data-val="175" data-name="Product B" data-color="#F28E2B" data-ax="448.2" data-ay="163.2" data-xlabel="Q3">
               <rect class="hover-band" x="375.0" y="92" width="146.5" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="416.2" y="171.2" width="64.0" height="64.4" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="448.2" y1="92.0" x2="448.2" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -458,7 +458,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="390.9" y="138.2" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="404.9" y="146.2" text-anchor="start">Product B: 175</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="3" data-raw="200" data-val="200" data-name="Product B" data-color="#F28E2B" data-ax="594.8" data-ay="139.2" data-xlabel="Q4">
               <rect class="hover-band" x="521.5" y="92" width="146.5" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="562.8" y="147.2" width="64.0" height="73.7" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="594.8" y1="92.0" x2="594.8" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -467,7 +467,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="537.4" y="114.2" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="551.4" y="122.2" text-anchor="start">Product B: 200</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="0" data-raw="90" data-val="90" data-name="Product C" data-color="#E15759" data-ax="155.2" data-ay="165.0" data-xlabel="Q1">
               <rect class="hover-band" x="82.0" y="92" width="146.5" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="123.2" y="173.0" width="64.0" height="33.1" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="155.2" y1="92.0" x2="155.2" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -476,7 +476,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="101.4" y="140.0" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="115.4" y="148.0" text-anchor="start">Product C: 90</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="1" data-raw="110" data-val="110" data-name="Product C" data-color="#E15759" data-ax="301.8" data-ay="135.6" data-xlabel="Q2">
               <rect class="hover-band" x="228.5" y="92" width="146.5" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="269.8" y="143.6" width="64.0" height="40.5" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="301.8" y1="92.0" x2="301.8" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -485,7 +485,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="244.3" y="110.6" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="258.4" y="118.6" text-anchor="start">Product C: 110</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="2" data-raw="130" data-val="130" data-name="Product C" data-color="#E15759" data-ax="448.2" data-ay="115.3" data-xlabel="Q3">
               <rect class="hover-band" x="375.0" y="92" width="146.5" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="416.2" y="123.3" width="64.0" height="47.9" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="448.2" y1="92.0" x2="448.2" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -494,7 +494,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="390.9" y="90.3" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="404.9" y="98.3" text-anchor="start">Product C: 130</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="3" data-raw="150" data-val="150" data-name="Product C" data-color="#E15759" data-ax="594.8" data-ay="84.0" data-xlabel="Q4">
               <rect class="hover-band" x="521.5" y="92" width="146.5" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="562.8" y="92.0" width="64.0" height="55.2" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="594.8" y1="92.0" x2="594.8" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -540,7 +540,7 @@ generated_by: scripts/split_showcase.py
               #pc-20 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-20 .grid-line     { stroke-width: 1; fill: none; }
               #pc-20 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-20 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-20 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-20 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-20 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-20 .data-point:hover .tooltip-bg,
@@ -560,9 +560,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-20 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-20 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-20 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-20 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-20 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-20 .data-point:focus { outline: none; }
@@ -657,7 +657,7 @@ generated_by: scripts/split_showcase.py
             </path>
             <text x="595.6" y="123.6" text-anchor="middle" class="data-label" style="fill:#333333">23.81%</text>
             <g id="pc-20-clip-tips">
-            <g class="data-point">
+            <g class="data-point" data-di="0" data-raw="180" data-val="43.9" data-name="Product A" data-color="#4E79A7" data-ax="161.4" data-ay="214.1" data-xlabel="Q1">
               <rect class="hover-band" x="89.0" y="92" width="144.8" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="129.4" y="222.1" width="64.0" height="101.9" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="161.4" y1="92.0" x2="161.4" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -666,7 +666,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="100.4" y="189.1" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="114.4" y="197.1" text-anchor="start">Product A: 43.9</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="1" data-raw="220" data-val="44.9" data-name="Product A" data-color="#4E79A7" data-ax="306.1" data-ay="211.8" data-xlabel="Q2">
               <rect class="hover-band" x="233.8" y="92" width="144.8" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="274.1" y="219.8" width="64.0" height="104.2" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="306.1" y1="92.0" x2="306.1" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -675,7 +675,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="245.1" y="186.8" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="259.1" y="194.8" text-anchor="start">Product A: 44.9</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="2" data-raw="240" data-val="44.04" data-name="Product A" data-color="#4E79A7" data-ax="450.9" data-ay="213.8" data-xlabel="Q3">
               <rect class="hover-band" x="378.5" y="92" width="144.8" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="418.9" y="221.8" width="64.0" height="102.2" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="450.9" y1="92.0" x2="450.9" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -684,7 +684,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="386.3" y="188.8" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="400.3" y="196.8" text-anchor="start">Product A: 44.04</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="3" data-raw="280" data-val="44.44" data-name="Product A" data-color="#4E79A7" data-ax="595.6" data-ay="212.9" data-xlabel="Q4">
               <rect class="hover-band" x="523.2" y="92" width="144.8" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="563.6" y="220.9" width="64.0" height="103.1" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="595.6" y1="92.0" x2="595.6" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -693,7 +693,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="531.0" y="187.9" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="545.0" y="195.9" text-anchor="start">Product A: 44.44</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="0" data-raw="140" data-val="34.15" data-name="Product B" data-color="#F28E2B" data-ax="161.4" data-ay="134.9" data-xlabel="Q1">
               <rect class="hover-band" x="89.0" y="92" width="144.8" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="129.4" y="142.9" width="64.0" height="79.2" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="161.4" y1="92.0" x2="161.4" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -702,7 +702,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="96.8" y="109.9" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="110.8" y="117.9" text-anchor="start">Product B: 34.15</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="1" data-raw="160" data-val="32.65" data-name="Product B" data-color="#F28E2B" data-ax="306.1" data-ay="136.1" data-xlabel="Q2">
               <rect class="hover-band" x="233.8" y="92" width="144.8" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="274.1" y="144.1" width="64.0" height="75.8" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="306.1" y1="92.0" x2="306.1" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -711,7 +711,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="241.5" y="111.1" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="255.5" y="119.1" text-anchor="start">Product B: 32.65</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="2" data-raw="175" data-val="32.11" data-name="Product B" data-color="#F28E2B" data-ax="450.9" data-ay="139.3" data-xlabel="Q3">
               <rect class="hover-band" x="378.5" y="92" width="144.8" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="418.9" y="147.3" width="64.0" height="74.5" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="450.9" y1="92.0" x2="450.9" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -720,7 +720,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="386.3" y="114.3" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="400.3" y="122.3" text-anchor="start">Product B: 32.11</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="3" data-raw="200" data-val="31.75" data-name="Product B" data-color="#F28E2B" data-ax="595.6" data-ay="139.2" data-xlabel="Q4">
               <rect class="hover-band" x="523.2" y="92" width="144.8" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="563.6" y="147.2" width="64.0" height="73.7" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="595.6" y1="92.0" x2="595.6" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -729,7 +729,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="531.0" y="114.2" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="545.0" y="122.2" text-anchor="start">Product B: 31.75</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="0" data-raw="90" data-val="21.95" data-name="Product C" data-color="#E15759" data-ax="161.4" data-ay="84.0" data-xlabel="Q1">
               <rect class="hover-band" x="89.0" y="92" width="144.8" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="129.4" y="92.0" width="64.0" height="50.9" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="161.4" y1="92.0" x2="161.4" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -738,7 +738,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="96.8" y="59.0" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="110.8" y="67.0" text-anchor="start">Product C: 21.95</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="1" data-raw="110" data-val="22.45" data-name="Product C" data-color="#E15759" data-ax="306.1" data-ay="84.0" data-xlabel="Q2">
               <rect class="hover-band" x="233.8" y="92" width="144.8" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="274.1" y="92.0" width="64.0" height="52.1" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="306.1" y1="92.0" x2="306.1" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -747,7 +747,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="241.5" y="59.0" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="255.5" y="67.0" text-anchor="start">Product C: 22.45</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="2" data-raw="130" data-val="23.85" data-name="Product C" data-color="#E15759" data-ax="450.9" data-ay="84.0" data-xlabel="Q3">
               <rect class="hover-band" x="378.5" y="92" width="144.8" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="418.9" y="92.0" width="64.0" height="55.3" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="450.9" y1="92.0" x2="450.9" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -756,7 +756,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="386.3" y="59.0" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="400.3" y="67.0" text-anchor="start">Product C: 23.85</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="3" data-raw="150" data-val="23.81" data-name="Product C" data-color="#E15759" data-ax="595.6" data-ay="84.0" data-xlabel="Q4">
               <rect class="hover-band" x="523.2" y="92" width="144.8" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
             <rect x="563.6" y="92.0" width="64.0" height="55.2" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="595.6" y1="92.0" x2="595.6" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
@@ -802,7 +802,7 @@ generated_by: scripts/split_showcase.py
               #pc-21 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-21 .grid-line     { stroke-width: 1; fill: none; }
               #pc-21 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-21 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-21 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-21 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-21 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-21 .data-point:hover .tooltip-bg,
@@ -822,9 +822,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-21 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-21 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-21 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-21 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-21 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-21 .data-point:focus { outline: none; }
@@ -926,288 +926,288 @@ generated_by: scripts/split_showcase.py
             <circle cx="611.5" cy="159.3" r="4.0" fill="#E15759" stroke="#FFFFFF" stroke-width="1.5"/>
             <circle cx="662.5" cy="178.6" r="4.0" fill="#E15759" stroke="#FFFFFF" stroke-width="1.5"/>
             <g id="pc-21-clip-tips">
-            <g class="data-point" data-di="0" data-val="1.2k" data-name="Organic" data-color="#4E79A7" data-ax="101.5" data-ay="236.1" data-xlabel="Jan">
-              <circle cx="101.5" cy="256.1" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="0" data-raw="1200" data-val="1.2k" data-name="Organic" data-color="#4E79A7" data-ax="101.5" data-ay="236.1" data-xlabel="Jan">
+              <circle cx="101.5" cy="256.1" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="101.5" y1="92.0" x2="101.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="37.7" y="201.1" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="95.5,229.1 107.5,229.1 101.5,236.1"/>
               <rect class="tooltip-bullet" x="47.7" y="211.1" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="61.7" y="219.1" text-anchor="start">Organic: 1.2k</text>
             </g>
-            <g class="data-point" data-di="1" data-val="1.4k" data-name="Organic" data-color="#4E79A7" data-ax="152.5" data-ay="227.6" data-xlabel="Feb">
-              <circle cx="152.5" cy="247.6" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="1" data-raw="1350" data-val="1.4k" data-name="Organic" data-color="#4E79A7" data-ax="152.5" data-ay="227.6" data-xlabel="Feb">
+              <circle cx="152.5" cy="247.6" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="152.5" y1="92.0" x2="152.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="88.7" y="192.6" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="146.5,220.6 158.5,220.6 152.5,227.6"/>
               <rect class="tooltip-bullet" x="98.7" y="202.6" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="112.7" y="210.6" text-anchor="start">Organic: 1.4k</text>
             </g>
-            <g class="data-point" data-di="2" data-val="1.5k" data-name="Organic" data-color="#4E79A7" data-ax="203.5" data-ay="219.1" data-xlabel="Mar">
-              <circle cx="203.5" cy="239.1" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="2" data-raw="1500" data-val="1.5k" data-name="Organic" data-color="#4E79A7" data-ax="203.5" data-ay="219.1" data-xlabel="Mar">
+              <circle cx="203.5" cy="239.1" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="203.5" y1="92.0" x2="203.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="139.7" y="184.1" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="197.5,212.1 209.5,212.1 203.5,219.1"/>
               <rect class="tooltip-bullet" x="149.7" y="194.1" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="163.7" y="202.1" text-anchor="start">Organic: 1.5k</text>
             </g>
-            <g class="data-point" data-di="3" data-val="1.7k" data-name="Organic" data-color="#4E79A7" data-ax="254.5" data-ay="207.8" data-xlabel="Apr">
-              <circle cx="254.5" cy="227.8" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="3" data-raw="1700" data-val="1.7k" data-name="Organic" data-color="#4E79A7" data-ax="254.5" data-ay="207.8" data-xlabel="Apr">
+              <circle cx="254.5" cy="227.8" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="254.5" y1="92.0" x2="254.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="190.7" y="172.8" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="248.5,200.8 260.5,200.8 254.5,207.8"/>
               <rect class="tooltip-bullet" x="200.7" y="182.8" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="214.7" y="190.8" text-anchor="start">Organic: 1.7k</text>
             </g>
-            <g class="data-point" data-di="4" data-val="1.9k" data-name="Organic" data-color="#4E79A7" data-ax="305.5" data-ay="196.5" data-xlabel="May">
-              <circle cx="305.5" cy="216.5" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="4" data-raw="1900" data-val="1.9k" data-name="Organic" data-color="#4E79A7" data-ax="305.5" data-ay="196.5" data-xlabel="May">
+              <circle cx="305.5" cy="216.5" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="305.5" y1="92.0" x2="305.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="241.7" y="161.5" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="299.5,189.5 311.5,189.5 305.5,196.5"/>
               <rect class="tooltip-bullet" x="251.7" y="171.5" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="265.7" y="179.5" text-anchor="start">Organic: 1.9k</text>
             </g>
-            <g class="data-point" data-di="5" data-val="2.1k" data-name="Organic" data-color="#4E79A7" data-ax="356.5" data-ay="185.2" data-xlabel="Jun">
-              <circle cx="356.5" cy="205.2" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="5" data-raw="2100" data-val="2.1k" data-name="Organic" data-color="#4E79A7" data-ax="356.5" data-ay="185.2" data-xlabel="Jun">
+              <circle cx="356.5" cy="205.2" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="356.5" y1="92.0" x2="356.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="292.7" y="150.2" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="350.5,178.2 362.5,178.2 356.5,185.2"/>
               <rect class="tooltip-bullet" x="302.7" y="160.2" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="316.7" y="168.2" text-anchor="start">Organic: 2.1k</text>
             </g>
-            <g class="data-point" data-di="6" data-val="2.3k" data-name="Organic" data-color="#4E79A7" data-ax="407.5" data-ay="173.9" data-xlabel="Jul">
-              <circle cx="407.5" cy="193.9" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="6" data-raw="2300" data-val="2.3k" data-name="Organic" data-color="#4E79A7" data-ax="407.5" data-ay="173.9" data-xlabel="Jul">
+              <circle cx="407.5" cy="193.9" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="407.5" y1="92.0" x2="407.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="343.7" y="138.9" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="401.5,166.9 413.5,166.9 407.5,173.9"/>
               <rect class="tooltip-bullet" x="353.7" y="148.9" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="367.7" y="156.9" text-anchor="start">Organic: 2.3k</text>
             </g>
-            <g class="data-point" data-di="7" data-val="2.2k" data-name="Organic" data-color="#4E79A7" data-ax="458.5" data-ay="179.5" data-xlabel="Aug">
-              <circle cx="458.5" cy="199.5" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="7" data-raw="2200" data-val="2.2k" data-name="Organic" data-color="#4E79A7" data-ax="458.5" data-ay="179.5" data-xlabel="Aug">
+              <circle cx="458.5" cy="199.5" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="458.5" y1="92.0" x2="458.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="394.7" y="144.5" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="452.5,172.5 464.5,172.5 458.5,179.5"/>
               <rect class="tooltip-bullet" x="404.7" y="154.5" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="418.7" y="162.5" text-anchor="start">Organic: 2.2k</text>
             </g>
-            <g class="data-point" data-di="8" data-val="2k" data-name="Organic" data-color="#4E79A7" data-ax="509.5" data-ay="190.8" data-xlabel="Sep">
-              <circle cx="509.5" cy="210.8" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="8" data-raw="2000" data-val="2k" data-name="Organic" data-color="#4E79A7" data-ax="509.5" data-ay="190.8" data-xlabel="Sep">
+              <circle cx="509.5" cy="210.8" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="509.5" y1="92.0" x2="509.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="452.9" y="155.8" width="113.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="503.5,183.8 515.5,183.8 509.5,190.8"/>
               <rect class="tooltip-bullet" x="462.9" y="165.8" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="476.9" y="173.8" text-anchor="start">Organic: 2k</text>
             </g>
-            <g class="data-point" data-di="9" data-val="1.8k" data-name="Organic" data-color="#4E79A7" data-ax="560.5" data-ay="202.1" data-xlabel="Oct">
-              <circle cx="560.5" cy="222.1" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="9" data-raw="1800" data-val="1.8k" data-name="Organic" data-color="#4E79A7" data-ax="560.5" data-ay="202.1" data-xlabel="Oct">
+              <circle cx="560.5" cy="222.1" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="560.5" y1="92.0" x2="560.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="496.7" y="167.1" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="554.5,195.1 566.5,195.1 560.5,202.1"/>
               <rect class="tooltip-bullet" x="506.7" y="177.1" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="520.7" y="185.1" text-anchor="start">Organic: 1.8k</text>
             </g>
-            <g class="data-point" data-di="10" data-val="1.6k" data-name="Organic" data-color="#4E79A7" data-ax="611.5" data-ay="213.5" data-xlabel="Nov">
-              <circle cx="611.5" cy="233.5" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="10" data-raw="1600" data-val="1.6k" data-name="Organic" data-color="#4E79A7" data-ax="611.5" data-ay="213.5" data-xlabel="Nov">
+              <circle cx="611.5" cy="233.5" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="611.5" y1="92.0" x2="611.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="547.7" y="178.5" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="605.5,206.5 617.5,206.5 611.5,213.5"/>
               <rect class="tooltip-bullet" x="557.7" y="188.5" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="571.7" y="196.5" text-anchor="start">Organic: 1.6k</text>
             </g>
-            <g class="data-point" data-di="11" data-val="1.4k" data-name="Organic" data-color="#4E79A7" data-ax="662.5" data-ay="224.8" data-xlabel="Dec">
-              <circle cx="662.5" cy="244.8" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="11" data-raw="1400" data-val="1.4k" data-name="Organic" data-color="#4E79A7" data-ax="662.5" data-ay="224.8" data-xlabel="Dec">
+              <circle cx="662.5" cy="244.8" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="662.5" y1="92.0" x2="662.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="590.4" y="189.8" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="656.5,217.8 668.5,217.8 662.5,224.8"/>
               <rect class="tooltip-bullet" x="600.4" y="199.8" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="614.4" y="207.8" text-anchor="start">Organic: 1.4k</text>
             </g>
-            <g class="data-point" data-di="0" data-val="800" data-name="Direct" data-color="#F28E2B" data-ax="101.5" data-ay="190.8" data-xlabel="Jan">
-              <circle cx="101.5" cy="210.8" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="0" data-raw="800" data-val="800" data-name="Direct" data-color="#F28E2B" data-ax="101.5" data-ay="190.8" data-xlabel="Jan">
+              <circle cx="101.5" cy="210.8" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="101.5" y1="92.0" x2="101.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="44.9" y="155.8" width="113.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="95.5,183.8 107.5,183.8 101.5,190.8"/>
               <rect class="tooltip-bullet" x="54.9" y="165.8" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="68.9" y="173.8" text-anchor="start">Direct: 800</text>
             </g>
-            <g class="data-point" data-di="1" data-val="850" data-name="Direct" data-color="#F28E2B" data-ax="152.5" data-ay="179.5" data-xlabel="Feb">
-              <circle cx="152.5" cy="199.5" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="1" data-raw="850" data-val="850" data-name="Direct" data-color="#F28E2B" data-ax="152.5" data-ay="179.5" data-xlabel="Feb">
+              <circle cx="152.5" cy="199.5" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="152.5" y1="92.0" x2="152.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="95.9" y="144.5" width="113.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="146.5,172.5 158.5,172.5 152.5,179.5"/>
               <rect class="tooltip-bullet" x="105.9" y="154.5" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="119.9" y="162.5" text-anchor="start">Direct: 850</text>
             </g>
-            <g class="data-point" data-di="2" data-val="900" data-name="Direct" data-color="#F28E2B" data-ax="203.5" data-ay="168.2" data-xlabel="Mar">
-              <circle cx="203.5" cy="188.2" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="2" data-raw="900" data-val="900" data-name="Direct" data-color="#F28E2B" data-ax="203.5" data-ay="168.2" data-xlabel="Mar">
+              <circle cx="203.5" cy="188.2" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="203.5" y1="92.0" x2="203.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="146.9" y="133.2" width="113.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="197.5,161.2 209.5,161.2 203.5,168.2"/>
               <rect class="tooltip-bullet" x="156.9" y="143.2" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="170.9" y="151.2" text-anchor="start">Direct: 900</text>
             </g>
-            <g class="data-point" data-di="3" data-val="950" data-name="Direct" data-color="#F28E2B" data-ax="254.5" data-ay="154.0" data-xlabel="Apr">
-              <circle cx="254.5" cy="174.0" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="3" data-raw="950" data-val="950" data-name="Direct" data-color="#F28E2B" data-ax="254.5" data-ay="154.0" data-xlabel="Apr">
+              <circle cx="254.5" cy="174.0" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="254.5" y1="92.0" x2="254.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="197.9" y="119.0" width="113.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="248.5,147.0 260.5,147.0 254.5,154.0"/>
               <rect class="tooltip-bullet" x="207.9" y="129.0" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="221.9" y="137.0" text-anchor="start">Direct: 950</text>
             </g>
-            <g class="data-point" data-di="4" data-val="1k" data-name="Direct" data-color="#F28E2B" data-ax="305.5" data-ay="139.9" data-xlabel="May">
-              <circle cx="305.5" cy="159.9" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="4" data-raw="1000" data-val="1k" data-name="Direct" data-color="#F28E2B" data-ax="305.5" data-ay="139.9" data-xlabel="May">
+              <circle cx="305.5" cy="159.9" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="305.5" y1="92.0" x2="305.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="252.5" y="104.9" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="299.5,132.9 311.5,132.9 305.5,139.9"/>
               <rect class="tooltip-bullet" x="262.5" y="114.9" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="276.5" y="122.9" text-anchor="start">Direct: 1k</text>
             </g>
-            <g class="data-point" data-di="5" data-val="1.1k" data-name="Direct" data-color="#F28E2B" data-ax="356.5" data-ay="122.9" data-xlabel="Jun">
-              <circle cx="356.5" cy="142.9" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="5" data-raw="1100" data-val="1.1k" data-name="Direct" data-color="#F28E2B" data-ax="356.5" data-ay="122.9" data-xlabel="Jun">
+              <circle cx="356.5" cy="142.9" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="356.5" y1="92.0" x2="356.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="296.3" y="87.9" width="120.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="350.5,115.9 362.5,115.9 356.5,122.9"/>
               <rect class="tooltip-bullet" x="306.3" y="97.9" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="320.3" y="105.9" text-anchor="start">Direct: 1.1k</text>
             </g>
-            <g class="data-point" data-di="6" data-val="1.2k" data-name="Direct" data-color="#F28E2B" data-ax="407.5" data-ay="106.0" data-xlabel="Jul">
-              <circle cx="407.5" cy="126.0" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="6" data-raw="1200" data-val="1.2k" data-name="Direct" data-color="#F28E2B" data-ax="407.5" data-ay="106.0" data-xlabel="Jul">
+              <circle cx="407.5" cy="126.0" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="407.5" y1="92.0" x2="407.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="347.3" y="71.0" width="120.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="401.5,99.0 413.5,99.0 407.5,106.0"/>
               <rect class="tooltip-bullet" x="357.3" y="81.0" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="371.3" y="89.0" text-anchor="start">Direct: 1.2k</text>
             </g>
-            <g class="data-point" data-di="7" data-val="1.2k" data-name="Direct" data-color="#F28E2B" data-ax="458.5" data-ay="114.4" data-xlabel="Aug">
-              <circle cx="458.5" cy="134.4" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="7" data-raw="1150" data-val="1.2k" data-name="Direct" data-color="#F28E2B" data-ax="458.5" data-ay="114.4" data-xlabel="Aug">
+              <circle cx="458.5" cy="134.4" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="458.5" y1="92.0" x2="458.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="398.3" y="79.4" width="120.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="452.5,107.4 464.5,107.4 458.5,114.4"/>
               <rect class="tooltip-bullet" x="408.3" y="89.4" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="422.3" y="97.4" text-anchor="start">Direct: 1.2k</text>
             </g>
-            <g class="data-point" data-di="8" data-val="1.1k" data-name="Direct" data-color="#F28E2B" data-ax="509.5" data-ay="131.4" data-xlabel="Sep">
-              <circle cx="509.5" cy="151.4" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="8" data-raw="1050" data-val="1.1k" data-name="Direct" data-color="#F28E2B" data-ax="509.5" data-ay="131.4" data-xlabel="Sep">
+              <circle cx="509.5" cy="151.4" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="509.5" y1="92.0" x2="509.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="449.3" y="96.4" width="120.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="503.5,124.4 515.5,124.4 509.5,131.4"/>
               <rect class="tooltip-bullet" x="459.3" y="106.4" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="473.3" y="114.4" text-anchor="start">Direct: 1.1k</text>
             </g>
-            <g class="data-point" data-di="9" data-val="950" data-name="Direct" data-color="#F28E2B" data-ax="560.5" data-ay="148.4" data-xlabel="Oct">
-              <circle cx="560.5" cy="168.4" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="9" data-raw="950" data-val="950" data-name="Direct" data-color="#F28E2B" data-ax="560.5" data-ay="148.4" data-xlabel="Oct">
+              <circle cx="560.5" cy="168.4" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="560.5" y1="92.0" x2="560.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="503.9" y="113.4" width="113.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="554.5,141.4 566.5,141.4 560.5,148.4"/>
               <rect class="tooltip-bullet" x="513.9" y="123.4" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="527.9" y="131.4" text-anchor="start">Direct: 950</text>
             </g>
-            <g class="data-point" data-di="10" data-val="850" data-name="Direct" data-color="#F28E2B" data-ax="611.5" data-ay="165.4" data-xlabel="Nov">
-              <circle cx="611.5" cy="185.4" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="10" data-raw="850" data-val="850" data-name="Direct" data-color="#F28E2B" data-ax="611.5" data-ay="165.4" data-xlabel="Nov">
+              <circle cx="611.5" cy="185.4" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="611.5" y1="92.0" x2="611.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="554.9" y="130.4" width="113.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="605.5,158.4 617.5,158.4 611.5,165.4"/>
               <rect class="tooltip-bullet" x="564.9" y="140.4" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="578.9" y="148.4" text-anchor="start">Direct: 850</text>
             </g>
-            <g class="data-point" data-di="11" data-val="750" data-name="Direct" data-color="#F28E2B" data-ax="662.5" data-ay="182.3" data-xlabel="Dec">
-              <circle cx="662.5" cy="202.3" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="11" data-raw="750" data-val="750" data-name="Direct" data-color="#F28E2B" data-ax="662.5" data-ay="182.3" data-xlabel="Dec">
+              <circle cx="662.5" cy="202.3" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="662.5" y1="92.0" x2="662.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="604.8" y="147.3" width="113.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="656.5,175.3 668.5,175.3 662.5,182.3"/>
               <rect class="tooltip-bullet" x="614.8" y="157.3" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="628.8" y="165.3" text-anchor="start">Direct: 750</text>
             </g>
-            <g class="data-point" data-di="0" data-val="400" data-name="Referral" data-color="#E15759" data-ax="101.5" data-ay="168.2" data-xlabel="Jan">
-              <circle cx="101.5" cy="188.2" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="0" data-raw="400" data-val="400" data-name="Referral" data-color="#E15759" data-ax="101.5" data-ay="168.2" data-xlabel="Jan">
+              <circle cx="101.5" cy="188.2" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="101.5" y1="92.0" x2="101.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="37.7" y="133.2" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="95.5,161.2 107.5,161.2 101.5,168.2"/>
               <rect class="tooltip-bullet" x="47.7" y="143.2" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="61.7" y="151.2" text-anchor="start">Referral: 400</text>
             </g>
-            <g class="data-point" data-di="1" data-val="420" data-name="Referral" data-color="#E15759" data-ax="152.5" data-ay="155.7" data-xlabel="Feb">
-              <circle cx="152.5" cy="175.7" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="1" data-raw="420" data-val="420" data-name="Referral" data-color="#E15759" data-ax="152.5" data-ay="155.7" data-xlabel="Feb">
+              <circle cx="152.5" cy="175.7" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="152.5" y1="92.0" x2="152.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="88.7" y="120.7" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="146.5,148.7 158.5,148.7 152.5,155.7"/>
               <rect class="tooltip-bullet" x="98.7" y="130.7" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="112.7" y="138.7" text-anchor="start">Referral: 420</text>
             </g>
-            <g class="data-point" data-di="2" data-val="440" data-name="Referral" data-color="#E15759" data-ax="203.5" data-ay="143.3" data-xlabel="Mar">
-              <circle cx="203.5" cy="163.3" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="2" data-raw="440" data-val="440" data-name="Referral" data-color="#E15759" data-ax="203.5" data-ay="143.3" data-xlabel="Mar">
+              <circle cx="203.5" cy="163.3" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="203.5" y1="92.0" x2="203.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="139.7" y="108.3" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="197.5,136.3 209.5,136.3 203.5,143.3"/>
               <rect class="tooltip-bullet" x="149.7" y="118.3" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="163.7" y="126.3" text-anchor="start">Referral: 440</text>
             </g>
-            <g class="data-point" data-di="3" data-val="480" data-name="Referral" data-color="#E15759" data-ax="254.5" data-ay="126.9" data-xlabel="Apr">
-              <circle cx="254.5" cy="146.9" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="3" data-raw="480" data-val="480" data-name="Referral" data-color="#E15759" data-ax="254.5" data-ay="126.9" data-xlabel="Apr">
+              <circle cx="254.5" cy="146.9" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="254.5" y1="92.0" x2="254.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="190.7" y="91.9" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="248.5,119.9 260.5,119.9 254.5,126.9"/>
               <rect class="tooltip-bullet" x="200.7" y="101.9" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="214.7" y="109.9" text-anchor="start">Referral: 480</text>
             </g>
-            <g class="data-point" data-di="4" data-val="520" data-name="Referral" data-color="#E15759" data-ax="305.5" data-ay="110.5" data-xlabel="May">
-              <circle cx="305.5" cy="130.5" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="4" data-raw="520" data-val="520" data-name="Referral" data-color="#E15759" data-ax="305.5" data-ay="110.5" data-xlabel="May">
+              <circle cx="305.5" cy="130.5" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="305.5" y1="92.0" x2="305.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="241.7" y="75.5" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="299.5,103.5 311.5,103.5 305.5,110.5"/>
               <rect class="tooltip-bullet" x="251.7" y="85.5" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="265.7" y="93.5" text-anchor="start">Referral: 520</text>
             </g>
-            <g class="data-point" data-di="5" data-val="560" data-name="Referral" data-color="#E15759" data-ax="356.5" data-ay="91.2" data-xlabel="Jun">
-              <circle cx="356.5" cy="111.2" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="5" data-raw="560" data-val="560" data-name="Referral" data-color="#E15759" data-ax="356.5" data-ay="91.2" data-xlabel="Jun">
+              <circle cx="356.5" cy="111.2" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="356.5" y1="92.0" x2="356.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="292.7" y="56.2" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="350.5,84.2 362.5,84.2 356.5,91.2"/>
               <rect class="tooltip-bullet" x="302.7" y="66.2" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="316.7" y="74.2" text-anchor="start">Referral: 560</text>
             </g>
-            <g class="data-point" data-di="6" data-val="600" data-name="Referral" data-color="#E15759" data-ax="407.5" data-ay="72.0" data-xlabel="Jul">
-              <circle cx="407.5" cy="92.0" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="6" data-raw="600" data-val="600" data-name="Referral" data-color="#E15759" data-ax="407.5" data-ay="72.0" data-xlabel="Jul">
+              <circle cx="407.5" cy="92.0" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="407.5" y1="92.0" x2="407.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="343.7" y="37.0" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="401.5,65.0 413.5,65.0 407.5,72.0"/>
               <rect class="tooltip-bullet" x="353.7" y="47.0" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="367.7" y="55.0" text-anchor="start">Referral: 600</text>
             </g>
-            <g class="data-point" data-di="7" data-val="580" data-name="Referral" data-color="#E15759" data-ax="458.5" data-ay="81.6" data-xlabel="Aug">
-              <circle cx="458.5" cy="101.6" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="7" data-raw="580" data-val="580" data-name="Referral" data-color="#E15759" data-ax="458.5" data-ay="81.6" data-xlabel="Aug">
+              <circle cx="458.5" cy="101.6" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="458.5" y1="92.0" x2="458.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="394.7" y="46.6" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="452.5,74.6 464.5,74.6 458.5,81.6"/>
               <rect class="tooltip-bullet" x="404.7" y="56.6" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="418.7" y="64.6" text-anchor="start">Referral: 580</text>
             </g>
-            <g class="data-point" data-di="8" data-val="540" data-name="Referral" data-color="#E15759" data-ax="509.5" data-ay="100.9" data-xlabel="Sep">
-              <circle cx="509.5" cy="120.9" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="8" data-raw="540" data-val="540" data-name="Referral" data-color="#E15759" data-ax="509.5" data-ay="100.9" data-xlabel="Sep">
+              <circle cx="509.5" cy="120.9" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="509.5" y1="92.0" x2="509.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="445.7" y="65.9" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="503.5,93.9 515.5,93.9 509.5,100.9"/>
               <rect class="tooltip-bullet" x="455.7" y="75.9" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="469.7" y="83.9" text-anchor="start">Referral: 540</text>
             </g>
-            <g class="data-point" data-di="9" data-val="500" data-name="Referral" data-color="#E15759" data-ax="560.5" data-ay="120.1" data-xlabel="Oct">
-              <circle cx="560.5" cy="140.1" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="9" data-raw="500" data-val="500" data-name="Referral" data-color="#E15759" data-ax="560.5" data-ay="120.1" data-xlabel="Oct">
+              <circle cx="560.5" cy="140.1" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="560.5" y1="92.0" x2="560.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="496.7" y="85.1" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="554.5,113.1 566.5,113.1 560.5,120.1"/>
               <rect class="tooltip-bullet" x="506.7" y="95.1" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="520.7" y="103.1" text-anchor="start">Referral: 500</text>
             </g>
-            <g class="data-point" data-di="10" data-val="460" data-name="Referral" data-color="#E15759" data-ax="611.5" data-ay="139.3" data-xlabel="Nov">
-              <circle cx="611.5" cy="159.3" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="10" data-raw="460" data-val="460" data-name="Referral" data-color="#E15759" data-ax="611.5" data-ay="139.3" data-xlabel="Nov">
+              <circle cx="611.5" cy="159.3" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="611.5" y1="92.0" x2="611.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="547.7" y="104.3" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="605.5,132.3 617.5,132.3 611.5,139.3"/>
               <rect class="tooltip-bullet" x="557.7" y="114.3" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="571.7" y="122.3" text-anchor="start">Referral: 460</text>
             </g>
-            <g class="data-point" data-di="11" data-val="420" data-name="Referral" data-color="#E15759" data-ax="662.5" data-ay="158.6" data-xlabel="Dec">
-              <circle cx="662.5" cy="178.6" r="8" class="hit-area" stroke="none"/>
+            <g class="data-point" data-di="11" data-raw="420" data-val="420" data-name="Referral" data-color="#E15759" data-ax="662.5" data-ay="158.6" data-xlabel="Dec">
+              <circle cx="662.5" cy="178.6" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="662.5" y1="92.0" x2="662.5" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="590.4" y="123.6" width="127.6" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="656.5,151.6 668.5,151.6 662.5,158.6"/>
@@ -1307,6 +1307,352 @@ generated_by: scripts/split_showcase.py
 
 <figure class="spec">
   <figcaption class="spec-caption">
+    <h2>Stacked by X Value</h2>
+    <p>StackNormal() with ShowDataTable() — series with different X values stack where they meet.</p>
+  </figcaption>
+  <div class="spec-frame">
+<svg id="pc-115" xmlns="http://www.w3.org/2000/svg" width="760" height="580" viewBox="0 0 760 580" role="img" aria-labelledby="pc-115-title" aria-describedby="pc-115-desc">
+            <title id="pc-115-title">Stock by Delivery</title>
+            <desc id="pc-115-desc">Stock by Delivery — Series: Books, Pens. X axis from 1 to 4. Values range from 5 to 10.</desc>
+            <style>
+              #pc-115 text           { font-family: Inter, 'Helvetica Neue', Arial, sans-serif; }
+              #pc-115 .chart-title   { font: bold 16px Inter, 'Helvetica Neue', Arial, sans-serif; fill: #333333; }
+              #pc-115 .chart-subtitle{ font: 12px Inter, 'Helvetica Neue', Arial, sans-serif; fill: #333333; }
+              #pc-115 .axis-label    { font: 12px Inter, 'Helvetica Neue', Arial, sans-serif; fill: #333333; }
+              #pc-115 .axis-title    { font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; fill: #333333; }
+              #pc-115 .legend-label  { font: 12px Inter, 'Helvetica Neue', Arial, sans-serif; fill: #333333; }
+              #pc-115 .data-label    { font: bold 11px Inter, 'Helvetica Neue', Arial, sans-serif; fill: #333333; pointer-events: none; }
+              #pc-115 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
+              #pc-115 .grid-line     { stroke-width: 1; fill: none; }
+              #pc-115 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
+              #pc-115 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
+              #pc-115 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
+              #pc-115 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
+              #pc-115 .data-point:hover .tooltip-bg,
+              #pc-115 .data-point:hover .tooltip-text,
+              #pc-115 .data-point:hover .tooltip-bullet { opacity: 1; }
+              #pc-115 .crosshair-x { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
+              #pc-115 .data-point:hover .crosshair-x { opacity: 1; }
+              #pc-115 .hover-band { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
+              #pc-115 .data-point:hover .hover-band { opacity: 1; }
+              #pc-115 .hit-area {
+                  fill: transparent;
+                  stroke: rgba(99,102,241,0.00);
+                  stroke-width: 1.5;
+                  pointer-events: all;
+                  transition: fill 0.15s ease, stroke 0.15s ease; }
+              #pc-115 .data-point:hover .hit-area {
+                  fill: rgba(99,102,241,0.15);
+                  stroke: rgba(99,102,241,0.50); }
+              #pc-115 .data-point circle.hit-area {
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-115 .data-point:hover circle.hit-area { stroke-width: 3; }
+              #pc-115 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
+              #pc-115 .data-point:hover .gauge-highlight { opacity: 1; }
+              #pc-115 .data-point:focus { outline: none; }
+              #pc-115 .data-point:focus-visible { outline: 2px solid rgba(99,102,241,0.70); outline-offset: 2px; }
+              #pc-115 .tf-li:focus { outline: none; }
+              #pc-115 .tf-li:focus-visible { outline: 2px solid rgba(99,102,241,0.70); outline-offset: 3px; }
+              #pc-115 .tf-export-btn:focus { outline: none; }
+              #pc-115 .tf-export-btn:focus-visible { outline: 2px solid rgba(99,102,241,0.70); outline-offset: 2px; }
+              #pc-115 .tf-export-btn:hover .tf-export-bg { fill: rgba(99,102,241,0.18); stroke: rgba(99,102,241,0.50); }
+              #pc-115 .tf-export-item { cursor: pointer; }
+              #pc-115 .tf-export-item:hover .tf-export-item-bg { fill: rgba(99,102,241,0.70); }
+              #pc-115 .tf-export-item:hover .tf-export-item-lbl { fill: #fff; }
+            </style>
+            <rect aria-hidden="true" width="760" height="580" rx="12" ry="12" fill="#FFFFFF"/>
+            <text x="380" y="42" text-anchor="middle" class="chart-title" fill="#333333">Stock by Delivery</text>
+            <clipPath id="pc-115-clip"><rect x="76" y="92" width="652" height="272"/></clipPath>
+            <filter id="pc-115-clip-shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.22"/>
+            </filter>
+            <line aria-hidden="true" class="grid-line" stroke="#EFEFEF" stroke-opacity="0.45" x1="76" y1="364.0" x2="728" y2="364.0"/>
+            <text class="axis-label" x="70" y="368.0" text-anchor="end" fill="#333333">0</text>
+            <line aria-hidden="true" class="grid-line" stroke="#EFEFEF" stroke-opacity="0.45" x1="76" y1="330.0" x2="728" y2="330.0"/>
+            <text class="axis-label" x="70" y="334.0" text-anchor="end" fill="#333333">2</text>
+            <line aria-hidden="true" class="grid-line" stroke="#EFEFEF" stroke-opacity="0.45" x1="76" y1="296.0" x2="728" y2="296.0"/>
+            <text class="axis-label" x="70" y="300.0" text-anchor="end" fill="#333333">4</text>
+            <line aria-hidden="true" class="grid-line" stroke="#EFEFEF" stroke-opacity="0.45" x1="76" y1="262.0" x2="728" y2="262.0"/>
+            <text class="axis-label" x="70" y="266.0" text-anchor="end" fill="#333333">6</text>
+            <line aria-hidden="true" class="grid-line" stroke="#EFEFEF" stroke-opacity="0.45" x1="76" y1="228.0" x2="728" y2="228.0"/>
+            <text class="axis-label" x="70" y="232.0" text-anchor="end" fill="#333333">8</text>
+            <line aria-hidden="true" class="grid-line" stroke="#EFEFEF" stroke-opacity="0.45" x1="76" y1="194.0" x2="728" y2="194.0"/>
+            <text class="axis-label" x="70" y="198.0" text-anchor="end" fill="#333333">10</text>
+            <line aria-hidden="true" class="grid-line" stroke="#EFEFEF" stroke-opacity="0.45" x1="76" y1="160.0" x2="728" y2="160.0"/>
+            <text class="axis-label" x="70" y="164.0" text-anchor="end" fill="#333333">12</text>
+            <line aria-hidden="true" class="grid-line" stroke="#EFEFEF" stroke-opacity="0.45" x1="76" y1="126.0" x2="728" y2="126.0"/>
+            <text class="axis-label" x="70" y="130.0" text-anchor="end" fill="#333333">14</text>
+            <line aria-hidden="true" class="grid-line" stroke="#EFEFEF" stroke-opacity="0.45" x1="76" y1="92.0" x2="728" y2="92.0"/>
+            <text class="axis-label" x="70" y="96.0" text-anchor="end" fill="#333333">16</text>
+            <line class="axis-line" x1="76" y1="92" x2="76" y2="364"/>
+            <text class="axis-label" x="76.0" y="380.0" text-anchor="middle" fill="#333333">0</text>
+            <text class="axis-label" x="206.4" y="380.0" text-anchor="middle" fill="#333333">1</text>
+            <text class="axis-label" x="336.8" y="380.0" text-anchor="middle" fill="#333333">2</text>
+            <text class="axis-label" x="467.2" y="380.0" text-anchor="middle" fill="#333333">3</text>
+            <text class="axis-label" x="597.6" y="380.0" text-anchor="middle" fill="#333333">4</text>
+            <text class="axis-label" x="728.0" y="380.0" text-anchor="middle" fill="#333333">5</text>
+            <line class="axis-line" x1="76" y1="364" x2="728" y2="364"/>
+            <text class="axis-title" x="402" y="404" text-anchor="middle" fill="#333333">Delivery</text>
+            <g class="tf-sg" data-si="0" role="group" aria-label="Books">
+            <path clip-path="url(#pc-115-clip)" d="M174.4,364.0 L174.4,364.0 A0.0,0.0 0 0 1 174.4,364.0 L238.4,364.0 A0.0,0.0 0 0 1 238.4,364.0 L238.4,364.0 Z" fill="#4E79A7" fill-opacity="0.85">
+              <animate attributeName="d" from="M174.4,364.0 L174.4,364.0 A0.0,0.0 0 0 1 174.4,364.0 L238.4,364.0 A0.0,0.0 0 0 1 238.4,364.0 L238.4,364.0 Z" to="M174.4,364.0 L174.4,197.0 A3.0,3.0 0 0 1 177.4,194.0 L235.4,194.0 A3.0,3.0 0 0 1 238.4,197.0 L238.4,364.0 Z" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </path>
+            <text x="206.4" y="283.0" text-anchor="middle" class="data-label" style="fill:#333333">10</text>
+            <rect clip-path="url(#pc-115-clip)" x="435.2" y="364.0" width="64.0" height="0.0" fill="#4E79A7" fill-opacity="0.85">
+              <animate attributeName="height" from="0.0" to="170.0" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="y" from="364.0" to="194.0" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </rect>
+            <text x="467.2" y="283.0" text-anchor="middle" class="data-label" style="fill:#333333">10</text>
+            <rect clip-path="url(#pc-115-clip)" x="565.6" y="364.0" width="64.0" height="0.0" fill="#4E79A7" fill-opacity="0.85">
+              <animate attributeName="height" from="0.0" to="119.0" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="y" from="364.0" to="245.0" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </rect>
+            <text x="597.6" y="308.5" text-anchor="middle" class="data-label" style="fill:#333333">7</text>
+            </g>
+            <g class="tf-sg" data-si="1" role="group" aria-label="Pens">
+            <path clip-path="url(#pc-115-clip)" d="M304.8,364.0 L304.8,364.0 A0.0,0.0 0 0 1 304.8,364.0 L368.8,364.0 A0.0,0.0 0 0 1 368.8,364.0 L368.8,364.0 Z" fill="#F28E2B" fill-opacity="0.85">
+              <animate attributeName="d" from="M304.8,364.0 L304.8,364.0 A0.0,0.0 0 0 1 304.8,364.0 L368.8,364.0 A0.0,0.0 0 0 1 368.8,364.0 L368.8,364.0 Z" to="M304.8,364.0 L304.8,282.0 A3.0,3.0 0 0 1 307.8,279.0 L365.8,279.0 A3.0,3.0 0 0 1 368.8,282.0 L368.8,364.0 Z" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </path>
+            <text x="336.8" y="325.5" text-anchor="middle" class="data-label" style="fill:#333333">5</text>
+            <path clip-path="url(#pc-115-clip)" d="M435.2,194.0 L435.2,194.0 A0.0,0.0 0 0 1 435.2,194.0 L499.2,194.0 A0.0,0.0 0 0 1 499.2,194.0 L499.2,194.0 Z" fill="#F28E2B" fill-opacity="0.85">
+              <animate attributeName="d" from="M435.2,194.0 L435.2,194.0 A0.0,0.0 0 0 1 435.2,194.0 L499.2,194.0 A0.0,0.0 0 0 1 499.2,194.0 L499.2,194.0 Z" to="M435.2,194.0 L435.2,112.0 A3.0,3.0 0 0 1 438.2,109.0 L496.2,109.0 A3.0,3.0 0 0 1 499.2,112.0 L499.2,194.0 Z" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </path>
+            <text x="467.2" y="155.5" text-anchor="middle" class="data-label" style="fill:#333333">5</text>
+            <path clip-path="url(#pc-115-clip)" d="M565.6,245.0 L565.6,245.0 A0.0,0.0 0 0 1 565.6,245.0 L629.6,245.0 A0.0,0.0 0 0 1 629.6,245.0 L629.6,245.0 Z" fill="#F28E2B" fill-opacity="0.85">
+              <animate attributeName="d" from="M565.6,245.0 L565.6,245.0 A0.0,0.0 0 0 1 565.6,245.0 L629.6,245.0 A0.0,0.0 0 0 1 629.6,245.0 L629.6,245.0 Z" to="M565.6,245.0 L565.6,95.0 A3.0,3.0 0 0 1 568.6,92.0 L626.6,92.0 A3.0,3.0 0 0 1 629.6,95.0 L629.6,245.0 Z" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </path>
+            <text x="597.6" y="172.5" text-anchor="middle" class="data-label" style="fill:#333333">9</text>
+            </g>
+            <g id="pc-115-clip-tips">
+            <g class="data-point" data-x="1" data-di="0" data-raw="10" data-val="10" data-name="Books" data-color="#4E79A7" data-ax="206.4" data-ay="186.0" data-xlabel="1">
+              <rect class="hover-band" x="141.2" y="92" width="130.4" height="272" rx="6" fill="rgba(51,51,51,0.10)"/>
+            <rect x="174.4" y="194.0" width="64.0" height="170.0" class="hit-area" stroke="none"/>
+              <line class="crosshair-x" x1="206.4" y1="92.0" x2="206.4" y2="364.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
+              <rect class="tooltip-bg" x="157.0" y="135.0" width="98.8" height="44.0" rx="4"/>
+              <polygon class="tooltip-bg" points="200.4,179.0 212.4,179.0 206.4,186.0"/>
+              <rect class="tooltip-bullet" x="167.0" y="158.0" width="8" height="8" rx="2" fill="#4E79A7"/>
+              <text class="tooltip-text" x="167.0" y="150.0" text-anchor="start" style="font-weight:bold">1</text>
+              <text class="tooltip-text" x="181.0" y="166.0" text-anchor="start">Books: 10</text>
+            </g>
+            <g class="data-point" data-x="3" data-di="1" data-raw="10" data-val="10" data-name="Books" data-color="#4E79A7" data-ax="467.2" data-ay="186.0" data-xlabel="3">
+              <rect class="hover-band" x="402.0" y="92" width="130.4" height="272" rx="6" fill="rgba(51,51,51,0.10)"/>
+            <rect x="435.2" y="194.0" width="64.0" height="170.0" class="hit-area" stroke="none"/>
+              <line class="crosshair-x" x1="467.2" y1="92.0" x2="467.2" y2="364.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
+              <rect class="tooltip-bg" x="417.8" y="135.0" width="98.8" height="44.0" rx="4"/>
+              <polygon class="tooltip-bg" points="461.2,179.0 473.2,179.0 467.2,186.0"/>
+              <rect class="tooltip-bullet" x="427.8" y="158.0" width="8" height="8" rx="2" fill="#4E79A7"/>
+              <text class="tooltip-text" x="427.8" y="150.0" text-anchor="start" style="font-weight:bold">3</text>
+              <text class="tooltip-text" x="441.8" y="166.0" text-anchor="start">Books: 10</text>
+            </g>
+            <g class="data-point" data-x="4" data-di="2" data-raw="7" data-val="7" data-name="Books" data-color="#4E79A7" data-ax="597.6" data-ay="237.0" data-xlabel="4">
+              <rect class="hover-band" x="532.4" y="92" width="130.4" height="272" rx="6" fill="rgba(51,51,51,0.10)"/>
+            <rect x="565.6" y="245.0" width="64.0" height="119.0" class="hit-area" stroke="none"/>
+              <line class="crosshair-x" x1="597.6" y1="92.0" x2="597.6" y2="364.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
+              <rect class="tooltip-bg" x="551.8" y="186.0" width="91.6" height="44.0" rx="4"/>
+              <polygon class="tooltip-bg" points="591.6,230.0 603.6,230.0 597.6,237.0"/>
+              <rect class="tooltip-bullet" x="561.8" y="209.0" width="8" height="8" rx="2" fill="#4E79A7"/>
+              <text class="tooltip-text" x="561.8" y="201.0" text-anchor="start" style="font-weight:bold">4</text>
+              <text class="tooltip-text" x="575.8" y="217.0" text-anchor="start">Books: 7</text>
+            </g>
+            <g class="data-point" data-x="2" data-di="0" data-raw="5" data-val="5" data-name="Pens" data-color="#F28E2B" data-ax="336.8" data-ay="271.0" data-xlabel="2">
+              <rect class="hover-band" x="271.6" y="92" width="130.4" height="272" rx="6" fill="rgba(51,51,51,0.10)"/>
+            <rect x="304.8" y="279.0" width="64.0" height="85.0" class="hit-area" stroke="none"/>
+              <line class="crosshair-x" x1="336.8" y1="92.0" x2="336.8" y2="364.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
+              <rect class="tooltip-bg" x="294.6" y="220.0" width="84.4" height="44.0" rx="4"/>
+              <polygon class="tooltip-bg" points="330.8,264.0 342.8,264.0 336.8,271.0"/>
+              <rect class="tooltip-bullet" x="304.6" y="243.0" width="8" height="8" rx="2" fill="#F28E2B"/>
+              <text class="tooltip-text" x="304.6" y="235.0" text-anchor="start" style="font-weight:bold">2</text>
+              <text class="tooltip-text" x="318.6" y="251.0" text-anchor="start">Pens: 5</text>
+            </g>
+            <g class="data-point" data-x="3" data-di="1" data-raw="5" data-val="5" data-name="Pens" data-color="#F28E2B" data-ax="467.2" data-ay="101.0" data-xlabel="3">
+              <rect class="hover-band" x="402.0" y="92" width="130.4" height="272" rx="6" fill="rgba(51,51,51,0.10)"/>
+            <rect x="435.2" y="109.0" width="64.0" height="85.0" class="hit-area" stroke="none"/>
+              <line class="crosshair-x" x1="467.2" y1="92.0" x2="467.2" y2="364.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
+              <rect class="tooltip-bg" x="425.0" y="50.0" width="84.4" height="44.0" rx="4"/>
+              <polygon class="tooltip-bg" points="461.2,94.0 473.2,94.0 467.2,101.0"/>
+              <rect class="tooltip-bullet" x="435.0" y="73.0" width="8" height="8" rx="2" fill="#F28E2B"/>
+              <text class="tooltip-text" x="435.0" y="65.0" text-anchor="start" style="font-weight:bold">3</text>
+              <text class="tooltip-text" x="449.0" y="81.0" text-anchor="start">Pens: 5</text>
+            </g>
+            <g class="data-point" data-x="4" data-di="2" data-raw="9" data-val="9" data-name="Pens" data-color="#F28E2B" data-ax="597.6" data-ay="84.0" data-xlabel="4">
+              <rect class="hover-band" x="532.4" y="92" width="130.4" height="272" rx="6" fill="rgba(51,51,51,0.10)"/>
+            <rect x="565.6" y="92.0" width="64.0" height="153.0" class="hit-area" stroke="none"/>
+              <line class="crosshair-x" x1="597.6" y1="92.0" x2="597.6" y2="364.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
+              <rect class="tooltip-bg" x="555.4" y="33.0" width="84.4" height="44.0" rx="4"/>
+              <polygon class="tooltip-bg" points="591.6,77.0 603.6,77.0 597.6,84.0"/>
+              <rect class="tooltip-bullet" x="565.4" y="56.0" width="8" height="8" rx="2" fill="#F28E2B"/>
+              <text class="tooltip-text" x="565.4" y="48.0" text-anchor="start" style="font-weight:bold">4</text>
+              <text class="tooltip-text" x="579.4" y="64.0" text-anchor="start">Pens: 9</text>
+            </g>
+            </g>
+            <g class="tf-li" data-si="0" data-sname="Books" style="cursor:pointer;-webkit-user-select:none;user-select:none" role="button" aria-pressed="false" aria-label="Books" tabindex="0">
+            <rect x="336.0" y="434.0" width="12" height="12" rx="2" fill="#4E79A7"/>
+            <text class="legend-label" x="354.0" y="444.0" fill="#333333">Books</text>
+            </g>
+            <g class="tf-li" data-si="1" data-sname="Pens" style="cursor:pointer;-webkit-user-select:none;user-select:none" role="button" aria-pressed="false" aria-label="Pens" tabindex="0">
+            <rect x="402.0" y="434.0" width="12" height="12" rx="2" fill="#F28E2B"/>
+            <text class="legend-label" x="420.0" y="444.0" fill="#333333">Pens</text>
+            </g>
+            <script type="text/javascript">
+            //<![CDATA[
+          
+              // Where dots are closer together than their hover areas, the one nearest to the mouse reacts.
+              (function() {
+                var svg = document.currentScript ? document.currentScript.closest('svg') : null;
+                if (!svg) { var sc = document.querySelectorAll('svg script'); svg = sc.length ? sc[sc.length-1].closest('svg') : null; }
+                if (!svg) return;
+                var off = [];
+                // Taken out of the layout rather than of pointer-events: only then do browsers look again at
+                // what is under a mouse that has stopped.
+                function restore() {
+                  off.forEach(function(c) { c.style.display = ''; });
+                  off = [];
+                }
+                function isDot(el) { return el.tagName === 'circle' && el.classList.contains('hit-area'); }
+                svg.addEventListener('mousemove', function(e) {
+                  if (!off.length && !isDot(e.target)) return;
+                  restore();
+                  var best = null, min = 0, dots = [];
+                  document.elementsFromPoint(e.clientX, e.clientY).forEach(function(el) {
+                    if (!isDot(el) || !svg.contains(el)) return;
+                    var b = el.getBoundingClientRect();
+                    var dx = e.clientX - b.left - b.width / 2, dy = e.clientY - b.top - b.height / 2;
+                    var d = dx * dx + dy * dy;
+                    dots.push(el);
+                    if (!best || d < min) { min = d; best = el; }
+                  });
+                  off = dots.filter(function(el) { return el !== best; });
+                  off.forEach(function(c) { c.style.display = 'none'; });
+                });
+                svg.addEventListener('mouseleave', restore);
+              })();
+          
+              (function() {
+                var svg = document.currentScript ? document.currentScript.closest('svg') : null;
+                if (!svg) { var sc = document.querySelectorAll('svg script'); svg = sc.length ? sc[sc.length-1].closest('svg') : null; }
+                if (!svg) return;
+                svg.querySelectorAll('.data-point').forEach(function(el) {
+                  el.setAttribute('tabindex', '0');
+                  el.setAttribute('role', 'img');
+                  var name = el.getAttribute('data-name')  || '';
+                  var val  = el.getAttribute('data-val')   || '';
+                  var cat  = el.getAttribute('data-xlabel') || '';
+                  if (name || val || cat) {
+                    var parts = [];
+                    if (name) parts.push(name);
+                    if (cat)  parts.push(cat);
+                    if (val)  parts.push(val);
+                    el.setAttribute('aria-label', parts.join(', '));
+                  }
+                  el.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+                    }
+                  });
+                });
+              })();
+          
+              (function() {
+                var svg = document.currentScript ? document.currentScript.closest('svg') : null;
+                if (!svg) { var sc = document.querySelectorAll('svg script'); svg = sc.length ? sc[sc.length-1].closest('svg') : null; }
+                if (!svg) return;
+                var pages = Array.prototype.slice.call(svg.querySelectorAll('.tf-leg-page'));
+                if (pages.length > 1) {
+                  var cur = 0;
+                  function showPage(n) {
+                    for (var i = 0; i < pages.length; i++)
+                      pages[i].setAttribute('visibility', i === n ? 'visible' : 'hidden');
+                    cur = n;
+                    var ind = svg.querySelector('.tf-leg-page-ind');
+                    if (ind) ind.textContent = (cur+1) + ' / ' + pages.length;
+                    var prev = svg.querySelector('.tf-leg-prev');
+                    var next = svg.querySelector('.tf-leg-next');
+                    if (prev) prev.style.opacity = cur === 0 ? '0.3' : '1';
+                    if (next) next.style.opacity = cur >= pages.length-1 ? '0.3' : '1';
+                  }
+                  function bindBtn(sel, delta) {
+                    var btn = svg.querySelector(sel); if (!btn) return;
+                    function act() { var n=cur+delta; if(n>=0&&n<pages.length) showPage(n); }
+                    btn.addEventListener('click', act);
+                    btn.addEventListener('keydown', function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();act();}});
+                  }
+                  bindBtn('.tf-leg-prev', -1);
+                  bindBtn('.tf-leg-next', 1);
+                  showPage(0);
+                }
+              })();
+          
+              (function() {
+                var svg = document.currentScript ? document.currentScript.closest('svg') : null;
+                if (!svg) { var sc = document.querySelectorAll('svg script'); svg = sc.length ? sc[sc.length-1].closest('svg') : null; }
+                if (!svg) return;
+                svg.querySelectorAll('.tf-li[data-si]').forEach(function(leg) {
+                  function toggleLeg(e) {
+                    e.stopPropagation();
+                    var si    = leg.getAttribute('data-si');
+                    var sname = leg.getAttribute('data-sname');
+                    var sg    = svg.querySelector('.tf-sg[data-si="' + si + '"]');
+                    var hidden = sg && sg.getAttribute('data-hidden') === '1';
+                    var show   = !!hidden;   // show=true means we are un-hiding
+                    if (sg) {
+                      sg.style.transition = 'opacity 0.2s';
+                      sg.style.opacity = show ? '' : '0.15';
+                      sg.setAttribute('data-hidden', show ? '0' : '1');
+                    }
+                    // Also hide tooltip hit-areas belonging to this series.
+                    if (sname !== null) {
+                      svg.querySelectorAll('.data-point').forEach(function(dp) {
+                        if (dp.getAttribute('data-name') === sname) dp.style.display = show ? '' : 'none';
+                      });
+                    }
+                    // Dim legend item when hidden; update ARIA pressed state.
+                    leg.style.opacity = show ? '' : '0.4';
+                    leg.setAttribute('aria-pressed', show ? 'false' : 'true');
+                  }
+                  leg.addEventListener('click', toggleLeg);
+                  leg.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleLeg(e); }
+                  });
+                });
+              })();
+            //]]>
+            </script>
+            <rect x="0" y="464" width="760" height="20" fill="rgba(128,128,128,0.12)"/>
+            <line x1="76" y1="464" x2="728" y2="464" stroke="rgba(128,128,128,0.30)" stroke-width="1"/>
+            <text x="239.0" y="479" text-anchor="middle" font-size="10" font-weight="600" fill="#333333">Books</text>
+            <text x="565.0" y="479" text-anchor="middle" font-size="10" font-weight="600" fill="#333333">Pens</text>
+            <line x1="76" y1="484" x2="728" y2="484" stroke="rgba(128,128,128,0.12)" stroke-width="1"/>
+            <text x="72" y="499" text-anchor="end" font-size="10" fill="#333333">1</text>
+            <text x="239.0" y="499" text-anchor="middle" font-size="10" fill="#333333">10</text>
+            <text x="565.0" y="499" text-anchor="middle" font-size="10" fill="#333333">—</text>
+            <rect x="0" y="504" width="760" height="20" fill="rgba(128,128,128,0.05)"/>
+            <line x1="76" y1="504" x2="728" y2="504" stroke="rgba(128,128,128,0.12)" stroke-width="1"/>
+            <text x="72" y="519" text-anchor="end" font-size="10" fill="#333333">2</text>
+            <text x="239.0" y="519" text-anchor="middle" font-size="10" fill="#333333">—</text>
+            <text x="565.0" y="519" text-anchor="middle" font-size="10" fill="#333333">5</text>
+            <line x1="76" y1="524" x2="728" y2="524" stroke="rgba(128,128,128,0.12)" stroke-width="1"/>
+            <text x="72" y="539" text-anchor="end" font-size="10" fill="#333333">3</text>
+            <text x="239.0" y="539" text-anchor="middle" font-size="10" fill="#333333">10</text>
+            <text x="565.0" y="539" text-anchor="middle" font-size="10" fill="#333333">5</text>
+            <rect x="0" y="544" width="760" height="20" fill="rgba(128,128,128,0.05)"/>
+            <line x1="76" y1="544" x2="728" y2="544" stroke="rgba(128,128,128,0.12)" stroke-width="1"/>
+            <text x="72" y="559" text-anchor="end" font-size="10" fill="#333333">4</text>
+            <text x="239.0" y="559" text-anchor="middle" font-size="10" fill="#333333">7</text>
+            <text x="565.0" y="559" text-anchor="middle" font-size="10" fill="#333333">9</text>
+            <g class="tf-credit" aria-label="terrafluent.dev">
+              <a href="https://terrafluent.dev" target="_blank" rel="noopener noreferrer">
+                <title>terrafluent.dev</title>
+                <text x="750.0" y="573.0" text-anchor="end" font-size="9.0" fill="#333333" fill-opacity="0.6">terrafluent.dev</text>
+              </a>
+            </g>
+          </svg>
+  </div>
+</figure>
+
+<figure class="spec">
+  <figcaption class="spec-caption">
     <h2>Multi-Series Line</h2>
     <p>Three lines (Revenue, Cost, Profit).</p>
   </figcaption>
@@ -1325,7 +1671,7 @@ generated_by: scripts/split_showcase.py
               #pc-2 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-2 .grid-line     { stroke-width: 1; fill: none; }
               #pc-2 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-2 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-2 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-2 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-2 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-2 .data-point:hover .tooltip-bg,
@@ -1345,9 +1691,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-2 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-2 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-2 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-2 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-2 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-2 .data-point:focus { outline: none; }
@@ -1408,108 +1754,108 @@ generated_by: scripts/split_showcase.py
             <circle cx="448.2" cy="253.9" r="4.0" fill="#FFFFFF" stroke="#E15759" stroke-width="2.0"/>
             <circle cx="594.8" cy="232.2" r="4.0" fill="#FFFFFF" stroke="#E15759" stroke-width="2.0"/>
             <g id="pc-2-clip-tips">
-            <g class="data-point" data-di="0" data-val="320" data-name="Revenue" data-color="#4E79A7" data-ax="155.2" data-ay="149.3" data-xlabel="Q1">
+            <g class="data-point" data-di="0" data-raw="320" data-val="320" data-name="Revenue" data-color="#4E79A7" data-ax="155.2" data-ay="149.3" data-xlabel="Q1">
               <rect class="hover-band" x="82.0" y="92.0" width="146.5" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="155.2" cy="169.3" r="8" class="hit-area" stroke="none"/>
+              <circle cx="155.2" cy="169.3" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="155.2" y1="92.0" x2="155.2" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="95.0" y="114.3" width="120.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="149.2,142.3 161.2,142.3 155.2,149.3"/>
               <rect class="tooltip-bullet" x="105.0" y="124.3" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="119.0" y="132.3" text-anchor="start">Revenue: 320</text>
             </g>
-            <g class="data-point" data-di="1" data-val="410" data-name="Revenue" data-color="#4E79A7" data-ax="301.8" data-ay="105.8" data-xlabel="Q2">
+            <g class="data-point" data-di="1" data-raw="410" data-val="410" data-name="Revenue" data-color="#4E79A7" data-ax="301.8" data-ay="105.8" data-xlabel="Q2">
               <rect class="hover-band" x="228.5" y="92.0" width="146.5" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="301.8" cy="125.8" r="8" class="hit-area" stroke="none"/>
+              <circle cx="301.8" cy="125.8" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="301.8" y1="92.0" x2="301.8" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="241.6" y="70.8" width="120.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="295.8,98.8 307.8,98.8 301.8,105.8"/>
               <rect class="tooltip-bullet" x="251.6" y="80.8" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="265.6" y="88.8" text-anchor="start">Revenue: 410</text>
             </g>
-            <g class="data-point" data-di="2" data-val="390" data-name="Revenue" data-color="#4E79A7" data-ax="448.2" data-ay="115.5" data-xlabel="Q3">
+            <g class="data-point" data-di="2" data-raw="390" data-val="390" data-name="Revenue" data-color="#4E79A7" data-ax="448.2" data-ay="115.5" data-xlabel="Q3">
               <rect class="hover-band" x="375.0" y="92.0" width="146.5" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="448.2" cy="135.5" r="8" class="hit-area" stroke="none"/>
+              <circle cx="448.2" cy="135.5" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="448.2" y1="92.0" x2="448.2" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="388.1" y="80.5" width="120.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="442.2,108.5 454.2,108.5 448.2,115.5"/>
               <rect class="tooltip-bullet" x="398.1" y="90.5" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="412.1" y="98.5" text-anchor="start">Revenue: 390</text>
             </g>
-            <g class="data-point" data-di="3" data-val="480" data-name="Revenue" data-color="#4E79A7" data-ax="594.8" data-ay="72.0" data-xlabel="Q4">
+            <g class="data-point" data-di="3" data-raw="480" data-val="480" data-name="Revenue" data-color="#4E79A7" data-ax="594.8" data-ay="72.0" data-xlabel="Q4">
               <rect class="hover-band" x="521.5" y="92.0" width="146.5" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="594.8" cy="92.0" r="8" class="hit-area" stroke="none"/>
+              <circle cx="594.8" cy="92.0" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="594.8" y1="92.0" x2="594.8" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="534.5" y="37.0" width="120.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="588.8,65.0 600.8,65.0 594.8,72.0"/>
               <rect class="tooltip-bullet" x="544.5" y="47.0" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="558.5" y="55.0" text-anchor="start">Revenue: 480</text>
             </g>
-            <g class="data-point" data-di="0" data-val="210" data-name="Cost" data-color="#F28E2B" data-ax="155.2" data-ay="202.5" data-xlabel="Q1">
+            <g class="data-point" data-di="0" data-raw="210" data-val="210" data-name="Cost" data-color="#F28E2B" data-ax="155.2" data-ay="202.5" data-xlabel="Q1">
               <rect class="hover-band" x="82.0" y="92.0" width="146.5" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="155.2" cy="222.5" r="8" class="hit-area" stroke="none"/>
+              <circle cx="155.2" cy="222.5" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="155.2" y1="92.0" x2="155.2" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="105.8" y="167.5" width="98.8" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="149.2,195.5 161.2,195.5 155.2,202.5"/>
               <rect class="tooltip-bullet" x="115.8" y="177.5" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="129.8" y="185.5" text-anchor="start">Cost: 210</text>
             </g>
-            <g class="data-point" data-di="1" data-val="260" data-name="Cost" data-color="#F28E2B" data-ax="301.8" data-ay="178.3" data-xlabel="Q2">
+            <g class="data-point" data-di="1" data-raw="260" data-val="260" data-name="Cost" data-color="#F28E2B" data-ax="301.8" data-ay="178.3" data-xlabel="Q2">
               <rect class="hover-band" x="228.5" y="92.0" width="146.5" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="301.8" cy="198.3" r="8" class="hit-area" stroke="none"/>
+              <circle cx="301.8" cy="198.3" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="301.8" y1="92.0" x2="301.8" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="252.3" y="143.3" width="98.8" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="295.8,171.3 307.8,171.3 301.8,178.3"/>
               <rect class="tooltip-bullet" x="262.4" y="153.3" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="276.4" y="161.3" text-anchor="start">Cost: 260</text>
             </g>
-            <g class="data-point" data-di="2" data-val="245" data-name="Cost" data-color="#F28E2B" data-ax="448.2" data-ay="185.6" data-xlabel="Q3">
+            <g class="data-point" data-di="2" data-raw="245" data-val="245" data-name="Cost" data-color="#F28E2B" data-ax="448.2" data-ay="185.6" data-xlabel="Q3">
               <rect class="hover-band" x="375.0" y="92.0" width="146.5" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="448.2" cy="205.6" r="8" class="hit-area" stroke="none"/>
+              <circle cx="448.2" cy="205.6" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="448.2" y1="92.0" x2="448.2" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="398.9" y="150.6" width="98.8" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="442.2,178.6 454.2,178.6 448.2,185.6"/>
               <rect class="tooltip-bullet" x="408.9" y="160.6" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="422.9" y="168.6" text-anchor="start">Cost: 245</text>
             </g>
-            <g class="data-point" data-di="3" data-val="290" data-name="Cost" data-color="#F28E2B" data-ax="594.8" data-ay="163.8" data-xlabel="Q4">
+            <g class="data-point" data-di="3" data-raw="290" data-val="290" data-name="Cost" data-color="#F28E2B" data-ax="594.8" data-ay="163.8" data-xlabel="Q4">
               <rect class="hover-band" x="521.5" y="92.0" width="146.5" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="594.8" cy="183.8" r="8" class="hit-area" stroke="none"/>
+              <circle cx="594.8" cy="183.8" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="594.8" y1="92.0" x2="594.8" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="545.4" y="128.8" width="98.8" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="588.8,156.8 600.8,156.8 594.8,163.8"/>
               <rect class="tooltip-bullet" x="555.4" y="138.8" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="569.4" y="146.8" text-anchor="start">Cost: 290</text>
             </g>
-            <g class="data-point" data-di="0" data-val="110" data-name="Profit" data-color="#E15759" data-ax="155.2" data-ay="250.8" data-xlabel="Q1">
+            <g class="data-point" data-di="0" data-raw="110" data-val="110" data-name="Profit" data-color="#E15759" data-ax="155.2" data-ay="250.8" data-xlabel="Q1">
               <rect class="hover-band" x="82.0" y="92.0" width="146.5" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="155.2" cy="270.8" r="8" class="hit-area" stroke="none"/>
+              <circle cx="155.2" cy="270.8" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="155.2" y1="92.0" x2="155.2" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="98.7" y="215.8" width="113.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="149.2,243.8 161.2,243.8 155.2,250.8"/>
               <rect class="tooltip-bullet" x="108.7" y="225.8" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="122.7" y="233.8" text-anchor="start">Profit: 110</text>
             </g>
-            <g class="data-point" data-di="1" data-val="150" data-name="Profit" data-color="#E15759" data-ax="301.8" data-ay="231.5" data-xlabel="Q2">
+            <g class="data-point" data-di="1" data-raw="150" data-val="150" data-name="Profit" data-color="#E15759" data-ax="301.8" data-ay="231.5" data-xlabel="Q2">
               <rect class="hover-band" x="228.5" y="92.0" width="146.5" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="301.8" cy="251.5" r="8" class="hit-area" stroke="none"/>
+              <circle cx="301.8" cy="251.5" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="301.8" y1="92.0" x2="301.8" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="245.2" y="196.5" width="113.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="295.8,224.5 307.8,224.5 301.8,231.5"/>
               <rect class="tooltip-bullet" x="255.2" y="206.5" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="269.1" y="214.5" text-anchor="start">Profit: 150</text>
             </g>
-            <g class="data-point" data-di="2" data-val="145" data-name="Profit" data-color="#E15759" data-ax="448.2" data-ay="233.9" data-xlabel="Q3">
+            <g class="data-point" data-di="2" data-raw="145" data-val="145" data-name="Profit" data-color="#E15759" data-ax="448.2" data-ay="233.9" data-xlabel="Q3">
               <rect class="hover-band" x="375.0" y="92.0" width="146.5" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="448.2" cy="253.9" r="8" class="hit-area" stroke="none"/>
+              <circle cx="448.2" cy="253.9" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="448.2" y1="92.0" x2="448.2" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="391.6" y="198.9" width="113.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="442.2,226.9 454.2,226.9 448.2,233.9"/>
               <rect class="tooltip-bullet" x="401.6" y="208.9" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="415.6" y="216.9" text-anchor="start">Profit: 145</text>
             </g>
-            <g class="data-point" data-di="3" data-val="190" data-name="Profit" data-color="#E15759" data-ax="594.8" data-ay="212.2" data-xlabel="Q4">
+            <g class="data-point" data-di="3" data-raw="190" data-val="190" data-name="Profit" data-color="#E15759" data-ax="594.8" data-ay="212.2" data-xlabel="Q4">
               <rect class="hover-band" x="521.5" y="92.0" width="146.5" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="594.8" cy="232.2" r="8" class="hit-area" stroke="none"/>
+              <circle cx="594.8" cy="232.2" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="594.8" y1="92.0" x2="594.8" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="538.1" y="177.2" width="113.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="588.8,205.2 600.8,205.2 594.8,212.2"/>
@@ -1556,7 +1902,7 @@ generated_by: scripts/split_showcase.py
               #pc-8 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-8 .grid-line     { stroke-width: 1; fill: none; }
               #pc-8 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-8 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-8 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-8 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-8 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-8 .data-point:hover .tooltip-bg,
@@ -1576,9 +1922,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-8 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-8 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-8 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-8 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-8 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-8 .data-point:focus { outline: none; }
@@ -1659,144 +2005,144 @@ generated_by: scripts/split_showcase.py
             <circle cx="600.1" cy="317.8" r="4.0" fill="#FFFFFF" stroke="#F28E2B" stroke-width="2.0"/>
             <circle cx="678.7" cy="317.0" r="4.0" fill="#FFFFFF" stroke="#F28E2B" stroke-width="2.0"/>
             <g id="pc-8-clip-tips">
-            <g class="data-point" data-di="0" data-val="1.2k" data-name="Volume" data-color="#4E79A7" data-ax="128.3" data-ay="130.0" data-xlabel="W1">
+            <g class="data-point" data-di="0" data-raw="1200" data-val="1.2k" data-name="Volume" data-color="#4E79A7" data-ax="128.3" data-ay="130.0" data-xlabel="W1">
               <rect class="hover-band" x="89.0" y="92.0" width="78.6" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="128.3" cy="150.0" r="8" class="hit-area" stroke="none"/>
+              <circle cx="128.3" cy="150.0" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="128.3" y1="92.0" x2="128.3" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="68.1" y="95.0" width="120.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="122.3,123.0 134.3,123.0 128.3,130.0"/>
               <rect class="tooltip-bullet" x="78.1" y="105.0" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="92.1" y="113.0" text-anchor="start">Volume: 1.2k</text>
             </g>
-            <g class="data-point" data-di="1" data-val="980" data-name="Volume" data-color="#4E79A7" data-ax="206.9" data-ay="161.9" data-xlabel="W2">
+            <g class="data-point" data-di="1" data-raw="980" data-val="980" data-name="Volume" data-color="#4E79A7" data-ax="206.9" data-ay="161.9" data-xlabel="W2">
               <rect class="hover-band" x="167.6" y="92.0" width="78.6" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="206.9" cy="181.9" r="8" class="hit-area" stroke="none"/>
+              <circle cx="206.9" cy="181.9" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="206.9" y1="92.0" x2="206.9" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="150.3" y="126.9" width="113.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="200.9,154.9 212.9,154.9 206.9,161.9"/>
               <rect class="tooltip-bullet" x="160.3" y="136.9" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="174.3" y="144.9" text-anchor="start">Volume: 980</text>
             </g>
-            <g class="data-point" data-di="2" data-val="1.5k" data-name="Volume" data-color="#4E79A7" data-ax="285.6" data-ay="93.8" data-xlabel="W3">
+            <g class="data-point" data-di="2" data-raw="1450" data-val="1.5k" data-name="Volume" data-color="#4E79A7" data-ax="285.6" data-ay="93.8" data-xlabel="W3">
               <rect class="hover-band" x="246.2" y="92.0" width="78.6" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="285.6" cy="113.8" r="8" class="hit-area" stroke="none"/>
+              <circle cx="285.6" cy="113.8" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="285.6" y1="92.0" x2="285.6" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="225.4" y="58.8" width="120.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="279.6,86.8 291.6,86.8 285.6,93.8"/>
               <rect class="tooltip-bullet" x="235.4" y="68.8" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="249.4" y="76.8" text-anchor="start">Volume: 1.5k</text>
             </g>
-            <g class="data-point" data-di="3" data-val="1.1k" data-name="Volume" data-color="#4E79A7" data-ax="364.2" data-ay="144.5" data-xlabel="W4">
+            <g class="data-point" data-di="3" data-raw="1100" data-val="1.1k" data-name="Volume" data-color="#4E79A7" data-ax="364.2" data-ay="144.5" data-xlabel="W4">
               <rect class="hover-band" x="324.9" y="92.0" width="78.6" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="364.2" cy="164.5" r="8" class="hit-area" stroke="none"/>
+              <circle cx="364.2" cy="164.5" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="364.2" y1="92.0" x2="364.2" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="304.0" y="109.5" width="120.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="358.2,137.5 370.2,137.5 364.2,144.5"/>
               <rect class="tooltip-bullet" x="314.0" y="119.5" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="328.0" y="127.5" text-anchor="start">Volume: 1.1k</text>
             </g>
-            <g class="data-point" data-di="4" data-val="1.6k" data-name="Volume" data-color="#4E79A7" data-ax="442.8" data-ay="72.0" data-xlabel="W5">
+            <g class="data-point" data-di="4" data-raw="1600" data-val="1.6k" data-name="Volume" data-color="#4E79A7" data-ax="442.8" data-ay="72.0" data-xlabel="W5">
               <rect class="hover-band" x="403.5" y="92.0" width="78.6" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="442.8" cy="92.0" r="8" class="hit-area" stroke="none"/>
+              <circle cx="442.8" cy="92.0" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="442.8" y1="92.0" x2="442.8" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="382.6" y="37.0" width="120.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="436.8,65.0 448.8,65.0 442.8,72.0"/>
               <rect class="tooltip-bullet" x="392.6" y="47.0" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="406.6" y="55.0" text-anchor="start">Volume: 1.6k</text>
             </g>
-            <g class="data-point" data-di="5" data-val="1.4k" data-name="Volume" data-color="#4E79A7" data-ax="521.4" data-ay="108.2" data-xlabel="W6">
+            <g class="data-point" data-di="5" data-raw="1350" data-val="1.4k" data-name="Volume" data-color="#4E79A7" data-ax="521.4" data-ay="108.2" data-xlabel="W6">
               <rect class="hover-band" x="482.1" y="92.0" width="78.6" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="521.4" cy="128.2" r="8" class="hit-area" stroke="none"/>
+              <circle cx="521.4" cy="128.2" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="521.4" y1="92.0" x2="521.4" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="461.2" y="73.2" width="120.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="515.4,101.2 527.4,101.2 521.4,108.2"/>
               <rect class="tooltip-bullet" x="471.2" y="83.2" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="485.2" y="91.2" text-anchor="start">Volume: 1.4k</text>
             </g>
-            <g class="data-point" data-di="6" data-val="900" data-name="Volume" data-color="#4E79A7" data-ax="600.1" data-ay="173.5" data-xlabel="W7">
+            <g class="data-point" data-di="6" data-raw="900" data-val="900" data-name="Volume" data-color="#4E79A7" data-ax="600.1" data-ay="173.5" data-xlabel="W7">
               <rect class="hover-band" x="560.8" y="92.0" width="78.6" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="600.1" cy="193.5" r="8" class="hit-area" stroke="none"/>
+              <circle cx="600.1" cy="193.5" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="600.1" y1="92.0" x2="600.1" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="543.5" y="138.5" width="113.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="594.1,166.5 606.1,166.5 600.1,173.5"/>
               <rect class="tooltip-bullet" x="553.5" y="148.5" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="567.5" y="156.5" text-anchor="start">Volume: 900</text>
             </g>
-            <g class="data-point" data-di="7" data-val="1.3k" data-name="Volume" data-color="#4E79A7" data-ax="678.7" data-ay="122.8" data-xlabel="W8">
+            <g class="data-point" data-di="7" data-raw="1250" data-val="1.3k" data-name="Volume" data-color="#4E79A7" data-ax="678.7" data-ay="122.8" data-xlabel="W8">
               <rect class="hover-band" x="639.4" y="92.0" width="78.6" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="678.7" cy="142.8" r="8" class="hit-area" stroke="none"/>
+              <circle cx="678.7" cy="142.8" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="678.7" y1="92.0" x2="678.7" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="618.5" y="87.8" width="120.4" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="672.7,115.8 684.7,115.8 678.7,122.8"/>
               <rect class="tooltip-bullet" x="628.5" y="97.8" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="642.5" y="105.8" text-anchor="start">Volume: 1.3k</text>
             </g>
-            <g class="data-point" data-di="0" data-val="42" data-name="Price" data-color="#F28E2B" data-ax="128.3" data-ay="297.9" data-xlabel="W1">
+            <g class="data-point" data-di="0" data-raw="42" data-val="42" data-name="Price" data-color="#F28E2B" data-ax="128.3" data-ay="297.9" data-xlabel="W1">
               <rect class="hover-band" x="89.0" y="92.0" width="78.6" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="128.3" cy="317.9" r="8" class="hit-area" stroke="none"/>
+              <circle cx="128.3" cy="317.9" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="128.3" y1="92.0" x2="128.3" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="78.9" y="262.9" width="98.8" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="122.3,290.9 134.3,290.9 128.3,297.9"/>
               <rect class="tooltip-bullet" x="88.9" y="272.9" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="102.9" y="280.9" text-anchor="start">Price: 42</text>
             </g>
-            <g class="data-point" data-di="1" data-val="44" data-name="Price" data-color="#F28E2B" data-ax="206.9" data-ay="297.6" data-xlabel="W2">
+            <g class="data-point" data-di="1" data-raw="44" data-val="44" data-name="Price" data-color="#F28E2B" data-ax="206.9" data-ay="297.6" data-xlabel="W2">
               <rect class="hover-band" x="167.6" y="92.0" width="78.6" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="206.9" cy="317.6" r="8" class="hit-area" stroke="none"/>
+              <circle cx="206.9" cy="317.6" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="206.9" y1="92.0" x2="206.9" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="157.5" y="262.6" width="98.8" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="200.9,290.6 212.9,290.6 206.9,297.6"/>
               <rect class="tooltip-bullet" x="167.5" y="272.6" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="181.5" y="280.6" text-anchor="start">Price: 44</text>
             </g>
-            <g class="data-point" data-di="2" data-val="41" data-name="Price" data-color="#F28E2B" data-ax="285.6" data-ay="298.1" data-xlabel="W3">
+            <g class="data-point" data-di="2" data-raw="41" data-val="41" data-name="Price" data-color="#F28E2B" data-ax="285.6" data-ay="298.1" data-xlabel="W3">
               <rect class="hover-band" x="246.2" y="92.0" width="78.6" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="285.6" cy="318.1" r="8" class="hit-area" stroke="none"/>
+              <circle cx="285.6" cy="318.1" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="285.6" y1="92.0" x2="285.6" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="236.2" y="263.1" width="98.8" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="279.6,291.1 291.6,291.1 285.6,298.1"/>
               <rect class="tooltip-bullet" x="246.2" y="273.1" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="260.2" y="281.1" text-anchor="start">Price: 41</text>
             </g>
-            <g class="data-point" data-di="3" data-val="46" data-name="Price" data-color="#F28E2B" data-ax="364.2" data-ay="297.3" data-xlabel="W4">
+            <g class="data-point" data-di="3" data-raw="46" data-val="46" data-name="Price" data-color="#F28E2B" data-ax="364.2" data-ay="297.3" data-xlabel="W4">
               <rect class="hover-band" x="324.9" y="92.0" width="78.6" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="364.2" cy="317.3" r="8" class="hit-area" stroke="none"/>
+              <circle cx="364.2" cy="317.3" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="364.2" y1="92.0" x2="364.2" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="314.8" y="262.3" width="98.8" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="358.2,290.3 370.2,290.3 364.2,297.3"/>
               <rect class="tooltip-bullet" x="324.8" y="272.3" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="338.8" y="280.3" text-anchor="start">Price: 46</text>
             </g>
-            <g class="data-point" data-di="4" data-val="49" data-name="Price" data-color="#F28E2B" data-ax="442.8" data-ay="296.9" data-xlabel="W5">
+            <g class="data-point" data-di="4" data-raw="49" data-val="49" data-name="Price" data-color="#F28E2B" data-ax="442.8" data-ay="296.9" data-xlabel="W5">
               <rect class="hover-band" x="403.5" y="92.0" width="78.6" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="442.8" cy="316.9" r="8" class="hit-area" stroke="none"/>
+              <circle cx="442.8" cy="316.9" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="442.8" y1="92.0" x2="442.8" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="393.4" y="261.9" width="98.8" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="436.8,289.9 448.8,289.9 442.8,296.9"/>
               <rect class="tooltip-bullet" x="403.4" y="271.9" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="417.4" y="279.9" text-anchor="start">Price: 49</text>
             </g>
-            <g class="data-point" data-di="5" data-val="47" data-name="Price" data-color="#F28E2B" data-ax="521.4" data-ay="297.2" data-xlabel="W6">
+            <g class="data-point" data-di="5" data-raw="47" data-val="47" data-name="Price" data-color="#F28E2B" data-ax="521.4" data-ay="297.2" data-xlabel="W6">
               <rect class="hover-band" x="482.1" y="92.0" width="78.6" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="521.4" cy="317.2" r="8" class="hit-area" stroke="none"/>
+              <circle cx="521.4" cy="317.2" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="521.4" y1="92.0" x2="521.4" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="472.0" y="262.2" width="98.8" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="515.4,290.2 527.4,290.2 521.4,297.2"/>
               <rect class="tooltip-bullet" x="482.0" y="272.2" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="496.0" y="280.2" text-anchor="start">Price: 47</text>
             </g>
-            <g class="data-point" data-di="6" data-val="43" data-name="Price" data-color="#F28E2B" data-ax="600.1" data-ay="297.8" data-xlabel="W7">
+            <g class="data-point" data-di="6" data-raw="43" data-val="43" data-name="Price" data-color="#F28E2B" data-ax="600.1" data-ay="297.8" data-xlabel="W7">
               <rect class="hover-band" x="560.8" y="92.0" width="78.6" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="600.1" cy="317.8" r="8" class="hit-area" stroke="none"/>
+              <circle cx="600.1" cy="317.8" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="600.1" y1="92.0" x2="600.1" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="550.7" y="262.8" width="98.8" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="594.1,290.8 606.1,290.8 600.1,297.8"/>
               <rect class="tooltip-bullet" x="560.7" y="272.8" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="574.7" y="280.8" text-anchor="start">Price: 43</text>
             </g>
-            <g class="data-point" data-di="7" data-val="48" data-name="Price" data-color="#F28E2B" data-ax="678.7" data-ay="297.0" data-xlabel="W8">
+            <g class="data-point" data-di="7" data-raw="48" data-val="48" data-name="Price" data-color="#F28E2B" data-ax="678.7" data-ay="297.0" data-xlabel="W8">
               <rect class="hover-band" x="639.4" y="92.0" width="78.6" height="232.0" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <circle cx="678.7" cy="317.0" r="8" class="hit-area" stroke="none"/>
+              <circle cx="678.7" cy="317.0" r="8.0" class="hit-area" stroke="none"/>
               <line class="crosshair-x" x1="678.7" y1="92.0" x2="678.7" y2="324.0" stroke="rgba(204,214,235,0.50)" stroke-width="1" pointer-events="none"/>
               <rect class="tooltip-bg" x="629.3" y="262.0" width="98.8" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="672.7,290.0 684.7,290.0 678.7,297.0"/>

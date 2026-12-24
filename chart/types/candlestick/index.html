@@ -37,7 +37,7 @@ generated_by: scripts/split_showcase.py
               #pc-72 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-72 .grid-line     { stroke-width: 1; fill: none; }
               #pc-72 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-72 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-72 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-72 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-72 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-72 .data-point:hover .tooltip-bg,
@@ -57,9 +57,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-72 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-72 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-72 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-72 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-72 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-72 .data-point:focus { outline: none; }
@@ -184,7 +184,7 @@ generated_by: scripts/split_showcase.py
               <animate attributeName="y" from="132.6" to="126.8" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </rect>
             <g id="pc-72-clip-tips">
-            <g class="data-point">
+            <g class="data-point" data-di="0" data-raw="106" data-val="106" data-name="Price" data-color="#22C55E" data-ax="112.3" data-ay="231.2" data-xlabel="Mon">
               <rect class="hover-band" x="82.0" y="92" width="60.6" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="97.2" y="219.6" width="30.3" height="58.0" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="59.3" y="196.2" width="106.0" height="28.0" rx="4"/>
@@ -192,7 +192,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="69.3" y="206.2" width="8" height="8" rx="2" fill="#22C55E"/>
               <text class="tooltip-text" x="83.3" y="214.2" text-anchor="start">Price: 106</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="1" data-raw="104" data-val="104" data-name="Price" data-color="#EF4444" data-ax="172.9" data-ay="231.2" data-xlabel="Tue">
               <rect class="hover-band" x="142.6" y="92" width="60.6" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="157.8" y="196.4" width="30.3" height="46.4" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="119.9" y="196.2" width="106.0" height="28.0" rx="4"/>
@@ -200,7 +200,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="129.9" y="206.2" width="8" height="8" rx="2" fill="#EF4444"/>
               <text class="tooltip-text" x="143.9" y="214.2" text-anchor="start">Price: 104</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="2" data-raw="113" data-val="113" data-name="Price" data-color="#22C55E" data-ax="233.5" data-ay="190.6" data-xlabel="Wed">
               <rect class="hover-band" x="203.2" y="92" width="60.6" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="218.3" y="179.0" width="30.3" height="69.6" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="180.5" y="155.6" width="106.0" height="28.0" rx="4"/>
@@ -208,7 +208,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="190.5" y="165.6" width="8" height="8" rx="2" fill="#22C55E"/>
               <text class="tooltip-text" x="204.5" y="173.6" text-anchor="start">Price: 113</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="3" data-raw="111" data-val="111" data-name="Price" data-color="#EF4444" data-ax="294.1" data-ay="190.6" data-xlabel="Thu">
               <rect class="hover-band" x="263.8" y="92" width="60.6" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="278.9" y="161.6" width="30.3" height="46.4" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="241.1" y="155.6" width="106.0" height="28.0" rx="4"/>
@@ -216,7 +216,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="251.1" y="165.6" width="8" height="8" rx="2" fill="#EF4444"/>
               <text class="tooltip-text" x="265.1" y="173.6" text-anchor="start">Price: 111</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="4" data-raw="119" data-val="119" data-name="Price" data-color="#22C55E" data-ax="354.7" data-ay="155.8" data-xlabel="Fri">
               <rect class="hover-band" x="324.4" y="92" width="60.6" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="339.5" y="150.0" width="30.3" height="63.8" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="301.7" y="120.8" width="106.0" height="28.0" rx="4"/>
@@ -224,7 +224,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="311.7" y="130.8" width="8" height="8" rx="2" fill="#22C55E"/>
               <text class="tooltip-text" x="325.7" y="138.8" text-anchor="start">Price: 119</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="5" data-raw="115" data-val="115" data-name="Price" data-color="#EF4444" data-ax="415.3" data-ay="155.8" data-xlabel="Mon">
               <rect class="hover-band" x="385.0" y="92" width="60.6" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="400.1" y="138.4" width="30.3" height="46.4" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="362.3" y="120.8" width="106.0" height="28.0" rx="4"/>
@@ -232,7 +232,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="372.3" y="130.8" width="8" height="8" rx="2" fill="#EF4444"/>
               <text class="tooltip-text" x="386.3" y="138.8" text-anchor="start">Price: 115</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="6" data-raw="110" data-val="110" data-name="Price" data-color="#EF4444" data-ax="475.9" data-ay="179.0" data-xlabel="Tue">
               <rect class="hover-band" x="445.6" y="92" width="60.6" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="460.8" y="167.4" width="30.3" height="52.2" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="422.9" y="144.0" width="106.0" height="28.0" rx="4"/>
@@ -240,7 +240,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="432.9" y="154.0" width="8" height="8" rx="2" fill="#EF4444"/>
               <text class="tooltip-text" x="446.9" y="162.0" text-anchor="start">Price: 110</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="7" data-raw="116" data-val="116" data-name="Price" data-color="#22C55E" data-ax="536.5" data-ay="173.2" data-xlabel="Wed">
               <rect class="hover-band" x="506.2" y="92" width="60.6" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="521.4" y="173.2" width="30.3" height="52.2" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="483.5" y="138.2" width="106.0" height="28.0" rx="4"/>
@@ -248,7 +248,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="493.5" y="148.2" width="8" height="8" rx="2" fill="#22C55E"/>
               <text class="tooltip-text" x="507.5" y="156.2" text-anchor="start">Price: 116</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="8" data-raw="124" data-val="124" data-name="Price" data-color="#22C55E" data-ax="597.1" data-ay="126.8" data-xlabel="Thu">
               <rect class="hover-band" x="566.8" y="92" width="60.6" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="581.9" y="121.0" width="30.3" height="58.0" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="544.1" y="91.8" width="106.0" height="28.0" rx="4"/>
@@ -256,7 +256,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="554.1" y="101.8" width="8" height="8" rx="2" fill="#22C55E"/>
               <text class="tooltip-text" x="568.1" y="109.8" text-anchor="start">Price: 124</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="9" data-raw="122" data-val="122" data-name="Price" data-color="#EF4444" data-ax="657.7" data-ay="126.8" data-xlabel="Fri">
               <rect class="hover-band" x="627.4" y="92" width="60.6" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="642.5" y="103.6" width="30.3" height="40.6" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="604.7" y="91.8" width="106.0" height="28.0" rx="4"/>
@@ -271,6 +271,383 @@ generated_by: scripts/split_showcase.py
               <a href="https://terrafluent.dev" target="_blank" rel="noopener noreferrer">
                 <title>terrafluent.dev</title>
                 <text x="710.0" y="413.0" text-anchor="end" font-size="9.0" fill="#333333" fill-opacity="0.6">terrafluent.dev</text>
+              </a>
+            </g>
+          </svg>
+  </div>
+</figure>
+
+<figure class="spec">
+  <figcaption class="spec-caption">
+    <h2>Candlestick by Date</h2>
+    <p>XAxisTime(dates) with YAxisStartAtZero(false) — no candles on the weekend.</p>
+  </figcaption>
+  <div class="spec-frame">
+<svg id="pc-112" xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" role="img" aria-labelledby="pc-112-title" aria-describedby="pc-112-desc">
+            <title id="pc-112-title">Share Price</title>
+            <desc id="pc-112-desc">Share Price — Series: Price. X axis from 5 Mar 2026 to 17 Mar 2026.</desc>
+            <style>
+              #pc-112 text           { font-family: Inter, 'Helvetica Neue', Arial, sans-serif; }
+              #pc-112 .chart-title   { font: bold 16px Inter, 'Helvetica Neue', Arial, sans-serif; fill: #333333; }
+              #pc-112 .chart-subtitle{ font: 12px Inter, 'Helvetica Neue', Arial, sans-serif; fill: #333333; }
+              #pc-112 .axis-label    { font: 12px Inter, 'Helvetica Neue', Arial, sans-serif; fill: #333333; }
+              #pc-112 .axis-title    { font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; fill: #333333; }
+              #pc-112 .legend-label  { font: 12px Inter, 'Helvetica Neue', Arial, sans-serif; fill: #333333; }
+              #pc-112 .data-label    { font: bold 11px Inter, 'Helvetica Neue', Arial, sans-serif; fill: #333333; pointer-events: none; }
+              #pc-112 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
+              #pc-112 .grid-line     { stroke-width: 1; fill: none; }
+              #pc-112 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
+              #pc-112 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
+              #pc-112 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
+              #pc-112 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
+              #pc-112 .data-point:hover .tooltip-bg,
+              #pc-112 .data-point:hover .tooltip-text,
+              #pc-112 .data-point:hover .tooltip-bullet { opacity: 1; }
+              #pc-112 .crosshair-x { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
+              #pc-112 .data-point:hover .crosshair-x { opacity: 1; }
+              #pc-112 .hover-band { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
+              #pc-112 .data-point:hover .hover-band { opacity: 1; }
+              #pc-112 .hit-area {
+                  fill: transparent;
+                  stroke: rgba(99,102,241,0.00);
+                  stroke-width: 1.5;
+                  pointer-events: all;
+                  transition: fill 0.15s ease, stroke 0.15s ease; }
+              #pc-112 .data-point:hover .hit-area {
+                  fill: rgba(99,102,241,0.15);
+                  stroke: rgba(99,102,241,0.50); }
+              #pc-112 .data-point circle.hit-area {
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-112 .data-point:hover circle.hit-area { stroke-width: 3; }
+              #pc-112 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
+              #pc-112 .data-point:hover .gauge-highlight { opacity: 1; }
+              #pc-112 .data-point:focus { outline: none; }
+              #pc-112 .data-point:focus-visible { outline: 2px solid rgba(99,102,241,0.70); outline-offset: 2px; }
+              #pc-112 .tf-li:focus { outline: none; }
+              #pc-112 .tf-li:focus-visible { outline: 2px solid rgba(99,102,241,0.70); outline-offset: 3px; }
+              #pc-112 .tf-export-btn:focus { outline: none; }
+              #pc-112 .tf-export-btn:focus-visible { outline: 2px solid rgba(99,102,241,0.70); outline-offset: 2px; }
+              #pc-112 .tf-export-btn:hover .tf-export-bg { fill: rgba(99,102,241,0.18); stroke: rgba(99,102,241,0.50); }
+              #pc-112 .tf-export-item { cursor: pointer; }
+              #pc-112 .tf-export-item:hover .tf-export-item-bg { fill: rgba(99,102,241,0.70); }
+              #pc-112 .tf-export-item:hover .tf-export-item-lbl { fill: #fff; }
+            </style>
+            <rect aria-hidden="true" width="760" height="440" rx="12" ry="12" fill="#FFFFFF"/>
+            <text x="380" y="42" text-anchor="middle" class="chart-title" fill="#333333">Share Price</text>
+            <clipPath id="pc-112-clip"><rect x="76" y="92" width="652" height="252"/></clipPath>
+            <filter id="pc-112-clip-shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.22"/>
+            </filter>
+            <line aria-hidden="true" class="grid-line" stroke="#EFEFEF" stroke-opacity="0.45" x1="76" y1="344.0" x2="728" y2="344.0"/>
+            <text class="axis-label" x="70" y="348.0" text-anchor="end" fill="#333333">175</text>
+            <line aria-hidden="true" class="grid-line" stroke="#EFEFEF" stroke-opacity="0.45" x1="76" y1="281.0" x2="728" y2="281.0"/>
+            <text class="axis-label" x="70" y="285.0" text-anchor="end" fill="#333333">180</text>
+            <line aria-hidden="true" class="grid-line" stroke="#EFEFEF" stroke-opacity="0.45" x1="76" y1="218.0" x2="728" y2="218.0"/>
+            <text class="axis-label" x="70" y="222.0" text-anchor="end" fill="#333333">185</text>
+            <line aria-hidden="true" class="grid-line" stroke="#EFEFEF" stroke-opacity="0.45" x1="76" y1="155.0" x2="728" y2="155.0"/>
+            <text class="axis-label" x="70" y="159.0" text-anchor="end" fill="#333333">190</text>
+            <line aria-hidden="true" class="grid-line" stroke="#EFEFEF" stroke-opacity="0.45" x1="76" y1="92.0" x2="728" y2="92.0"/>
+            <text class="axis-label" x="70" y="96.0" text-anchor="end" fill="#333333">195</text>
+            <line class="axis-line" x1="76" y1="92" x2="76" y2="344"/>
+            <text class="axis-label" x="101.1" y="360.0" text-anchor="middle" fill="#333333">5 Mar</text>
+            <text class="axis-label" x="201.4" y="360.0" text-anchor="middle" fill="#333333">7 Mar</text>
+            <text class="axis-label" x="301.7" y="360.0" text-anchor="middle" fill="#333333">9 Mar</text>
+            <text class="axis-label" x="402.0" y="360.0" text-anchor="middle" fill="#333333">11 Mar</text>
+            <text class="axis-label" x="502.3" y="360.0" text-anchor="middle" fill="#333333">13 Mar</text>
+            <text class="axis-label" x="602.6" y="360.0" text-anchor="middle" fill="#333333">15 Mar</text>
+            <text class="axis-label" x="702.9" y="360.0" text-anchor="middle" fill="#333333">17 Mar</text>
+            <line class="axis-line" x1="76" y1="344" x2="728" y2="344"/>
+            <g class="tf-sg" data-si="0" role="group" aria-label="Price">
+            <line clip-path="url(#pc-112-clip)" x1="101.1" y1="236.9" x2="101.1" y2="236.9" stroke="#22C55E" stroke-width="1.0">
+              <animate attributeName="y1" from="236.9" to="205.4" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="y2" from="236.9" to="268.4" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </line>
+            <rect clip-path="url(#pc-112-clip)" x="88.5" y="236.9" width="25.1" height="0" fill="#22C55E" stroke="#22C55E" stroke-width="1.0">
+              <animate attributeName="height" from="0" to="37.8" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="y" from="236.9" to="218.0" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </rect>
+            <line clip-path="url(#pc-112-clip)" x1="151.2" y1="221.2" x2="151.2" y2="221.2" stroke="#EF4444" stroke-width="1.0">
+              <animate attributeName="y1" from="221.2" to="180.2" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="y2" from="221.2" to="230.6" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </line>
+            <rect clip-path="url(#pc-112-clip)" x="138.7" y="221.2" width="25.1" height="0" fill="#EF4444" stroke="#EF4444" stroke-width="1.0">
+              <animate attributeName="height" from="0" to="6.3" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="y" from="221.2" to="218.0" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </rect>
+            <line clip-path="url(#pc-112-clip)" x1="301.7" y1="255.8" x2="301.7" y2="255.8" stroke="#EF4444" stroke-width="1.0">
+              <animate attributeName="y1" from="255.8" to="218.0" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="y2" from="255.8" to="293.6" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </line>
+            <rect clip-path="url(#pc-112-clip)" x="289.2" y="255.8" width="25.1" height="0" fill="#EF4444" stroke="#EF4444" stroke-width="1.0">
+              <animate attributeName="height" from="0" to="50.4" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="y" from="255.8" to="230.6" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </rect>
+            <line clip-path="url(#pc-112-clip)" x1="351.8" y1="262.1" x2="351.8" y2="262.1" stroke="#22C55E" stroke-width="1.0">
+              <animate attributeName="y1" from="262.1" to="230.6" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="y2" from="262.1" to="287.3" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </line>
+            <rect clip-path="url(#pc-112-clip)" x="339.3" y="262.1" width="25.1" height="0" fill="#22C55E" stroke="#22C55E" stroke-width="1.0">
+              <animate attributeName="height" from="0" to="37.8" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="y" from="262.1" to="243.2" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </rect>
+            <line clip-path="url(#pc-112-clip)" x1="402.0" y1="211.7" x2="402.0" y2="211.7" stroke="#22C55E" stroke-width="1.0">
+              <animate attributeName="y1" from="211.7" to="167.6" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="y2" from="211.7" to="255.8" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </line>
+            <rect clip-path="url(#pc-112-clip)" x="389.5" y="211.7" width="25.1" height="0" fill="#22C55E" stroke="#22C55E" stroke-width="1.0">
+              <animate attributeName="height" from="0" to="63.0" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="y" from="211.7" to="180.2" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </rect>
+            <line clip-path="url(#pc-112-clip)" x1="452.2" y1="167.6" x2="452.2" y2="167.6" stroke="#22C55E" stroke-width="1.0">
+              <animate attributeName="y1" from="167.6" to="142.4" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="y2" from="167.6" to="192.8" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </line>
+            <rect clip-path="url(#pc-112-clip)" x="439.6" y="167.6" width="25.1" height="0" fill="#22C55E" stroke="#22C55E" stroke-width="1.0">
+              <animate attributeName="height" from="0" to="25.2" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="y" from="167.6" to="155.0" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </rect>
+            <line clip-path="url(#pc-112-clip)" x1="502.3" y1="173.9" x2="502.3" y2="173.9" stroke="#EF4444" stroke-width="1.0">
+              <animate attributeName="y1" from="173.9" to="148.7" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="y2" from="173.9" to="205.4" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </line>
+            <rect clip-path="url(#pc-112-clip)" x="489.8" y="173.9" width="25.1" height="0" fill="#EF4444" stroke="#EF4444" stroke-width="1.0">
+              <animate attributeName="height" from="0" to="37.8" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="y" from="173.9" to="155.0" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </rect>
+            <line clip-path="url(#pc-112-clip)" x1="652.8" y1="161.3" x2="652.8" y2="161.3" stroke="#22C55E" stroke-width="1.0">
+              <animate attributeName="y1" from="161.3" to="117.2" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="y2" from="161.3" to="205.4" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </line>
+            <rect clip-path="url(#pc-112-clip)" x="640.2" y="161.3" width="25.1" height="0" fill="#22C55E" stroke="#22C55E" stroke-width="1.0">
+              <animate attributeName="height" from="0" to="63.0" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="y" from="161.3" to="129.8" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </rect>
+            <line clip-path="url(#pc-112-clip)" x1="702.9" y1="117.2" x2="702.9" y2="117.2" stroke="#22C55E" stroke-width="1.0">
+              <animate attributeName="y1" from="117.2" to="92.0" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="y2" from="117.2" to="155.0" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </line>
+            <rect clip-path="url(#pc-112-clip)" x="690.4" y="117.2" width="25.1" height="0" fill="#22C55E" stroke="#22C55E" stroke-width="1.0">
+              <animate attributeName="height" from="0" to="25.2" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="y" from="117.2" to="104.6" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+            </rect>
+            </g>
+            <g id="pc-112-clip-tips">
+            <g class="data-point" data-x="46086" data-di="0" data-raw="185" data-val="185" data-name="Price" data-color="#22C55E" data-ax="101.1" data-ay="218.0" data-xlabel="5 Mar 2026">
+              <rect class="hover-band" x="76.0" y="92" width="50.2" height="252" rx="6" fill="rgba(51,51,51,0.10)"/>
+              <rect x="88.5" y="205.4" width="25.1" height="63.0" class="hit-area" stroke="none"/>
+              <rect class="tooltip-bg" x="48.1" y="167.0" width="106.0" height="44.0" rx="4"/>
+              <polygon class="tooltip-bg" points="95.1,211.0 107.1,211.0 101.1,218.0"/>
+              <rect class="tooltip-bullet" x="58.1" y="190.0" width="8" height="8" rx="2" fill="#22C55E"/>
+              <text class="tooltip-text" x="58.1" y="182.0" text-anchor="start" style="font-weight:bold">5 Mar 2026</text>
+              <text class="tooltip-text" x="72.1" y="198.0" text-anchor="start">Price: 185</text>
+            </g>
+            <g class="data-point" data-x="46087" data-di="1" data-raw="184.5" data-val="184.5" data-name="Price" data-color="#EF4444" data-ax="151.2" data-ay="218.0" data-xlabel="6 Mar 2026">
+              <rect class="hover-band" x="126.2" y="92" width="50.2" height="252" rx="6" fill="rgba(51,51,51,0.10)"/>
+              <rect x="138.7" y="180.2" width="25.1" height="50.4" class="hit-area" stroke="none"/>
+              <rect class="tooltip-bg" x="91.0" y="167.0" width="120.4" height="44.0" rx="4"/>
+              <polygon class="tooltip-bg" points="145.2,211.0 157.2,211.0 151.2,218.0"/>
+              <rect class="tooltip-bullet" x="101.0" y="190.0" width="8" height="8" rx="2" fill="#EF4444"/>
+              <text class="tooltip-text" x="101.0" y="182.0" text-anchor="start" style="font-weight:bold">6 Mar 2026</text>
+              <text class="tooltip-text" x="115.0" y="198.0" text-anchor="start">Price: 184.5</text>
+            </g>
+            <g class="data-point" data-x="46090" data-di="2" data-raw="180" data-val="180" data-name="Price" data-color="#EF4444" data-ax="301.7" data-ay="230.6" data-xlabel="9 Mar 2026">
+              <rect class="hover-band" x="276.6" y="92" width="50.2" height="252" rx="6" fill="rgba(51,51,51,0.10)"/>
+              <rect x="289.2" y="218.0" width="25.1" height="75.6" class="hit-area" stroke="none"/>
+              <rect class="tooltip-bg" x="248.7" y="179.6" width="106.0" height="44.0" rx="4"/>
+              <polygon class="tooltip-bg" points="295.7,223.6 307.7,223.6 301.7,230.6"/>
+              <rect class="tooltip-bullet" x="258.7" y="202.6" width="8" height="8" rx="2" fill="#EF4444"/>
+              <text class="tooltip-text" x="258.7" y="194.6" text-anchor="start" style="font-weight:bold">9 Mar 2026</text>
+              <text class="tooltip-text" x="272.7" y="210.6" text-anchor="start">Price: 180</text>
+            </g>
+            <g class="data-point" data-x="46091" data-di="3" data-raw="183" data-val="183" data-name="Price" data-color="#22C55E" data-ax="351.8" data-ay="243.2" data-xlabel="10 Mar 2026">
+              <rect class="hover-band" x="326.8" y="92" width="50.2" height="252" rx="6" fill="rgba(51,51,51,0.10)"/>
+              <rect x="339.3" y="230.6" width="25.1" height="56.7" class="hit-area" stroke="none"/>
+              <rect class="tooltip-bg" x="295.2" y="192.2" width="113.2" height="44.0" rx="4"/>
+              <polygon class="tooltip-bg" points="345.8,236.2 357.8,236.2 351.8,243.2"/>
+              <rect class="tooltip-bullet" x="305.2" y="215.2" width="8" height="8" rx="2" fill="#22C55E"/>
+              <text class="tooltip-text" x="305.2" y="207.2" text-anchor="start" style="font-weight:bold">10 Mar 2026</text>
+              <text class="tooltip-text" x="319.2" y="223.2" text-anchor="start">Price: 183</text>
+            </g>
+            <g class="data-point" data-x="46092" data-di="4" data-raw="188" data-val="188" data-name="Price" data-color="#22C55E" data-ax="402.0" data-ay="180.2" data-xlabel="11 Mar 2026">
+              <rect class="hover-band" x="376.9" y="92" width="50.2" height="252" rx="6" fill="rgba(51,51,51,0.10)"/>
+              <rect x="389.5" y="167.6" width="25.1" height="88.2" class="hit-area" stroke="none"/>
+              <rect class="tooltip-bg" x="345.4" y="129.2" width="113.2" height="44.0" rx="4"/>
+              <polygon class="tooltip-bg" points="396.0,173.2 408.0,173.2 402.0,180.2"/>
+              <rect class="tooltip-bullet" x="355.4" y="152.2" width="8" height="8" rx="2" fill="#22C55E"/>
+              <text class="tooltip-text" x="355.4" y="144.2" text-anchor="start" style="font-weight:bold">11 Mar 2026</text>
+              <text class="tooltip-text" x="369.4" y="160.2" text-anchor="start">Price: 188</text>
+            </g>
+            <g class="data-point" data-x="46093" data-di="5" data-raw="190" data-val="190" data-name="Price" data-color="#22C55E" data-ax="452.2" data-ay="155.0" data-xlabel="12 Mar 2026">
+              <rect class="hover-band" x="427.1" y="92" width="50.2" height="252" rx="6" fill="rgba(51,51,51,0.10)"/>
+              <rect x="439.6" y="142.4" width="25.1" height="50.4" class="hit-area" stroke="none"/>
+              <rect class="tooltip-bg" x="395.6" y="104.0" width="113.2" height="44.0" rx="4"/>
+              <polygon class="tooltip-bg" points="446.2,148.0 458.2,148.0 452.2,155.0"/>
+              <rect class="tooltip-bullet" x="405.6" y="127.0" width="8" height="8" rx="2" fill="#22C55E"/>
+              <text class="tooltip-text" x="405.6" y="119.0" text-anchor="start" style="font-weight:bold">12 Mar 2026</text>
+              <text class="tooltip-text" x="419.6" y="135.0" text-anchor="start">Price: 190</text>
+            </g>
+            <g class="data-point" data-x="46094" data-di="6" data-raw="187" data-val="187" data-name="Price" data-color="#EF4444" data-ax="502.3" data-ay="155.0" data-xlabel="13 Mar 2026">
+              <rect class="hover-band" x="477.2" y="92" width="50.2" height="252" rx="6" fill="rgba(51,51,51,0.10)"/>
+              <rect x="489.8" y="148.7" width="25.1" height="56.7" class="hit-area" stroke="none"/>
+              <rect class="tooltip-bg" x="445.7" y="104.0" width="113.2" height="44.0" rx="4"/>
+              <polygon class="tooltip-bg" points="496.3,148.0 508.3,148.0 502.3,155.0"/>
+              <rect class="tooltip-bullet" x="455.7" y="127.0" width="8" height="8" rx="2" fill="#EF4444"/>
+              <text class="tooltip-text" x="455.7" y="119.0" text-anchor="start" style="font-weight:bold">13 Mar 2026</text>
+              <text class="tooltip-text" x="469.7" y="135.0" text-anchor="start">Price: 187</text>
+            </g>
+            <g class="data-point" data-x="46097" data-di="7" data-raw="192" data-val="192" data-name="Price" data-color="#22C55E" data-ax="652.8" data-ay="129.8" data-xlabel="16 Mar 2026">
+              <rect class="hover-band" x="627.7" y="92" width="50.2" height="252" rx="6" fill="rgba(51,51,51,0.10)"/>
+              <rect x="640.2" y="117.2" width="25.1" height="88.2" class="hit-area" stroke="none"/>
+              <rect class="tooltip-bg" x="596.2" y="78.8" width="113.2" height="44.0" rx="4"/>
+              <polygon class="tooltip-bg" points="646.8,122.8 658.8,122.8 652.8,129.8"/>
+              <rect class="tooltip-bullet" x="606.2" y="101.8" width="8" height="8" rx="2" fill="#22C55E"/>
+              <text class="tooltip-text" x="606.2" y="93.8" text-anchor="start" style="font-weight:bold">16 Mar 2026</text>
+              <text class="tooltip-text" x="620.2" y="109.8" text-anchor="start">Price: 192</text>
+            </g>
+            <g class="data-point" data-x="46098" data-di="8" data-raw="194" data-val="194" data-name="Price" data-color="#22C55E" data-ax="702.9" data-ay="104.6" data-xlabel="17 Mar 2026">
+              <rect class="hover-band" x="677.8" y="92" width="50.2" height="252" rx="6" fill="rgba(51,51,51,0.10)"/>
+              <rect x="690.4" y="92.0" width="25.1" height="63.0" class="hit-area" stroke="none"/>
+              <rect class="tooltip-bg" x="644.8" y="53.6" width="113.2" height="44.0" rx="4"/>
+              <polygon class="tooltip-bg" points="696.9,97.6 708.9,97.6 702.9,104.6"/>
+              <rect class="tooltip-bullet" x="654.8" y="76.6" width="8" height="8" rx="2" fill="#22C55E"/>
+              <text class="tooltip-text" x="654.8" y="68.6" text-anchor="start" style="font-weight:bold">17 Mar 2026</text>
+              <text class="tooltip-text" x="668.8" y="84.6" text-anchor="start">Price: 194</text>
+            </g>
+            </g>
+            <g class="tf-li" data-si="0" data-sname="Price" style="cursor:pointer;-webkit-user-select:none;user-select:none" role="button" aria-pressed="false" aria-label="Price" tabindex="0">
+            <rect x="369.0" y="382.0" width="12" height="12" rx="2" fill="#4E79A7"/>
+            <text class="legend-label" x="387.0" y="392.0" fill="#333333">Price</text>
+            </g>
+            <script type="text/javascript">
+            //<![CDATA[
+          
+              // Where dots are closer together than their hover areas, the one nearest to the mouse reacts.
+              (function() {
+                var svg = document.currentScript ? document.currentScript.closest('svg') : null;
+                if (!svg) { var sc = document.querySelectorAll('svg script'); svg = sc.length ? sc[sc.length-1].closest('svg') : null; }
+                if (!svg) return;
+                var off = [];
+                // Taken out of the layout rather than of pointer-events: only then do browsers look again at
+                // what is under a mouse that has stopped.
+                function restore() {
+                  off.forEach(function(c) { c.style.display = ''; });
+                  off = [];
+                }
+                function isDot(el) { return el.tagName === 'circle' && el.classList.contains('hit-area'); }
+                svg.addEventListener('mousemove', function(e) {
+                  if (!off.length && !isDot(e.target)) return;
+                  restore();
+                  var best = null, min = 0, dots = [];
+                  document.elementsFromPoint(e.clientX, e.clientY).forEach(function(el) {
+                    if (!isDot(el) || !svg.contains(el)) return;
+                    var b = el.getBoundingClientRect();
+                    var dx = e.clientX - b.left - b.width / 2, dy = e.clientY - b.top - b.height / 2;
+                    var d = dx * dx + dy * dy;
+                    dots.push(el);
+                    if (!best || d < min) { min = d; best = el; }
+                  });
+                  off = dots.filter(function(el) { return el !== best; });
+                  off.forEach(function(c) { c.style.display = 'none'; });
+                });
+                svg.addEventListener('mouseleave', restore);
+              })();
+          
+              (function() {
+                var svg = document.currentScript ? document.currentScript.closest('svg') : null;
+                if (!svg) { var sc = document.querySelectorAll('svg script'); svg = sc.length ? sc[sc.length-1].closest('svg') : null; }
+                if (!svg) return;
+                svg.querySelectorAll('.data-point').forEach(function(el) {
+                  el.setAttribute('tabindex', '0');
+                  el.setAttribute('role', 'img');
+                  var name = el.getAttribute('data-name')  || '';
+                  var val  = el.getAttribute('data-val')   || '';
+                  var cat  = el.getAttribute('data-xlabel') || '';
+                  if (name || val || cat) {
+                    var parts = [];
+                    if (name) parts.push(name);
+                    if (cat)  parts.push(cat);
+                    if (val)  parts.push(val);
+                    el.setAttribute('aria-label', parts.join(', '));
+                  }
+                  el.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+                    }
+                  });
+                });
+              })();
+          
+              (function() {
+                var svg = document.currentScript ? document.currentScript.closest('svg') : null;
+                if (!svg) { var sc = document.querySelectorAll('svg script'); svg = sc.length ? sc[sc.length-1].closest('svg') : null; }
+                if (!svg) return;
+                var pages = Array.prototype.slice.call(svg.querySelectorAll('.tf-leg-page'));
+                if (pages.length > 1) {
+                  var cur = 0;
+                  function showPage(n) {
+                    for (var i = 0; i < pages.length; i++)
+                      pages[i].setAttribute('visibility', i === n ? 'visible' : 'hidden');
+                    cur = n;
+                    var ind = svg.querySelector('.tf-leg-page-ind');
+                    if (ind) ind.textContent = (cur+1) + ' / ' + pages.length;
+                    var prev = svg.querySelector('.tf-leg-prev');
+                    var next = svg.querySelector('.tf-leg-next');
+                    if (prev) prev.style.opacity = cur === 0 ? '0.3' : '1';
+                    if (next) next.style.opacity = cur >= pages.length-1 ? '0.3' : '1';
+                  }
+                  function bindBtn(sel, delta) {
+                    var btn = svg.querySelector(sel); if (!btn) return;
+                    function act() { var n=cur+delta; if(n>=0&&n<pages.length) showPage(n); }
+                    btn.addEventListener('click', act);
+                    btn.addEventListener('keydown', function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();act();}});
+                  }
+                  bindBtn('.tf-leg-prev', -1);
+                  bindBtn('.tf-leg-next', 1);
+                  showPage(0);
+                }
+              })();
+          
+              (function() {
+                var svg = document.currentScript ? document.currentScript.closest('svg') : null;
+                if (!svg) { var sc = document.querySelectorAll('svg script'); svg = sc.length ? sc[sc.length-1].closest('svg') : null; }
+                if (!svg) return;
+                svg.querySelectorAll('.tf-li[data-si]').forEach(function(leg) {
+                  function toggleLeg(e) {
+                    e.stopPropagation();
+                    var si    = leg.getAttribute('data-si');
+                    var sname = leg.getAttribute('data-sname');
+                    var sg    = svg.querySelector('.tf-sg[data-si="' + si + '"]');
+                    var hidden = sg && sg.getAttribute('data-hidden') === '1';
+                    var show   = !!hidden;   // show=true means we are un-hiding
+                    if (sg) {
+                      sg.style.transition = 'opacity 0.2s';
+                      sg.style.opacity = show ? '' : '0.15';
+                      sg.setAttribute('data-hidden', show ? '0' : '1');
+                    }
+                    // Also hide tooltip hit-areas belonging to this series.
+                    if (sname !== null) {
+                      svg.querySelectorAll('.data-point').forEach(function(dp) {
+                        if (dp.getAttribute('data-name') === sname) dp.style.display = show ? '' : 'none';
+                      });
+                    }
+                    // Dim legend item when hidden; update ARIA pressed state.
+                    leg.style.opacity = show ? '' : '0.4';
+                    leg.setAttribute('aria-pressed', show ? 'false' : 'true');
+                  }
+                  leg.addEventListener('click', toggleLeg);
+                  leg.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleLeg(e); }
+                  });
+                });
+              })();
+            //]]>
+            </script>
+            <g class="tf-credit" aria-label="terrafluent.dev">
+              <a href="https://terrafluent.dev" target="_blank" rel="noopener noreferrer">
+                <title>terrafluent.dev</title>
+                <text x="750.0" y="433.0" text-anchor="end" font-size="9.0" fill="#333333" fill-opacity="0.6">terrafluent.dev</text>
               </a>
             </g>
           </svg>

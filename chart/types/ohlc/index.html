@@ -37,7 +37,7 @@ generated_by: scripts/split_showcase.py
               #pc-73 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-73 .grid-line     { stroke-width: 1; fill: none; }
               #pc-73 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-73 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-73 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-73 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-73 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-73 .data-point:hover .tooltip-bg,
@@ -57,9 +57,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-73 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-73 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-73 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-73 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-73 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-73 .data-point:focus { outline: none; }
@@ -188,7 +188,7 @@ generated_by: scripts/split_showcase.py
               <animate attributeName="y2" from="150.0" to="179.0" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </line>
             <line clip-path="url(#pc-73-clip)" x1="597.1" y1="173.2" x2="597.1" y2="173.2" stroke="#22C55E" stroke-width="1.5">
-              <animate attributeName="x1" from="597.1" to="581.9" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="x1" from="597.1" to="582.0" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </line>
             <line clip-path="url(#pc-73-clip)" x1="597.1" y1="126.8" x2="597.1" y2="126.8" stroke="#22C55E" stroke-width="1.5">
               <animate attributeName="x2" from="597.1" to="612.2" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
@@ -204,7 +204,7 @@ generated_by: scripts/split_showcase.py
               <animate attributeName="x2" from="657.7" to="672.8" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </line>
             <g id="pc-73-clip-tips">
-            <g class="data-point">
+            <g class="data-point" data-di="0" data-raw="106" data-val="106" data-name="Price" data-color="#22C55E" data-ax="112.3" data-ay="219.6" data-xlabel="Mon">
               <rect class="hover-band" x="82.0" y="92" width="60.6" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="97.1" y="219.6" width="30.3" height="58.0" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="59.3" y="184.6" width="106.0" height="28.0" rx="4"/>
@@ -212,7 +212,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="69.3" y="194.6" width="8" height="8" rx="2" fill="#22C55E"/>
               <text class="tooltip-text" x="83.3" y="202.6" text-anchor="start">Price: 106</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="1" data-raw="104" data-val="104" data-name="Price" data-color="#EF4444" data-ax="172.9" data-ay="196.4" data-xlabel="Tue">
               <rect class="hover-band" x="142.6" y="92" width="60.6" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="157.8" y="196.4" width="30.3" height="46.4" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="119.9" y="161.4" width="106.0" height="28.0" rx="4"/>
@@ -220,7 +220,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="129.9" y="171.4" width="8" height="8" rx="2" fill="#EF4444"/>
               <text class="tooltip-text" x="143.9" y="179.4" text-anchor="start">Price: 104</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="2" data-raw="113" data-val="113" data-name="Price" data-color="#22C55E" data-ax="233.5" data-ay="179.0" data-xlabel="Wed">
               <rect class="hover-band" x="203.2" y="92" width="60.6" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="218.3" y="179.0" width="30.3" height="69.6" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="180.5" y="144.0" width="106.0" height="28.0" rx="4"/>
@@ -228,7 +228,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="190.5" y="154.0" width="8" height="8" rx="2" fill="#22C55E"/>
               <text class="tooltip-text" x="204.5" y="162.0" text-anchor="start">Price: 113</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="3" data-raw="111" data-val="111" data-name="Price" data-color="#EF4444" data-ax="294.1" data-ay="161.6" data-xlabel="Thu">
               <rect class="hover-band" x="263.8" y="92" width="60.6" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="279.0" y="161.6" width="30.3" height="46.4" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="241.1" y="126.6" width="106.0" height="28.0" rx="4"/>
@@ -236,7 +236,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="251.1" y="136.6" width="8" height="8" rx="2" fill="#EF4444"/>
               <text class="tooltip-text" x="265.1" y="144.6" text-anchor="start">Price: 111</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="4" data-raw="119" data-val="119" data-name="Price" data-color="#22C55E" data-ax="354.7" data-ay="150.0" data-xlabel="Fri">
               <rect class="hover-band" x="324.4" y="92" width="60.6" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="339.6" y="150.0" width="30.3" height="63.8" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="301.7" y="115.0" width="106.0" height="28.0" rx="4"/>
@@ -244,7 +244,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="311.7" y="125.0" width="8" height="8" rx="2" fill="#22C55E"/>
               <text class="tooltip-text" x="325.7" y="133.0" text-anchor="start">Price: 119</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="5" data-raw="115" data-val="115" data-name="Price" data-color="#EF4444" data-ax="415.3" data-ay="138.4" data-xlabel="Mon">
               <rect class="hover-band" x="385.0" y="92" width="60.6" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="400.2" y="138.4" width="30.3" height="46.4" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="362.3" y="103.4" width="106.0" height="28.0" rx="4"/>
@@ -252,7 +252,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="372.3" y="113.4" width="8" height="8" rx="2" fill="#EF4444"/>
               <text class="tooltip-text" x="386.3" y="121.4" text-anchor="start">Price: 115</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="6" data-raw="110" data-val="110" data-name="Price" data-color="#EF4444" data-ax="475.9" data-ay="167.4" data-xlabel="Tue">
               <rect class="hover-band" x="445.6" y="92" width="60.6" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="460.8" y="167.4" width="30.3" height="52.2" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="422.9" y="132.4" width="106.0" height="28.0" rx="4"/>
@@ -260,7 +260,7 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="432.9" y="142.4" width="8" height="8" rx="2" fill="#EF4444"/>
               <text class="tooltip-text" x="446.9" y="150.4" text-anchor="start">Price: 110</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="7" data-raw="116" data-val="116" data-name="Price" data-color="#22C55E" data-ax="536.5" data-ay="173.2" data-xlabel="Wed">
               <rect class="hover-band" x="506.2" y="92" width="60.6" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="521.4" y="173.2" width="30.3" height="52.2" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="483.5" y="138.2" width="106.0" height="28.0" rx="4"/>
@@ -268,15 +268,15 @@ generated_by: scripts/split_showcase.py
               <rect class="tooltip-bullet" x="493.5" y="148.2" width="8" height="8" rx="2" fill="#22C55E"/>
               <text class="tooltip-text" x="507.5" y="156.2" text-anchor="start">Price: 116</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="8" data-raw="124" data-val="124" data-name="Price" data-color="#22C55E" data-ax="597.1" data-ay="121.0" data-xlabel="Thu">
               <rect class="hover-band" x="566.8" y="92" width="60.6" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
-              <rect x="581.9" y="121.0" width="30.3" height="58.0" class="hit-area" stroke="none"/>
+              <rect x="582.0" y="121.0" width="30.3" height="58.0" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="544.1" y="86.0" width="106.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="591.1,114.0 603.1,114.0 597.1,121.0"/>
               <rect class="tooltip-bullet" x="554.1" y="96.0" width="8" height="8" rx="2" fill="#22C55E"/>
               <text class="tooltip-text" x="568.1" y="104.0" text-anchor="start">Price: 124</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="9" data-raw="122" data-val="122" data-name="Price" data-color="#EF4444" data-ax="657.7" data-ay="103.6" data-xlabel="Fri">
               <rect class="hover-band" x="627.4" y="92" width="60.6" height="232" rx="6" fill="rgba(51,51,51,0.10)"/>
               <rect x="642.5" y="103.6" width="30.3" height="40.6" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="604.7" y="68.6" width="106.0" height="28.0" rx="4"/>

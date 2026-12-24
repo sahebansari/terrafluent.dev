@@ -37,7 +37,7 @@ generated_by: scripts/split_showcase.py
               #pc-25 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-25 .grid-line     { stroke-width: 1; fill: none; }
               #pc-25 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-25 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-25 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-25 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-25 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-25 .data-point:hover .tooltip-bg,
@@ -57,9 +57,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-25 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-25 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-25 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-25 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-25 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-25 .data-point:focus { outline: none; }
@@ -84,8 +84,8 @@ generated_by: scripts/split_showcase.py
                   stroke-width="28.9" stroke-linecap="butt"/>
             <path d="M194.2,221.0 A57.8,57.8 0 1,1 309.8,221.0" fill="none" stroke="#4E79A7"
                   stroke-width="28.9" stroke-linecap="butt"
-                  pathLength="1" stroke-dasharray="0.7 2" stroke-dashoffset="0.7">
-              <animate attributeName="stroke-dashoffset" from="0.7" to="0"
+                  pathLength="1" stroke-dasharray="0.67 2" stroke-dashoffset="0.67">
+              <animate attributeName="stroke-dashoffset" from="0.67" to="0"
                        dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </path>
             <text x="252.0" y="229.0" text-anchor="middle" font-size="22" font-weight="bold" fill="#333333">67</text>
@@ -93,9 +93,9 @@ generated_by: scripts/split_showcase.py
             <text x="188.2" y="235.0" text-anchor="end" class="axis-label" fill="#333333">0</text>
             <text x="315.8" y="235.0" text-anchor="start" class="axis-label" fill="#333333">100</text>
             <g id="pc-25-clip-tips">
-            <g class="data-point">
+            <g class="data-point" data-di="0" data-raw="67" data-val="67" data-name="CPU %" data-color="#4E79A7" data-ax="252.0" data-ay="148.8" data-xlabel="">
               <rect x="179.8" y="148.8" width="144.5" height="72.2" fill="transparent" stroke="none"/>
-              <path d="M194.2,221.0 A57.8,57.8 0 1,1 309.8,221.0" fill="none" stroke="rgba(99,102,241,0.55)" stroke-width="33.9" stroke-linecap="butt" pathLength="1" stroke-dasharray="0.7 2" class="gauge-highlight"/>
+              <path d="M194.2,221.0 A57.8,57.8 0 1,1 309.8,221.0" fill="none" stroke="rgba(99,102,241,0.55)" stroke-width="33.9" stroke-linecap="butt" pathLength="1" stroke-dasharray="0.67 2" class="gauge-highlight"/>
               <rect class="tooltip-bg" x="202.6" y="113.8" width="98.8" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="246.0,141.8 258.0,141.8 252.0,148.8"/>
               <rect class="tooltip-bullet" x="212.6" y="123.8" width="8" height="8" rx="2" fill="#4E79A7"/>

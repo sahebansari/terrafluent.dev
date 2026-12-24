@@ -73,7 +73,7 @@ TYPES: dict[str, dict] = {
     "radar":        {"cards": [63],     "docs": 17, "method": "AddRadar", "block": 0},
     "box-plot":     {"cards": [64],     "docs": 18, "method": "AddBoxPlot", "block": 0},
     "error-bar":    {"cards": [65],     "docs": 19, "method": "AddErrorBar", "block": 0},
-    "candlestick":  {"cards": [70],     "docs": 20, "method": "AddCandlestick", "block": 0},
+    "candlestick":  {"cards": [70, 107], "docs": 20, "method": "AddCandlestick", "block": 0},
     "ohlc":         {"cards": [71],     "docs": 21, "method": "AddOhlc", "block": 0},
     "dumbbell":     {"cards": [95],     "docs": 22, "method": "AddDumbbell", "block": 0},
     "stream":       {"cards": [96],     "docs": 23, "method": "AddStream", "block": 0},
@@ -97,20 +97,20 @@ FEATURES: dict[str, dict] = {
         "docs": "/docs/chart/themes-and-styling/",
     },
     "axes-and-scales": {
-        "cards": [22, 26, 44, 61, 62, 82, 102, 23, 69, 77, 103],
+        "cards": [105, 106, 111, 22, 26, 44, 61, 62, 82, 102, 23, 69, 77, 103, 112, 114],
         "title": "Chart Axes and Scales in C# — Log, Date-Time, Secondary Y",
         "h1": "Chart Axes and Scales in C#",
         "nav_title": "Axes and Scales",
-        "description": "Configure chart axes in C#: secondary Y-axis, logarithmic "
-                       "and date-time scales, inverted axes, tick intervals, plot "
-                       "bands, threshold zones and target lines.",
+        "description": "Configure chart axes in C#: numeric and time X axes, "
+                       "secondary and logarithmic Y axes, a fitted Y range, tick "
+                       "intervals, plot bands and target lines.",
         "lede": "Axis configuration is where most real charts need work — two series "
                 "on incompatible scales, a log axis for a wide range, or a reference "
                 "band the reader has to see.",
         "docs": "/docs/chart/api-reference/#axes",
     },
     "labels-legends-tooltips": {
-        "cards": [17, 27, 29, 30, 31, 35, 36, 72, 74],
+        "cards": [17, 113, 27, 29, 30, 31, 35, 36, 72, 74],
         "title": "Chart Labels, Legends and Tooltips in C#",
         "h1": "Chart Labels, Legends and Tooltips in C#",
         "nav_title": "Labels, Legends and Tooltips",
@@ -123,7 +123,7 @@ FEATURES: dict[str, dict] = {
         "docs": "/docs/chart/api-reference/#datalabeloptions",
     },
     "stacking-and-combos": {
-        "cards": [5, 19, 20, 21, 79, 2, 8, 80, 81],
+        "cards": [5, 19, 20, 21, 79, 110, 2, 8, 80, 81],
         "title": "Stacked and Combination Charts in C#",
         "h1": "Stacked and Combination Charts in C#",
         "nav_title": "Stacking and Combos",
@@ -148,7 +148,7 @@ FEATURES: dict[str, dict] = {
         "docs": "/docs/chart/api-reference/#render-mode",
     },
     "interactivity": {
-        "cards": [52, 53, 54, 55, 56, 57, 86, 99, 100],
+        "cards": [52, 53, 54, 55, 56, 57, 86, 99, 108, 100],
         "title": "Interactive SVG Charts in C# — Click, Export, Range Selector",
         "h1": "Interactive SVG Charts in C#",
         "nav_title": "Interactivity",
@@ -210,11 +210,11 @@ FEATURES: dict[str, dict] = {
 }
 
 RECIPES = {
-    "cards": [41, 45, 90, 91, 92, 93, 94, 101],
+    "cards": [41, 45, 109, 90, 91, 92, 93, 94, 101],
     "title": "C# Chart Cookbook — Dashboards, Templates, Drill-Down",
     "h1": "C# Chart Cookbook",
     "nav_title": "Cookbook",
-    "description": "Complete C# chart recipes: KPI dashboards, prebuilt report "
+    "description": "Complete C# chart recipes: KPI dashboards, data binding, report "
                    "templates, chart variants with Fork, JSON round-trip "
                    "serialization and drill-down charts.",
     "lede": "Each recipe is a finished result rather than a single feature — the "

@@ -37,7 +37,7 @@ generated_by: scripts/split_showcase.py
               #pc-52 .axis-line     { stroke: #BBBBBB; stroke-width: 1; }
               #pc-52 .grid-line     { stroke-width: 1; fill: none; }
               #pc-52 .data-point { cursor: pointer; -webkit-user-select: none; user-select: none; }
-              #pc-52 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); }
+              #pc-52 .tooltip-bg     { opacity: 0; transition: opacity 0.15s; fill: rgba(51,51,51,0.88); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.32)); pointer-events: none; }
               #pc-52 .tooltip-text   { opacity: 0; transition: opacity 0.15s; fill: #FFFFFF; font: 13px Inter, 'Helvetica Neue', Arial, sans-serif; pointer-events: none; }
               #pc-52 .tooltip-bullet { opacity: 0; transition: opacity 0.15s; pointer-events: none; }
               #pc-52 .data-point:hover .tooltip-bg,
@@ -57,9 +57,9 @@ generated_by: scripts/split_showcase.py
                   fill: rgba(99,102,241,0.15);
                   stroke: rgba(99,102,241,0.50); }
               #pc-52 .data-point circle.hit-area {
-                  r: 8;
-                  transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease; }
-              #pc-52 .data-point:hover circle.hit-area { r: 13; }
+                  pointer-events: fill;
+                  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease; }
+              #pc-52 .data-point:hover circle.hit-area { stroke-width: 3; }
               #pc-52 .gauge-highlight { opacity: 0; transition: opacity 0.15s ease; }
               #pc-52 .data-point:hover .gauge-highlight { opacity: 1; }
               #pc-52 .data-point:focus { outline: none; }
@@ -86,59 +86,59 @@ generated_by: scripts/split_showcase.py
             <text class="axis-label" x="119.2" y="121.2" text-anchor="end" fill="#333333">Leads</text>
             <text x="322.0" y="121.2" text-anchor="middle" class="data-label" style="fill:#FFFFFF">5k</text>
             <path d="M211.8,142.4 L432.2,142.4 L377.1,190.8 L266.9,190.8 Z" fill="#F28E2B" fill-opacity="0" stroke="#FFFFFF" stroke-width="1">
-              <animate attributeName="fill-opacity" from="0" to="0.9" begin="0.1s" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="fill-opacity" from="0" to="0.9" begin="0.064s" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </path>
             <text class="axis-label" x="205.8" y="171.6" text-anchor="end" fill="#333333">Qualified</text>
             <text x="322.0" y="171.6" text-anchor="middle" class="data-label" style="fill:#FFFFFF">2.8k</text>
             <path d="M266.9,192.8 L377.1,192.8 L346.4,241.2 L297.6,241.2 Z" fill="#E15759" fill-opacity="0" stroke="#FFFFFF" stroke-width="1">
-              <animate attributeName="fill-opacity" from="0" to="0.9" begin="0.1s" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="fill-opacity" from="0" to="0.9" begin="0.128s" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </path>
             <text class="axis-label" x="260.9" y="222.0" text-anchor="end" fill="#333333">Proposal</text>
             <text x="322.0" y="222.0" text-anchor="middle" class="data-label" style="fill:#FFFFFF">1.4k</text>
             <path d="M297.6,243.2 L346.4,243.2 L334.2,291.6 L309.8,291.6 Z" fill="#76B7B2" fill-opacity="0" stroke="#FFFFFF" stroke-width="1">
-              <animate attributeName="fill-opacity" from="0" to="0.9" begin="0.2s" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="fill-opacity" from="0" to="0.9" begin="0.192s" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </path>
             <text class="axis-label" x="291.6" y="272.4" text-anchor="end" fill="#333333">Negotiation</text>
             <text x="322.0" y="272.4" text-anchor="middle" class="data-label" style="fill:#FFFFFF">620</text>
             <path d="M309.8,293.6 L334.2,293.6 L332.4,342.0 L311.6,342.0 Z" fill="#59A14F" fill-opacity="0" stroke="#FFFFFF" stroke-width="1">
-              <animate attributeName="fill-opacity" from="0" to="0.9" begin="0.3s" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
+              <animate attributeName="fill-opacity" from="0" to="0.9" begin="0.256s" dur="0.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0,0,0.58,1"/>
             </path>
             <text class="axis-label" x="303.8" y="322.8" text-anchor="end" fill="#333333">Closed</text>
             <text x="322.0" y="322.8" text-anchor="middle" class="data-label" style="fill:#FFFFFF">310</text>
             <g id="pc-52-clip-tips">
-            <g class="data-point">
+            <g class="data-point" data-di="0" data-raw="5000" data-val="5k" data-name="Pipeline" data-color="#4E79A7" data-ax="322.0" data-ay="117.2" data-xlabel="Leads">
               <path d="M125.2,92.0 L518.8,92.0 L432.2,140.4 L211.8,140.4 Z" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="272.6" y="82.2" width="98.8" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="316.0,110.2 328.0,110.2 322.0,117.2"/>
               <rect class="tooltip-bullet" x="282.6" y="92.2" width="8" height="8" rx="2" fill="#4E79A7"/>
               <text class="tooltip-text" x="296.6" y="100.2" text-anchor="start">Leads: 5k</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="1" data-raw="2800" data-val="2.8k" data-name="Pipeline" data-color="#F28E2B" data-ax="322.0" data-ay="167.6" data-xlabel="Qualified">
               <path d="M211.8,142.4 L432.2,142.4 L377.1,190.8 L266.9,190.8 Z" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="251.0" y="132.6" width="142.0" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="316.0,160.6 328.0,160.6 322.0,167.6"/>
-              <rect class="tooltip-bullet" x="261.0" y="142.6" width="8" height="8" rx="2" fill="#4E79A7"/>
+              <rect class="tooltip-bullet" x="261.0" y="142.6" width="8" height="8" rx="2" fill="#F28E2B"/>
               <text class="tooltip-text" x="275.0" y="150.6" text-anchor="start">Qualified: 2.8k</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="2" data-raw="1400" data-val="1.4k" data-name="Pipeline" data-color="#E15759" data-ax="322.0" data-ay="218.0" data-xlabel="Proposal">
               <path d="M266.9,192.8 L377.1,192.8 L346.4,241.2 L297.6,241.2 Z" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="254.6" y="183.0" width="134.8" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="316.0,211.0 328.0,211.0 322.0,218.0"/>
-              <rect class="tooltip-bullet" x="264.6" y="193.0" width="8" height="8" rx="2" fill="#4E79A7"/>
+              <rect class="tooltip-bullet" x="264.6" y="193.0" width="8" height="8" rx="2" fill="#E15759"/>
               <text class="tooltip-text" x="278.6" y="201.0" text-anchor="start">Proposal: 1.4k</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="3" data-raw="620" data-val="620" data-name="Pipeline" data-color="#76B7B2" data-ax="322.0" data-ay="268.4" data-xlabel="Negotiation">
               <path d="M297.6,243.2 L346.4,243.2 L334.2,291.6 L309.8,291.6 Z" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="247.4" y="233.4" width="149.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="316.0,261.4 328.0,261.4 322.0,268.4"/>
-              <rect class="tooltip-bullet" x="257.4" y="243.4" width="8" height="8" rx="2" fill="#4E79A7"/>
+              <rect class="tooltip-bullet" x="257.4" y="243.4" width="8" height="8" rx="2" fill="#76B7B2"/>
               <text class="tooltip-text" x="271.4" y="251.4" text-anchor="start">Negotiation: 620</text>
             </g>
-            <g class="data-point">
+            <g class="data-point" data-di="4" data-raw="310" data-val="310" data-name="Pipeline" data-color="#59A14F" data-ax="322.0" data-ay="318.8" data-xlabel="Closed">
               <path d="M309.8,293.6 L334.2,293.6 L332.4,342.0 L311.6,342.0 Z" class="hit-area" stroke="none"/>
               <rect class="tooltip-bg" x="265.4" y="283.8" width="113.2" height="28.0" rx="4"/>
               <polygon class="tooltip-bg" points="316.0,311.8 328.0,311.8 322.0,318.8"/>
-              <rect class="tooltip-bullet" x="275.4" y="293.8" width="8" height="8" rx="2" fill="#4E79A7"/>
+              <rect class="tooltip-bullet" x="275.4" y="293.8" width="8" height="8" rx="2" fill="#59A14F"/>
               <text class="tooltip-text" x="289.4" y="301.8" text-anchor="start">Closed: 310</text>
             </g>
             </g>
