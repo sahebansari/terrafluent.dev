@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: "Barcode types — C# Barcode Docs"
-description: "Each symbology has its own method on Barcodes. The method checks the value straight away and throws ArgumentException with a clear message when it cannot…"
+description: "Each symbology has its own method on Barcodes. A value that cannot be encoded throws ArgumentException with a clear message, for most types as soon as you…"
 permalink: /docs/barcode/barcode-types/
 doc_section: Barcode docs
 doc_section_url: /docs/
@@ -11,10 +11,10 @@ source_url: https://github.com/sahebansari/TerraFluent.Barcode/blob/main/docs/ba
 
 # Barcode types
 
-Each symbology has its own method on [Barcodes](/docs/barcode/api/barcodes/). The method checks the value
-straight away and throws `ArgumentException` with a clear message when it cannot be encoded, so a bad
-value fails where you pass it, not when you render. `Barcodes.Create(BarcodeType, value)` does the
-same for a type chosen at run time.
+Each symbology has its own method on [Barcodes](/docs/barcode/api/barcodes/). A value that
+cannot be encoded throws `ArgumentException` with a clear message, for most types as soon as you pass
+it in; see [when values are checked](/docs/barcode/errors-and-limits/#when-values-are-checked).
+`Barcodes.Create(BarcodeType, value)` does the same for a type chosen at run time.
 
 | Method | Kind | Standard | Typical use |
 | --- | --- | --- | --- |

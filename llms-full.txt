@@ -11654,6 +11654,7 @@ Use something else when:
 Related: pie, radar, treemap
 
 <!-- END chart-type-guidance -->
+
 # ---------- TerraFluent.Barcode ----------
 
 
@@ -11732,7 +11733,7 @@ dotnet add package TerraFluent.Barcode
 Or add the package reference to your project file:
 
 ```xml
-<PackageReference Include="TerraFluent.Barcode" Version="1.5.0" />
+<PackageReference Include="TerraFluent.Barcode" Version="1.6.0" />
 ```
 
 ## Your first barcode
@@ -11822,10 +11823,10 @@ URL: https://terrafluent.dev/docs/barcode/barcode-types/
 
 # Barcode types
 
-Each symbology has its own method on [Barcodes](/docs/barcode/api/barcodes/). The method checks the value
-straight away and throws `ArgumentException` with a clear message when it cannot be encoded, so a bad
-value fails where you pass it, not when you render. `Barcodes.Create(BarcodeType, value)` does the
-same for a type chosen at run time.
+Each symbology has its own method on [Barcodes](/docs/barcode/api/barcodes/). A value that
+cannot be encoded throws `ArgumentException` with a clear message, for most types as soon as you pass
+it in; see [when values are checked](/docs/barcode/errors-and-limits/#when-values-are-checked).
+`Barcodes.Create(BarcodeType, value)` does the same for a type chosen at run time.
 
 | Method | Kind | Standard | Typical use |
 | --- | --- | --- | --- |
@@ -13187,8 +13188,11 @@ URL: https://terrafluent.dev/docs/barcode/errors-and-limits/
   little error correction, colours with too little contrast, or JPEG output with a transparent
   background.
 
-Values are checked when you call the `Barcodes` method, so you can validate user input by building
-the code before you store it:
+### When values are checked
+
+For Code 128, GS1-128, EAN-13, EAN-8, UPC-A, ITF-14, Codabar, GS1 DataBar, Intelligent Mail and
+MaxiCode with a postal code, the value is checked when you call the `Barcodes` method, so you can
+validate user input by building the code before you store it:
 
 ```csharp
 try
@@ -13199,6 +13203,14 @@ catch (ArgumentException ex)
 {
     ModelState.AddModelError(nameof(input), ex.Message);
 }
+```
+
+For Code 39, Interleaved 2 of 5 and the other 2D codes, options decide which values are valid: lower
+case needs `FullAscii()`, for example, and a QR code holds more at a lower error-correction level.
+Those values are checked when you render. To check one earlier, set the options and call `Encode()`:
+
+```csharp
+Barcodes.Code39(input).FullAscii().Encode();
 ```
 
 ## Image size limits
@@ -13390,6 +13402,13 @@ and <a href="https://learn.microsoft.com/dotnet/api/system.formatexception">Form
 combined throw <a href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a>, either when set (an
 option for another symbology) or when rendering (a logo with too little error
 correction, or colours with too little contrast).
+</p>
+<p>
+<b>When values are checked:</b> the <a href="/docs/barcode/api/barcodes/">Barcodes</a> method checks the value
+at once for most linear barcodes, GS1 DataBar, Intelligent Mail and MaxiCode with a
+postal code. For Code 39, Interleaved 2 of 5 and the other 2D codes, options set
+later decide what fits, so the value is checked by <a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_Encode">BarcodeBuilder.Encode</a>,
+<a href="/docs/barcode/api/barcodebuilder/#TerraFluent_Barcode_BarcodeBuilder_GetImageSize">BarcodeBuilder.GetImageSize</a> and the output methods.
 </p>
 
 ## Fields
